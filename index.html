@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guia Interativo GTA VI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a game companion you keep open beside the console
+   IDEA the in-game pause menu of Leonida: category tabs, a list, a detail card
+   PICTURE the real map print of the chosen item, large, with a gallery strip
+   COLOUR Vice sunset: flamingo pink field, deep sea teal, sun yellow accent
+   TYPE Anton display + Inter text
+   LAYOUT header band with category tabs; list column left, detail right; phone: list then detail with back */
+:root{color-scheme:light dark;--bg:light-dark(#fff7f2,#0f1a24);--panel:light-dark(#ffffff,#16242f);--ink:light-dark(#1b1320,#f3eef2);--mute:light-dark(#6b5c66,#a9b4bd);--line:light-dark(#f0d9de,#263845);--pink:#ff3d7f;--pinkd:light-dark(#d81b60,#ff6f9e);--sea:light-dark(#0b6e79,#3cc6c9);--sun:#ffc23d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+button{font:inherit;color:inherit}
+.top{background:linear-gradient(180deg,#ff3d7f 0%,#ff7a59 100%);color:#fff;padding:22px max(4vw,16px) 0}
+.top h1{font:400 clamp(34px,5vw,52px)/1.05 Anton,Impact,sans-serif;letter-spacing:.01em;margin:0}
+.top p{margin:6px 0 16px;max-width:62ch;font-size:15px;opacity:.95}
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.tab{flex:none;border:0;background:rgba(255,255,255,.18);color:#fff;padding:11px 16px;border-radius:12px 12px 0 0;cursor:pointer;font-weight:600;min-height:44px}
+.tab b{font-weight:500;opacity:.8;margin-left:6px;font-size:14px}
+.tab[aria-selected=true]{background:var(--bg);color:var(--pinkd)}
+.tab:focus-visible,.item:focus-visible,.btn:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.wrap{display:grid;grid-template-columns:minmax(260px,340px) minmax(0,1fr);gap:20px;padding:20px max(4vw,16px) 40px;max-width:1320px;margin:0 auto}
+.side{display:flex;flex-direction:column;gap:10px}
+.search{width:100%;font-size:16px;padding:11px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink)}
+.search:focus{outline:none;border-color:var(--pink)}
+.prog{font-size:14px;color:var(--mute)}
+.bar{height:6px;border-radius:6px;background:var(--line);overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;background:var(--sea);transition:width .3s}
+.list{display:flex;flex-direction:column;gap:6px}
+.item{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;align-items:center;text-align:left;border:1.5px solid var(--line);background:var(--panel);border-radius:14px;padding:8px;cursor:pointer;min-height:64px}
+.item:hover{border-color:var(--pink)}
+.item[aria-current=true]{border-color:var(--pink);box-shadow:inset 4px 0 0 var(--pink)}
+.th{width:56px;height:44px;border-radius:9px;object-fit:cover;background:var(--line)}
+.ph{width:56px;height:44px;border-radius:9px;background:color-mix(in srgb,var(--sea) 22%,var(--panel));display:grid;place-items:center;font:400 18px Anton,sans-serif;color:var(--sea)}
+.it{font-weight:600;font-size:15px;line-height:1.25}
+.is{font-size:13px;color:var(--mute);line-height:1.3;margin-top:2px}
+.done .it{text-decoration:line-through;text-decoration-color:var(--sea);text-decoration-thickness:2px}
+.new{display:inline-block;background:var(--sun);color:#3a2600;font-size:12px;font-weight:700;padding:1px 7px;border-radius:6px;margin-left:6px;vertical-align:1px}
+.card{background:var(--panel);border:1.5px solid var(--line);border-radius:18px;overflow:hidden}
+.hero{position:relative;background:#0f1a24;cursor:zoom-in}
+.hero img{width:100%;max-height:520px;object-fit:contain;margin:0 auto}
+.cap{position:absolute;left:12px;bottom:12px;background:rgba(15,26,36,.82);color:#fff;font-size:13px;padding:5px 10px;border-radius:8px;max-width:calc(100% - 24px)}
+.strip{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px;background:color-mix(in srgb,var(--sea) 10%,var(--panel))}
+.strip button{flex:none;scroll-snap-align:start;border:2px solid transparent;border-radius:10px;padding:0;background:none;cursor:pointer}
+.strip button[aria-pressed=true]{border-color:var(--pink)}
+.strip img{width:110px;height:66px;object-fit:cover;border-radius:8px}
+.noimg{padding:36px 24px;background:color-mix(in srgb,var(--sea) 12%,var(--panel));color:var(--mute);font-size:15px}
+.body{padding:22px clamp(16px,3vw,32px) 28px}
+.body h2{font:400 clamp(28px,3.6vw,40px)/1.05 Anton,Impact,sans-serif;margin:0 0 12px;letter-spacing:.01em}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.tag{font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--pink) 13%,var(--panel));color:var(--pinkd)}
+.tag.r{background:color-mix(in srgb,var(--sun) 30%,var(--panel));color:light-dark(#6b4500,#ffd77a)}
+.tag.c{background:color-mix(in srgb,var(--sea) 16%,var(--panel));color:var(--sea)}
+.body h3{font-size:14px;font-weight:700;color:var(--sea);margin:18px 0 6px}
+.body p{margin:0 0 8px;max-width:70ch}
+ol.steps{margin:0;padding:0;list-style:none;counter-reset:s;max-width:72ch}
+ol.steps li{counter-increment:s;position:relative;padding:8px 0 8px 44px;border-top:1px solid var(--line)}
+ol.steps li:first-child{border-top:0}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:7px;width:30px;height:30px;border-radius:50%;background:var(--pink);color:#fff;font:400 16px/30px Anton,sans-serif;text-align:center}
+.warn{border-left:4px solid var(--sun);background:color-mix(in srgb,var(--sun) 14%,var(--panel));padding:10px 14px;border-radius:0 10px 10px 0;margin:14px 0 0;max-width:72ch;font-size:15px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;align-items:center}
+.btn{border:1.5px solid var(--line);background:var(--panel);border-radius:12px;padding:10px 16px;cursor:pointer;font-weight:600;min-height:44px}
+.btn.on{background:var(--sea);border-color:var(--sea);color:#fff}
+.src{font-size:13px;color:var(--mute)}
+.src a{color:var(--sea)}
+.back{display:none}
+.empty{color:var(--mute);padding:20px 4px}
+.zoom{position:fixed;inset:0;background:rgba(8,12,18,.92);display:none;place-items:center;padding:16px;z-index:9;cursor:zoom-out}
+.zoom.show{display:grid}
+.zoom img{max-height:92vh;border-radius:10px}
+@media(max-width:820px){.wrap{grid-template-columns:minmax(0,1fr)}.wrap.detail .side{display:none}.wrap:not(.detail) .main{display:none}.back{display:inline-flex}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<header class="top">
+<h1>Guia interativo GTA VI</h1>
+<p>Escolha o que quer fazer, toque num item e veja onde fica, como chegar e o print do mapa. Marque o que já fez: o progresso fica salvo neste navegador.</p>
+<nav class="tabs" id="tabs" role="tablist" aria-label="Categorias"></nav>
+</header>
+<div class="wrap" id="wrap">
+<aside class="side">
+<input class="search" id="q" type="search" placeholder="Buscar (ex.: Port Gellhorn, faca, $10.000)" aria-label="Buscar">
+<div class="prog" id="prog"></div>
+<div class="list" id="list"></div>
+</aside>
+<main class="main" id="main"></main>
+</div>
+<div class="zoom" id="zoom"><img id="zimg" alt=""></div>
+<script>
+{
+const C=[
+{id:"misterios",n:"Easter eggs e mistérios"},
+{id:"carros",n:"Carros que ficam seus"},
+{id:"armas",n:"Armas raras"},
+{id:"cartas",n:"Cartas raras"},
+{id:"dinheiro",n:"Dinheiro"},
+{id:"tesouros",n:"Tesouros no mar"}];
+const D=[
+{c:"misterios",id:"portal-vice-city",t:"Portal para a Vice City de 2002",nv:1,reg:"Key Lento → Leonida → Turtle Head",cap:"Capítulo 3",rec:"Camisa do Tommy Vercetti + moto",where:"Começa na torre de rádio Badger R&D, em Key Lento, passa por 12 subestações da LPL e termina no Reator 2 da usina LPL Turtle Head, a leste de Hamlet.",steps:["Na torre Badger R&D (Key Lento), ligue a chave de energia e aperte o botão da sala: o logo do Malibu Club aparece na TV.","Subestações em ordem: 1 Centro de Vice City (apertar D) · 2 Balsero (D) · 3 Key Lento (ponto) · 4 Norte de Vice Beach, atrás do hospital (A)","5 Norte de Vice City (alavanca ponto, na parede de fora) · 6 Port Gellhorn (alavanca A) · 7 Hamlet (A) · 8 Gloriana Key (A)","9 Hamlet (alavanca ponto) · 10 Port Gellhorn (alavanca W) · 11 Hamlet (alavanca D) · 12 Perto da Breakwater Quarry, a sudoeste do aeroporto (alavanca W)","Chega a mensagem “U-235 REACTOR2 19-06”. Vá ao Reator 2 da usina Turtle Head entre 19h e 6h.","Entre no portal roxo com o Jason, termine a cena no Malibu Club e volte pelo portal."],warn:"Não use viagem rápida durante as subestações: pode zerar o progresso.",img:[["n01","As 12 subestações na ordem certa"],["n02","O portal e o Malibu Club em gráfico de PS2"]],src:["Vice","https://www.vice.com/en/article/gta-6-tommy-vercetti-shirt-vice-city-easter-egg/"]},
+{c:"misterios",id:"inferno",t:"Inferno e a luta contra o Satan",nv:1,reg:"Norte de Port Gellhorn",cap:"Capítulo 2 · 22h às 4h",rec:"Hellspawn Comshot 12 + vida permanente",where:"Casa de esquina no norte de Port Gellhorn com “Welcome to Hellhole” pichado, na Gellhorn Avenue perto da Draper Bay, ao norte do esconderijo Kolt & Associates.",steps:["Vá entre 22h e 4h. Se a garagem estiver fechada, saia da área e volte.","Fale com o Beelzebub e o Dave na garagem e escolha “Having Fun?”.","Pegue uma bebida e espere perguntarem se você curte satanismo. Responda sim.","Entre na traseira da van. Na fogueira, escolha “Stare into the Fire”: você vai para o inferno.","No inferno a escopeta tem munição infinita. Passe pelos portais até o Satan.","Atire nos demônios explosivos perto dos bodes. Sem os bodes, a vida do Satan fica vermelha: atire nele. Repita.","Ao acordar, pegue a Hellspawn Comshot 12 ao lado do trono do ritual."],warn:"Também ganha uma tatuagem nova e a camisa Circles of Hell.",img:[["n03","Local da casa no mapa (círculo vermelho)"],["n04","A garagem com os dois metaleiros"],["n05","Luta no inferno"],["n06","A escopeta ao lado do trono"]],src:["Vice","https://www.vice.com/en/article/gta-6-hellspawn-shotgun-satan-easter-egg/"]},
+{c:"misterios",id:"farol",t:"Farol assombrado e navio fantasma",nv:1,reg:"Little Hardin Island, Leonard County",cap:"À noite",rec:"Faca Amaldiçoada",where:"Farol St. Lucia, na Little Hardin Island, em Leonard County.",steps:["Chegue por volta de meia-noite. Use binóculos ou suba no farol: dois fantasmas brigam e um empurra o outro.","Vá à casa a noroeste do farol, arrombe a porta, vire à direita e leia o livro azul perto da lareira.","Às 1h30, pegue um barco com equipamento de mergulho no píer ao lado da casa e vá até a ponta leste da ilha.","O barco para e vem neblina. Mergulhe até o barco afundado (o detector de metais ajuda) e pegue a Faca Amaldiçoada.","Volte ao topo do farol antes de clarear e olhe o mar: o navio fantasma aparece."],warn:"Se amanhecer antes de pegar a faca, o evento falha.",img:[["n07","Little Hardin Island: destino no mapa"],["n09","Rota de barco até o ponto do mergulho"],["n08","Subindo no farol"],["n10","A faca no barco afundado"]],src:["Vice","https://www.vice.com/en/article/gta-6-cursed-knife-ghost-ship-easter-egg/"]},
+{c:"misterios",id:"furacoes",t:"Furacões: a missão secreta do Freddie",nv:1,reg:"Norte do Lake Leonida, North Leonard County",cap:"Missão escondida",rec:"Furacões liberados + Dubsta do Freddie",where:"Bunker de um sobrevivencialista ao norte do Lake Leonida (pino vermelho no mapa). A missão chama Retest Freddie's Defenses.",steps:["1ª visita: contorne o bunker pela direita até o trator amarelo e o contêiner laranja.","Empurre o contêiner com o trator, desça a escada, siga o esgoto e suba na outra escada.","Atire nas minas de longe e derrube o drone com o modo foco. Vá à porta do bunker redondo, no canto noroeste.","Espere a mensagem do Freddie (alguns dias do jogo).","2ª visita: suba na caixa d'água do lado de fora e pule no telhado (ou de paraquedas). Derrube os drones.","O Freddie mostra o bunker e a TV dá alerta de furacão. Se sair, pode levar o Dubsta dele."],warn:"Depois do primeiro furacão, eles podem aparecer a qualquer momento em Leonida.",img:[["n24","Bunker no mapa (pino vermelho)"],["n25","O trator e o contêiner laranja"],["n26","Furacão em Leonida"]],src:["GameSpot","https://www.gamespot.com/articles/how-to-unlock-hurricanes-in-gta-6/"]},
+{c:"misterios",id:"pe-grande",t:"Pé-Grande na estrada",reg:"Grassrivers e Watson Bay",cap:"À noite",rec:"Encontro + efígie",where:"Na estrada perto do Cottonmouth Lake, ao sul de Hamlet. Outro ponto: ao sul de Watson Bay, perto de uma ilhota cercada por estrada circular.",steps:["Dirija pela estrada e escute um grito ou rosnado. Ele costuma estar em cima de um cervo.","Quando ele fugir, siga a pé o rastro de sangue e a névoa verde.","Chegue perto da efígie de madeira na árvore: o personagem desmaia e acorda no carro."],img:[["a09","Cottonmouth Lake"],["a10","Pé-Grande avistado"],["a11","Watson Bay"]],src:["Beebom","https://beebom.com/gta-6-bigfoot-location-guide/"]},
+{c:"misterios",id:"kirk",t:"Missões do Kirk (Mr. Mangrove)",nv:1,reg:"Hamlet e Cottonmouth Lake",cap:"Cap. 1 a 2 · à noite",rec:"$1.000 + Laird 350 + até $10.000",where:"Começa com o cartaz do Skunk Ape no bar Skeeter's, em Hamlet.",steps:["Search for the Skunk Ape (Cap. 1, à noite): leia o cartaz e ligue para o Kirk. Siga o drone dele. Ganha $1.000.","Search for Tree Effigies: ache as efígies de galhos no mato e espere a mensagem do Kirk.","Help Kirk Find Mr. Mangrove (só Lucia, à noite, Cap. 2): encontre o Kirk no Cottonmouth Lake e ganhe o rifle tranquilizante Mister Mangrove Laird 350.","No final, atirar no Pé-Grande dá $10.000. Atirar no Kirk ou não atirar não dá dinheiro."],img:[["a09","Área do Cottonmouth Lake"]],src:["PowerPyx","https://www.powerpyx.com/gta-6-help-kirk-find-mr-mangrove/"]},
+{c:"misterios",id:"corpos",t:"Corpos desaparecidos (serial killer)",nv:1,reg:"Port Gellhorn",cap:"Capítulo 2",rec:"Só os óculos do assassino",where:"Galpão de teto redondo em frente à loja do Moses, em Port Gellhorn. Os 3 corpos ficam na cidade e arredores.",steps:["Examine o cartaz de desaparecido na recepção do Starlet Motel (adiciona a linha de denúncias no celular).","Vá ao galpão em frente à loja do Moses. Dê a volta pela direita e entre pela fresta nos fundos. Veja as fotos na sala dos armários.","Corpo 1: ferro-velho a leste do Pay 'n' Spray, porta-malas do carro rosa placa PRTYGRL.","Corpo 2: parque de trailers no norte, sob a caixa d'água. No trailer azul, assoalho solto à direita.","Corpo 3: carro afundado no lago a oeste, rumo a Wild Hog Point, ao lado de uma árvore quebrada.","Ligue para a linha após cada corpo. O Alvan West te chama ao galpão e te nocauteia. Com o parceiro, ele te salva; sozinho, você vai a uma mina em Lummox County."],warn:"Salve o jogo antes do encontro no galpão.",img:[["n16","Galpão onde a investigação começa"],["n17","Sala dos troféus do assassino"],["n18","Corpo 1: ferro-velho"],["n19","O carro rosa PRTYGRL"],["n20","Corpo 2: parque de trailers"],["n21","Assoalho do trailer azul"],["n22","Corpo 3: lago"],["n23","O carro afundado"]],src:["Beebom","https://beebom.com/gta-6-serial-killer-missing-persons-quest/"]},
+{c:"misterios",id:"hulk",t:"Hulk Vermelho",nv:1,reg:"Frogswater, Kelly County",cap:"Capítulo 2 a 3",rec:"$400 + $1.000 + escolha final",where:"Fazenda McKittrick, em Frogswater, a nordeste do Starlet Motel e a leste de Port Gellhorn.",steps:["No Capítulo 2, leia o cartaz “Pilot Wanted” na recepção do Starlet Motel.","Check Out McKittrick Farm: pilote o avião pulverizador do Kyle.","Collect Chemicals for Kyle: busque os químicos. Ganha $1.000 e ele oferece morango mutante.","Na terceira missão o Kyle vira o gigante vermelho. Escolha matar, poupar ou abraçar."],img:[["n12","Fazenda McKittrick no mapa (seta vermelha)"],["n13","O cartaz Pilot Wanted"],["n14","O Hulk Vermelho"]],src:["Beebom","https://beebom.com/gta-6-red-hulk/"]},
+{c:"misterios",id:"ovni",t:"Abdução por OVNI",reg:"Leste de Port Gellhorn",cap:"Capítulo 2 · depois das 2h",rec:"Troféu The Truth Is Out There",where:"Estrada a leste de Port Gellhorn, perto do Starlet Motel, em Kelly County.",steps:["Vá depois das 2h da manhã, no Capítulo 2.","Siga um carro com luzes piscando até a mata.","Assista à abdução até o fim."],img:[["a12","Local no mapa"],["a13","O OVNI"]],src:["Beebom","https://beebom.com/gta-6-ufo-location-trophy-guide/"]},
+{c:"misterios",id:"baleias",t:"Baleias",nv:1,reg:"Mar aberto",cap:"Qualquer hora",rec:"Registro de animais",where:"Jubarte: Atlântico perto da Corsair Key. Cachalote: a leste da Dalton Island, na costa de Vice-Dale County.",steps:["Vá de barco ao mar aberto indicado e mergulhe: dá para nadar ao lado delas.","Baleias encalhadas aparecem nas praias. Cuidado: elas podem explodir."],img:[["n27","Baleia-jubarte (mapa no canto)"],["n28","Cachalote (mapa no canto)"]],src:["Middle East Gamer","https://www.middleeastgamer.com/gta-6-ocean-animals/"]},
+{c:"misterios",id:"caranguejo",t:"Caranguejo gigante",reg:"Pelican Valley / Gullet Marsh",cap:"Início do jogo",rec:"Crabshack VF5 SMG",where:"Barracos em Pelican Valley, pântano ao norte da casa do Jason. Também aparece numa casa em Gullet Marsh.",steps:["O código está escrito no chão do barraco maior.","A metralhadora fica no barraco menor: espante o caranguejo para pegar."],img:[],src:["GrandTheft.gg","https://grandtheft.gg/gta-6-unique-weapon-crabshack-vf5-smg"]},
+{c:"misterios",id:"ovo",t:"Ovo de Páscoa na torre",reg:"Bluegrass, ao norte de Hamlet",cap:"Qualquer hora",rec:"Cena secreta + carta",where:"Topo da torre de comunicação vermelha e branca em Bluegrass, sul de Vice-Dale County, ao norte de Hamlet.",steps:["Pule a cerca e suba pelas escadas da torre (5 a 8 minutos).","Pegue o ovo do ninho e jogue lá de cima para ver a cena."],img:[],src:["Dexerto","https://www.dexerto.com/wikis/gta-6/easter-eggs/easter-egg-nest-easter-egg/"]},
+{c:"misterios",id:"samara",t:"Samara (O Chamado)",nv:1,reg:"East Lummox County",cap:"Noites de neblina",rec:"—",where:"Relatos de jogadores em East Lummox County em noites de neblina.",steps:["Uma mulher pálida de cabelo molhado sobe no capô do carro e depois aparece no banco do passageiro."],warn:"Só relatos de jogadores. Ainda não há passo a passo nem local exato confirmado.",img:[],src:["Netflix Junkie","https://www.netflixjunkie.com/hollywood-news-seven-movie-and-tv-easter-eggs-in-gta-6-that-you-might-have-missed/"]},
+{c:"misterios",id:"ritual",t:"Ritual satânico em Capri",nv:1,reg:"Norte de Capri",cap:"Qualquer hora",rec:"Sequência sobrenatural",where:"Galpão abandonado no norte de Capri.",steps:["Deixe um NPC em cima do círculo do ritual.","Passe pelas alucinações e queime o demônio com molotov ou gasolina."],img:[],src:["Game8","https://game8.co/games/GTA-6/archives/638651"]},
+{c:"carros",id:"wyman",t:"Clássicos do Wyman: como liberar",reg:"Motel / Mud Club",cap:"Capítulo 2 · Ultimate",rec:"5 carros restaurados",where:"Coleção exclusiva da Ultimate Edition: '67 Transgressor, '70 Riata, '64 Mamba GT, Reynolds Kit Car e '72 Deviant.",steps:["No Capítulo 2, encontre o Wyman no motel (missão Coffee Break).","Vença a corrida de terra dele no Thrillbilly Mud Club.","Pegue o '67 Dominator Buggy na tarefa roxa. A Paradise Garage vira sua.","Responda o Wyman no WhatUp.","Mapa > Exploração > Find Cars for Wyman (ícone “W”). Escaneie cada carro ou peça com o WAiNK."],img:[],src:["PowerPyx","https://www.powerpyx.com/gta-6-how-to-get-ultimate-edition-rewards/"]},
+{c:"carros",id:"transgressor",t:"'67 Transgressor (Wyman)",reg:"Port Gellhorn",cap:"Ultimate",rec:"Carro restaurado",where:"Ao norte da Sarena's Bargain Store, em Port Gellhorn. É a primeira tarefa.",steps:["Siga a tarefa “Find Transgressors” e escaneie com o WAiNK."],img:[],src:["GamingBolt","https://gamingbolt.com/gta-6-guide-how-to-unlock-all-ultimate-edition-exclusive-dlc-items-and-rewards"]},
+{c:"carros",id:"riata",t:"'70 Riata (Wyman)",reg:"Shoeless Keys",cap:"Ultimate",rec:"Carro restaurado",where:"Atrás do posto abandonado ao norte do Grassrivers Cafe & Deli, em Shoeless Keys. Há uma sucata de Riata no norte de Key Lento.",steps:["Escaneie o carro com o WAiNK."],img:[],src:["The Big Lead","https://www.thebiglead.com/gta-6-collectibles-guide-cards-styles-meteorite-chunks-landmark-scans/"]},
+{c:"carros",id:"reynolds",t:"Reynolds Kit Car (Wyman)",reg:"Capri",cap:"Ultimate",rec:"Carro restaurado",where:"Numa garagem no “dedo” noroeste de Capri.",steps:["Escaneie o carro com o WAiNK."],img:[],src:["The Big Lead","https://www.thebiglead.com/gta-6-collectibles-guide-cards-styles-meteorite-chunks-landmark-scans/"]},
+{c:"carros",id:"base",t:"Base militar: caças e tanques",reg:"Mile Zero Air Station, Mariana County",cap:"Qualquer hora",rec:"Caça, tanque, helicóptero",where:"Ilha na ponta sudoeste do mapa. Caças na metade norte, tanques no sul.",steps:["Entre pelo portão, pelo lado oeste ou pela rampa de manobra no sudeste.","Roubar um caça sobe muito o nível de procurado."],img:[["a14","Base militar"]],src:["Beebom","https://beebom.com/gta-6-military-base-location/"]},
+{c:"carros",id:"cheetah",t:"'95 Grotti Cheetah",reg:"Tequesta Retreat, Vice City",cap:"Após Honest Abe (Cap. 5)",rec:"Ultimate",where:"Garagem subterrânea do Pegassi Residences; entre pela rampa à esquerda do lobby.",steps:["Aparece com ícone roxo depois da missão Honest Abe."],img:[],src:["PowerPyx","https://www.powerpyx.com/gta-6-how-to-get-ultimate-edition-rewards/"]},
+{c:"carros",id:"furia",t:"Piccia Furia (lista do Randy)",reg:"Peacock Estates, Vice City",cap:"Clone Key",rec:"Entrega ao Randy",where:"Garagem da mansão mais ao sul de Peacock Estates. Na mesma garagem tem a carta Serena (Ouro).",steps:["Vá pela esquerda, pule a cerca viva e entre pela porta da garagem."],img:[["a23","Mapa"],["a24","Garagem"]],src:["PowerPyx","https://www.powerpyx.com/gta-6-nine1nine-dancers-collectible-card-set-locations/"]},
+{c:"carros",id:"vitello",t:"Pegassi Vitello (lista do Randy)",reg:"Waning Sands, Leonard County",cap:"Clone Key",rec:"Entrega ao Randy",where:"Mansão a leste do Pay 'n' Spray de Waning Sands. Na garagem tem a carta Maximus Goldbart.",steps:["Pule a cerca, ponha explosivos no portão sem detonar, pegue o carro, detone e fuja."],img:[["a25","Mapa"],["a26","Garagem"]],src:["PowerPyx","https://www.powerpyx.com/gta-6-los-santos-pounders-collectible-card-set-locations/"]},
+{c:"armas",id:"hellspawn",t:"Hellspawn Comshot 12",nv:1,reg:"Port Gellhorn",cap:"Capítulo 2",rec:"Escopeta lendária",where:"Recompensa do easter egg do inferno.",steps:["Faça o item “Inferno e a luta contra o Satan” em Easter eggs."],img:[["n06","Ao lado do trono"]],src:["Vice","https://www.vice.com/en/article/gta-6-hellspawn-shotgun-satan-easter-egg/"]},
+{c:"armas",id:"faca",t:"Faca Amaldiçoada",nv:1,reg:"Little Hardin Island",cap:"À noite",rec:"Arma branca rara",where:"Barco afundado a leste do farol St. Lucia.",steps:["Faça o item “Farol assombrado” em Easter eggs."],img:[["n10","No barco afundado"]],src:["Dexerto","https://www.dexerto.com/wikis/gta-6/easter-eggs/ghost-ship/"]},
+{c:"armas",id:"galpao-armas",t:"Type 9 + Duke 556 + Kalinga 50",reg:"South Vice-Dale County",cap:"Início do jogo",rec:"3 armas",where:"Galpão dos corpos, a nordeste de Hamlet. Duke 556 no chão perto de um corpo, Kalinga 50 num escritório.",steps:["Siga até a seta vermelha do print e entre no galpão."],img:[["a01","Galpão no mapa"]],src:["Beebom","https://beebom.com/gta-6-best-money-spots/"]},
+{c:"armas",id:"hobo",t:"Marabunta Grande Hobo Shotgun",reg:"Sul de Hamlet",cap:"Início",rec:"Escopeta",where:"Prédio industrial ao sul de Hamlet. Siga os gritos; a arma está numa maleta.",steps:["Entre no prédio e procure a maleta."],img:[["a04","Prédio industrial"]],src:["Beebom","https://beebom.com/gta-6-best-money-spots/"]},
+{c:"armas",id:"w22",t:"Kingfisher W22",reg:"Grassrivers",cap:"Trabalho do Donnie",rec:"Rifle",where:"Complexo Kingfisher, no prédio mais perto da água. Vá de barco.",steps:["Limpe o complexo e entre no prédio da beira d'água."],img:[["a07","Complexo Kingfisher"]],src:["Beebom","https://beebom.com/gta-6-best-money-spots/"]},
+{c:"armas",id:"mangrove",t:"Mister Mangrove Laird 350",nv:1,reg:"Cottonmouth Lake",cap:"Cap. 2 · Lucia",rec:"Rifle tranquilizante",where:"Dado pelo Kirk no helicóptero, na missão Help Kirk Find Mr. Mangrove.",steps:["Faça as missões do Kirk (Easter eggs)."],img:[],src:["PowerPyx","https://www.powerpyx.com/gta-6-help-kirk-find-mr-mangrove/"]},
+{c:"armas",id:"donnie",t:"Donnie's H&L .38",reg:"Key Lento",cap:"Capítulo 1 · perdível",rec:"Revólver",where:"Porta-malas do carro do Donnie, na missão Don Gone.",steps:["Antes de destruir o carro do Donnie, abra o porta-malas."],warn:"Se esquecer, perde a arma.",img:[],src:["PowerPyx","https://www.powerpyx.com/gta-6-don-gone-head-to-donnies-trailer-walkthrough/"]},
+{c:"armas",id:"gutterball",t:"Gutterball Moreland 850",reg:"Port Gellhorn",cap:"Capítulo 2",rec:"Escopeta",where:"Mesa de sinuca no canto nordeste do boliche, na missão Hit Kingpin Bowling.",steps:["Pegue durante a missão, junto com o relógio de luxo."],img:[],src:["PowerPyx","https://www.powerpyx.com/gta-6-hit-kingpin-bowling-walkthrough/"]},
+{c:"cartas",id:"leroy",t:"Leroy Rook (~$6.000)",reg:"South Vice-Dale County",cap:"Início",rec:"A carta mais valiosa",where:"No galpão dos corpos, a nordeste de Hamlet.",steps:["Venda em qualquer loja de penhor."],img:[["a01","Galpão no mapa"],["a02","Dentro do galpão"]],src:["Beebom","https://beebom.com/gta-6-best-money-spots/"]},
+{c:"cartas",id:"femi",t:"Femi-Nemesis (Prata)",reg:"VCIA, Vice-Dale",cap:"—",rec:"Carta prata",where:"Trailer a sudoeste da loja de penhor Pawn City, em cima da cômoda.",steps:["Entre no trailer e pegue a carta na cômoda."],img:[["a19","Mapa"],["a20","Local"]],src:["PowerPyx","https://www.powerpyx.com/gta-6-ed-comics-universe-collectible-card-set-locations/"]},
+{c:"cartas",id:"ratface",t:"Ratface (Bronze)",reg:"La Perle, Vice City",cap:"—",rec:"Carta",where:"Galpão grande a oeste do Pay 'n' Spray, num sofá na parede sul.",steps:["Pegue a carta no sofá."],img:[["a21","Mapa"],["a22","Local"]],src:["PowerPyx","https://www.powerpyx.com/gta-6-ed-comics-universe-collectible-card-set-locations/"]},
+{c:"cartas",id:"placebo",t:"Dr. Placebo",reg:"La Perle, Vice City",cap:"—",rec:"Carta",where:"Prédio a sudoeste do Pay 'n' Spray, prateleira da sala grande do térreo.",steps:["Pegue a carta na prateleira."],img:[["a17","Mapa"],["a18","Local"]],src:["PowerPyx","https://www.powerpyx.com/gta-6-ed-comics-universe-collectible-card-set-locations/"]},
+{c:"cartas",id:"side-effect",t:"Side Effect",reg:"Port Gellhorn",cap:"Capítulo 2",rec:"Carta",where:"Quarto de um trailer no meio da área a noroeste do Dunk's Trailer.",steps:["Entre no trailer do meio e pegue a carta no quarto."],img:[["a15","Mapa"],["a16","Local"]],src:["PowerPyx","https://www.powerpyx.com/gta-6-ed-comics-universe-collectible-card-set-locations/"]},
+{c:"cartas",id:"serena",t:"Serena (Ouro) e Maximus Goldbart",reg:"Peacock Estates / Waning Sands",cap:"—",rec:"Cartas",where:"Nas garagens do Piccia Furia e do Pegassi Vitello.",steps:["Veja os itens dos carros para o mapa."],img:[["a23","Garagem do Furia"],["a25","Garagem do Vitello"]],src:["PowerPyx","https://www.powerpyx.com/gta-6-nine1nine-dancers-collectible-card-set-locations/"]},
+{c:"dinheiro",id:"galpao",t:"Galpão com os corpos (~$13.000)",reg:"South Vice-Dale County",cap:"Início",rec:"Dinheiro, drogas, 3 armas, carta",where:"A nordeste de Hamlet, a umas 3 milhas da casa do Jason. Sem ícone no mapa.",steps:["Reviste os corpos e o chão.","Abra a caixa de ferramentas amarela de fora.","Confira a van atrás da porta de enrolar."],img:[["a01","Seta vermelha no galpão"],["a02","Dentro do galpão"]],src:["Beebom","https://beebom.com/gta-6-best-money-spots/"]},
+{c:"dinheiro",id:"apollo",t:"Apollo Aggregates (~$14.400)",reg:"Leste de Hamlet",cap:"Início",rec:"Dinheiro marcado",where:"Galpão vermelho a sudeste das três piscinas retangulares perto da rodovia.",steps:["Pegue a bolsa perto da van pintada (cerca de $6.000 em notas marcadas).","Leve um carro com porta-malas e venda no Brian's Lockup."],img:[],src:["GTA Boom","https://www.gtaboom.com/gta-6-apollo-aggregates-warehouse-stash-5820"]},
+{c:"dinheiro",id:"hamlet",t:"Motel do tigre e prédio industrial",reg:"Sul de Hamlet",cap:"Início",rec:"~$1.600 + sniper + escopeta",where:"Ao sul de Hamlet, na direção da rodovia.",steps:["Siga os gritos: um tigre ataca um homem no motel. Cofre com $1.000 e cocaína.","No prédio industrial, dinheiro na mesa e na caixa amarela."],img:[["a03","Pontos de Hamlet"],["a04","Prédio industrial"]],src:["Beebom","https://beebom.com/gta-6-best-money-spots/"]},
+{c:"dinheiro",id:"papagaio",t:"Papagaio da Three Sheets (~$1.500)",reg:"Key Lento",cap:"Capítulo 1",rec:"Dinheiro escondido",where:"Pátio atrás da loja Three Sheets, ao norte do Pay 'n' Spray de Key Lento.",steps:["Entre pela cerca quebrada.","Fale com o papagaio vermelho e azul da gaiola do meio.","O dinheiro está numa grade de ventilação ao lado do gerador. Tem também um cofre."],img:[["a05","Exotic Animals Front"]],src:["GTA Boom","https://www.gtaboom.com/gta-6-early-money-the-three-sheets-liquor-parrot-stash-555d"]},
+{c:"dinheiro",id:"avioes",t:"Aviões caídos (~$1.000 cada)",reg:"Grassrivers",cap:"Qualquer hora",rec:"Drogas",where:"Vários pontos; siga a fumaça.",steps:["Pegue as drogas e o sinalizador no corpo perto. Saia rápido."],img:[["a06","Aviões caídos"]],src:["Beebom","https://beebom.com/gta-6-best-money-spots/"]},
+{c:"dinheiro",id:"kingfisher",t:"Complexo Kingfisher",reg:"Grassrivers",cap:"Trabalho do Donnie",rec:"Dinheiro, drogas, rifle",where:"Vá de barco.",steps:["Limpe o complexo e reviste os prédios."],img:[["a07","Complexo"]],src:["Beebom","https://beebom.com/gta-6-best-money-spots/"]},
+{c:"dinheiro",id:"freddie",t:"Pagamento do Freddie",nv:1,reg:"North Leonard County",cap:"Missão escondida",rec:"Dinheiro + Dubsta",where:"O Freddie paga para você testar as defesas do bunker.",steps:["Faça o item “Furacões” em Easter eggs."],img:[["n24","Bunker no mapa"]],src:["GameSpot","https://www.gamespot.com/articles/how-to-unlock-hurricanes-in-gta-6/"]},
+{c:"tesouros",id:"liberar",t:"Como liberar a caça ao tesouro",reg:"Key Lento",cap:"Capítulo 1",rec:"Itens para vender ao Kenton",where:"Missão Island Dreams, do Kenton Rees. Depois, ícones roxos de naufrágio aparecem em volta das Keys.",steps:["Termine Island Dreams.","Mergulhe com o detector: quando a luz fica verde, nade na direção que estava procurando.","Venda os itens no balcão do Kenton."],warn:"O oxigênio acaba e há tubarões.",img:[["a30","Detector de metais"],["a31","Venda ao Kenton"]],src:["GTA Boom","https://www.gtaboom.com/gta-6-treasure-hunting-2b73"]},
+{c:"tesouros",id:"la-noche",t:"Nuestra Señora de la Noche",reg:"Sudeste de Key Lento",cap:"Cap. 1",rec:"7 itens",where:"Logo a sudeste de Key Lento; escolha o círculo mais perto da ilha.",steps:["Itens: pedra roxa, estátua de serpente, cachimbo de dragão, castiçal e mais 3."],img:[["a27","Mapa"]],src:["GTA Boom","https://www.gtaboom.com/gta-6-treasure-hunting-2b73"]},
+{c:"tesouros",id:"etica",t:"Nuestra Señora de la Ética Laxa",reg:"Sul da La Noche",cap:"Cap. 1",rec:"5 itens",where:"Ao sul da La Noche.",steps:["Pingente de ouro: debaixo das madeiras quebradas no meio do navio.","Também tem cálice de ouro e colher cerimonial."],img:[["a28","Mapa"]],src:["GTA Boom","https://www.gtaboom.com/gta-6-treasure-hunting-2b73"]},
+{c:"tesouros",id:"ocio",t:"Nuestra Señora del Ocio",reg:"Leste de Key Lento",cap:"Cap. 1",rec:"10 dobrões de ouro",where:"Depois da ilha a nordeste da loja do Kenton.",steps:["4 pontos de escavação. O último fica no convés, dentro do casco."],img:[["a29","Mapa"],["a08","Baú no fundo do mar"]],src:["GTA Boom","https://www.gtaboom.com/gta-6-treasure-hunting-2b73"]},
+{c:"tesouros",id:"outros-naufragios",t:"Cinco Torres, Lujuriosa e Santa Sierra",reg:"Keys",cap:"Cap. 1",rec:"6 itens cada",where:"Cinco Torres: sudeste de Key Lento, ao lado da ilha em gancho. Lujuriosa: sudoeste da ilha em gancho. Santa Sierra: a leste de dois naufrágios, perto da cadeia de ilhas.",steps:["Use o barco do Kenton, que fica perto da loja."],img:[],src:["SlashGear","https://www.slashgear.com/2322274/gta-6-how-to-make-money-early-underwater-shipwreck-treasure-dives-locations/"]}
+];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let done={};try{done=JSON.parse(localStorage.getItem("gta6done")||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem("gta6done",JSON.stringify(done))}catch(e){}};
+let cat="misterios",cur=null,q="";
+const tabs=$("#tabs"),list=$("#list"),main=$("#main"),wrap=$("#wrap");
+function renderTabs(){tabs.innerHTML=C.map(c=>`<button class="tab" role="tab" id="t-${c.id}" aria-selected="${c.id===cat}">${esc(c.n)}<b>${D.filter(d=>d.c===c.id).length}</b></button>`).join("")}
+function items(){const s=q.trim().toLowerCase();return D.filter(d=>s?(d.t+" "+d.reg+" "+d.where+" "+d.rec+" "+d.steps.join(" ")).toLowerCase().includes(s):d.c===cat)}
+function renderList(){const L=items();const all=D.filter(d=>d.c===cat),k=all.filter(d=>done[d.id]).length;
+$("#prog").innerHTML=q?`${L.length} resultado(s) em todas as categorias`:`${k} de ${all.length} feitos<div class="bar"><i style="width:${all.length?k/all.length*100:0}%"></i></div>`;
+list.innerHTML=L.length?L.map(d=>`<button class="item${done[d.id]?" done":""}" data-id="${d.id}" aria-current="${cur&&cur.id===d.id}">${d.img.length?`<img class="th" src="i/${d.img[0][0]}.jpg" alt="" loading="lazy">`:`<span class="ph">?</span>`}<span><span class="it">${esc(d.t)}${d.nv?'<span class="new">novo</span>':""}</span><span class="is">${esc(d.reg)}</span></span></button>`).join(""):`<p class="empty">Nada encontrado. Tente outra palavra.</p>`}
+function renderDetail(d){if(!d){main.innerHTML="";return}
+const im=d.img;const hero=im.length?`<div class="hero" id="hero"><img id="big" src="i/${im[0][0]}.jpg" alt="${esc(im[0][1])}"><span class="cap" id="cap">${esc(im[0][1])}</span></div>${im.length>1?`<div class="strip">${im.map((x,i)=>`<button data-i="${i}" aria-pressed="${i===0}" aria-label="${esc(x[1])}"><img src="i/${x[0]}.jpg" alt="" loading="lazy"></button>`).join("")}</div>`:""}`:`<div class="noimg">Ainda não há print do mapa para este item. Use o ícone no mapa do jogo ou o <a href="https://www.gtabase.com/pt/gta-6/mapa/">mapa interativo do GTA Base</a>.</div>`;
+main.innerHTML=`<article class="card">${hero}<div class="body"><button class="btn back" id="back">← Voltar à lista</button><h2>${esc(d.t)}</h2><div class="tags"><span class="tag">${esc(d.reg)}</span><span class="tag c">${esc(d.cap)}</span><span class="tag r">${esc(d.rec)}</span></div><h3>Onde fica</h3><p>${esc(d.where)}</p><h3>Como fazer</h3><ol class="steps">${d.steps.map(s=>`<li>${esc(s)}</li>`).join("")}</ol>${d.warn?`<p class="warn">${esc(d.warn)}</p>`:""}<div class="acts"><button class="btn${done[d.id]?" on":""}" id="mark">${done[d.id]?"✓ Feito":"Marcar como feito"}</button><span class="src">Fonte: <a href="${d.src[1]}">${esc(d.src[0])}</a></span></div></div></article>`}
+function open(id,push){const d=D.find(x=>x.id===id);if(!d)return;cur=d;if(!q&&d.c!==cat){cat=d.c;renderTabs()}renderList();renderDetail(d);wrap.classList.add("detail");if(push!==false&&location.hash!=="#"+id)history.replaceState(null,"","#"+id);if(window.innerWidth<=820)window.scrollTo(0,0)}
+function pickCat(c){cat=c;q="";$("#q").value="";renderTabs();const f=D.find(d=>d.c===c);cur=null;renderList();if(window.innerWidth>820&&f)open(f.id);else{main.innerHTML="";wrap.classList.remove("detail")}}
+tabs.addEventListener("click",e=>{const b=e.target.closest(".tab");if(b)pickCat(b.id.slice(2))});
+list.addEventListener("click",e=>{const b=e.target.closest(".item");if(b)open(b.dataset.id)});
+$("#q").addEventListener("input",e=>{q=e.target.value;renderList()});
+main.addEventListener("click",e=>{
+const t=e.target.closest(".strip button");if(t&&cur){const x=cur.img[+t.dataset.i];$("#big").src=`i/${x[0]}.jpg`;$("#cap").textContent=x[1];main.querySelectorAll(".strip button").forEach(b=>b.setAttribute("aria-pressed",b===t));return}
+if(e.target.closest("#hero")){$("#zimg").src=$("#big").src;$("#zoom").classList.add("show");return}
+if(e.target.closest("#mark")&&cur){done[cur.id]=!done[cur.id];if(!done[cur.id])delete done[cur.id];save();renderList();renderDetail(cur);return}
+if(e.target.closest("#back")){wrap.classList.remove("detail");cur=null;renderList()}});
+$("#zoom").addEventListener("click",()=>$("#zoom").classList.remove("show"));
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("#zoom").classList.remove("show");if(!cur||!cur.img.length||document.activeElement===$("#q"))return;const bs=[...main.querySelectorAll(".strip button")];if(!bs.length)return;const i=bs.findIndex(b=>b.getAttribute("aria-pressed")==="true");if(e.key==="ArrowRight"&&i<bs.length-1)bs[i+1].click();if(e.key==="ArrowLeft"&&i>0)bs[i-1].click()});
+window.addEventListener("hashchange",()=>{const id=location.hash.slice(1);if(id)open(id,false)});
+renderTabs();const h=location.hash.slice(1);if(h&&D.some(d=>d.id===h))open(h,false);else pickCat("misterios");
+}
+</script>
+</body>
+</html>
