@@ -1,0 +1,12 @@
+{
+  "name": "mapa-gta6-ferramentas",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "tiles": "node cortar-tiles.mjs",
+    "tiles:teste": "node cortar-tiles.mjs --teste --saida ../mapa/tiles"
+  },
+  "dependencies": {
+    "sharp": "^0.34.0"
+  }
+}

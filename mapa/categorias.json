@@ -1,0 +1,51 @@
+[
+ {"id":"servicos","nome":"Serviços","cats":[
+  {"id":"atm","nome":"Caixa eletrônico","icone":"$","cor":"#2e9e5b"},
+  {"id":"banco","nome":"Banco","icone":"🏦","cor":"#b8860b"},
+  {"id":"posto","nome":"Posto de gasolina","icone":"⛽","cor":"#e67e22"},
+  {"id":"ammu","nome":"Loja de armas","icone":"🔫","cor":"#c0392b"},
+  {"id":"pnspray","nome":"Pay 'N' Spray e lava-rápido","icone":"🎨","cor":"#16a085"},
+  {"id":"oficina","nome":"Oficina e garagem","icone":"🔧","cor":"#34495e"},
+  {"id":"garagem","nome":"Garagem à venda","icone":"🅿️","cor":"#3b6fd8"},
+  {"id":"esconderijo","nome":"Esconderijo","icone":"🏠","cor":"#8e44ad"},
+  {"id":"hospital","nome":"Hospital e farmácia","icone":"🏥","cor":"#e74c3c"},
+  {"id":"policia","nome":"Polícia e prisão","icone":"🚓","cor":"#2c3e94"}
+ ]},
+ {"id":"compras","nome":"Compras","cats":[
+  {"id":"roupa","nome":"Roupas e calçados","icone":"👕","cor":"#d63384"},
+  {"id":"beleza","nome":"Cabelo e tatuagem","icone":"✂️","cor":"#b5179e"},
+  {"id":"mercado","nome":"Mercado, bebidas e eletrônicos","icone":"🛒","cor":"#f39c12"},
+  {"id":"joalheria","nome":"Joalheria","icone":"💎","cor":"#1abc9c"},
+  {"id":"loja","nome":"Outras lojas","icone":"🏪","cor":"#d35400"}
+ ]},
+ {"id":"comida","nome":"Comida e noite","cats":[
+  {"id":"comida","nome":"Restaurante e lanchonete","icone":"🍔","cor":"#e1701a"},
+  {"id":"bar","nome":"Bar e boate","icone":"🍸","cor":"#9b2fae"}
+ ]},
+ {"id":"transporte","nome":"Transporte","cats":[
+  {"id":"onibus","nome":"Ponto de ônibus","icone":"🚌","cor":"#2980b9"},
+  {"id":"trem","nome":"Trem e metrô","icone":"🚆","cor":"#1f618d"},
+  {"id":"aeroporto","nome":"Aeroporto","icone":"✈️","cor":"#5d6d7e"},
+  {"id":"marina","nome":"Marina","icone":"⛵","cor":"#0b6e79"},
+  {"id":"transporte","nome":"Outros (pontes, estações)","icone":"🛣️","cor":"#7f8c8d","off":true}
+ ]},
+ {"id":"lugares","nome":"Lugares","cats":[
+  {"id":"marco","nome":"Pontos turísticos","icone":"📍","cor":"#ff3d7f"},
+  {"id":"hotel","nome":"Hotel","icone":"🏨","cor":"#6c5ce7"},
+  {"id":"lazer","nome":"Lazer e esporte","icone":"🎡","cor":"#00a8a8"},
+  {"id":"governo","nome":"Prédios públicos e igrejas","icone":"🏛️","cor":"#8d6e63"},
+  {"id":"personagem","nome":"Lugares de personagens","icone":"👤","cor":"#ff7a59"},
+  {"id":"natureza","nome":"Natureza","icone":"🌴","cor":"#27ae60","off":true},
+  {"id":"industria","nome":"Indústria e escritórios","icone":"🏭","cor":"#95a5a6","off":true},
+  {"id":"residencial","nome":"Residencial","icone":"🏘️","cor":"#a1887f","off":true},
+  {"id":"inspirados","nome":"Prédios sem nome (inspirados em lugares reais)","icone":"🏙️","cor":"#7a8ca0","off":true},
+  {"id":"outros","nome":"Outros prédios","icone":"•","cor":"#9aa5ad","off":true}
+ ]},
+ {"id":"coleta","nome":"Roubos e colecionáveis","cats":[
+  {"id":"cofre","nome":"Cofre","icone":"🔐","cor":"#7f8c8d"},
+  {"id":"carta","nome":"Carta colecionável","icone":"🃏","cor":"#e84393"},
+  {"id":"tesouro","nome":"Tesouro","icone":"💰","cor":"#f1c40f"},
+  {"id":"naufragio","nome":"Naufrágio","icone":"⚓","cor":"#0b6e79"},
+  {"id":"veiculo-raro","nome":"Veículo raro","icone":"🚗","cor":"#ff3d7f"}
+ ]}
+]

@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mapa interativo de Leonida · GTA VI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<style>
+/* Mesma paleta do guia (index.html): rosa flamingo, mar teal, sol amarelo. Anton + Inter. */
+:root{color-scheme:light dark;--bg:light-dark(#fff7f2,#0f1a24);--panel:light-dark(#ffffff,#16242f);--ink:light-dark(#1b1320,#f3eef2);--mute:light-dark(#6b5c66,#a9b4bd);--line:light-dark(#f0d9de,#263845);--pink:#ff3d7f;--pinkd:light-dark(#d81b60,#ff6f9e);--sea:light-dark(#0b6e79,#3cc6c9);--sun:#ffc23d;--w:340px}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%}
+body{background:#2f90b0;color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+#map{position:fixed;inset:0 0 0 var(--w)}
+.painel{position:fixed;left:0;top:0;bottom:0;width:var(--w);background:var(--bg);border-right:1.5px solid var(--line);display:flex;flex-direction:column;z-index:3}
+.cab{background:linear-gradient(180deg,#ff3d7f 0%,#ff7a59 100%);color:#fff;padding:16px 16px 14px}
+.cab h1{font:400 32px/1 Anton,Impact,sans-serif;margin:0;letter-spacing:.01em}
+.cab a{color:#fff;font-size:14px;font-weight:600}
+.cab .lin{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:6px}
+.rol{overflow-y:auto;padding:12px 14px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.rol>*{flex-shrink:0}
+.busca{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--panel)}
+.busca:focus{outline:none;border-color:var(--pink)}
+.res{display:flex;flex-direction:column;gap:4px}
+.res button{text-align:left;border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:7px 10px;cursor:pointer}
+.res button small{display:block;color:var(--mute);font-size:12px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);border:1.5px solid var(--line);border-radius:12px;overflow:hidden}
+.seg button{border:0;background:var(--panel);padding:8px 4px;cursor:pointer;font-weight:600;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--pink);color:#fff}
+.linha{display:flex;gap:6px;flex-wrap:wrap}
+.btn{border:1.5px solid var(--line);background:var(--panel);border-radius:10px;padding:7px 12px;cursor:pointer;font-weight:600;font-size:14px}
+.btn:hover{border-color:var(--pink)}
+.btn.on{background:var(--sea);border-color:var(--sea);color:#fff}
+.btn.pri{background:var(--pink);border-color:var(--pink);color:#fff}
+.prog{font-size:13px;color:var(--mute)}
+.bar{height:6px;border-radius:6px;background:var(--line);overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;background:var(--sea);transition:width .3s}
+.grupo{border:1.5px solid var(--line);border-radius:14px;background:var(--panel);overflow:hidden}
+.gcab{display:flex;align-items:center;gap:8px;width:100%;border:0;background:none;padding:10px 12px;cursor:pointer;font:400 17px Anton,sans-serif;letter-spacing:.03em;text-transform:uppercase;text-align:left}
+.gcab span{flex:1}
+.gcab small{font:600 12px Inter,sans-serif;color:var(--mute)}
+.grupo.fechado .cats{display:none}
+.cats{display:flex;flex-direction:column;padding:0 6px 8px}
+.cat{display:grid;grid-template-columns:28px 1fr auto auto;gap:8px;align-items:center;padding:5px 6px;border-radius:9px;cursor:pointer;border:0;background:none;text-align:left;width:100%}
+.cat:hover{background:color-mix(in srgb,var(--pink) 8%,transparent)}
+.cat.off{opacity:.45}
+.cat .ic{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:14px;color:#fff;font-weight:700;border:2px solid #fff;box-shadow:0 0 0 1px var(--line)}
+.cat .n{font-size:14px;font-weight:500}
+.cat .ct{font-size:12px;color:var(--mute)}
+.cat .so{font-size:11px;border:1px solid var(--line);border-radius:6px;padding:1px 6px;background:var(--bg)}
+.vazio{font-size:13px;color:var(--mute);padding:4px 8px 8px}
+.ficha{position:fixed;right:16px;top:16px;width:min(380px,calc(100vw - var(--w) - 32px));max-height:calc(100% - 32px);overflow:auto;background:var(--panel);border:1.5px solid var(--line);border-radius:18px;z-index:4;box-shadow:0 12px 40px rgba(0,0,0,.25)}
+.ficha .fotos{display:flex;gap:6px;overflow-x:auto;background:#0f1a24}
+.ficha .fotos img{height:170px;width:auto;max-width:none;cursor:zoom-in;display:block}
+.ficha .corpo{padding:16px 18px 18px}
+.ficha h2{font:400 26px/1.1 Anton,Impact,sans-serif;margin:0 0 8px;letter-spacing:.01em}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--pink) 13%,var(--panel));color:var(--pinkd)}
+.desc{margin:12px 0 0;font-size:14px}
+.desc ul{margin:4px 0 8px;padding-left:20px}
+.desc p{margin:0 0 6px}
+.coord{font:12px ui-monospace,Consolas,monospace;color:var(--mute);margin-top:10px}
+.fechar{position:sticky;top:8px;float:right;margin:8px 8px 0 0;width:34px;height:34px;border-radius:50%;border:0;background:rgba(15,26,36,.75);color:#fff;cursor:pointer;font-size:18px;z-index:1}
+.acoes{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.acoes a{text-decoration:none}
+.editor{position:fixed;right:16px;bottom:16px;width:min(360px,calc(100vw - var(--w) - 32px));background:var(--panel);border:2px solid var(--sun);border-radius:16px;padding:14px 16px;z-index:5;box-shadow:0 12px 40px rgba(0,0,0,.25);display:flex;flex-direction:column;gap:8px}
+.editor h3{margin:0;font:400 20px Anton,sans-serif;letter-spacing:.02em}
+.editor label{font-size:13px;font-weight:600;display:flex;flex-direction:column;gap:3px}
+.editor input,.editor select,.editor textarea{border:1.5px solid var(--line);border-radius:9px;padding:7px 9px;background:var(--bg);font-size:14px}
+.editor textarea{min-height:64px;resize:vertical}
+.editor .dica{font-size:12px;color:var(--mute);margin:0}
+.aviso{position:fixed;left:calc(var(--w) + 16px);top:16px;max-width:520px;background:var(--panel);border-left:5px solid var(--sun);border-radius:12px;padding:12px 16px;z-index:2;font-size:14px;box-shadow:0 6px 20px rgba(0,0,0,.2)}
+.aviso code{font-size:13px;background:var(--bg);padding:1px 5px;border-radius:5px}
+.zoomimg{position:fixed;inset:0;background:rgba(5,10,15,.92);display:none;place-items:center;z-index:9;cursor:zoom-out;padding:20px}
+.zoomimg.show{display:grid}
+.zoomimg img{max-width:100%;max-height:100%}
+.abrir{display:none}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1b1320;color:#fff;padding:9px 16px;border-radius:10px;font-size:14px;z-index:10;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+.maplibregl-ctrl-group button{width:36px;height:36px}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+@media (max-width:820px){
+ :root{--w:0px}
+ .painel{width:min(88vw,360px);transform:translateX(-102%);transition:transform .25s;box-shadow:0 0 40px rgba(0,0,0,.35)}
+ .painel.aberto{transform:none}
+ .abrir{display:block;position:fixed;left:12px;top:12px;z-index:4;border:0;background:var(--pink);color:#fff;font-weight:700;border-radius:12px;padding:10px 14px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+ .ficha{left:8px;right:8px;top:auto;bottom:8px;width:auto;max-height:62vh}
+ .editor{left:8px;right:8px;width:auto;bottom:8px}
+ .aviso{left:12px;right:12px;top:64px}
+}
+</style>
+</head>
+<body>
+<div id="map" aria-label="Mapa de Leonida"></div>
+<button class="abrir" id="abrir" aria-controls="painel">☰ Filtros</button>
+<aside class="painel" id="painel">
+ <div class="cab">
+  <h1>Mapa de Leonida</h1>
+  <div class="lin"><span id="total">Carregando…</span><a href="index.html">← Guia</a></div>
+ </div>
+ <div class="rol">
+  <input class="busca" id="q" type="search" placeholder="Buscar no mapa" aria-label="Buscar no mapa" autocomplete="off">
+  <div class="res" id="res"></div>
+  <div class="seg" role="group" aria-label="Mostrar">
+   <button data-m="todos" aria-pressed="true">Todos</button>
+   <button data-m="achados" aria-pressed="false">Só achados</button>
+   <button data-m="faltam" aria-pressed="false">Faltam</button>
+  </div>
+  <div class="linha">
+   <button class="btn" id="mostrar">👁️ Mostrar tudo</button>
+   <button class="btn" id="ocultar">🙈 Ocultar tudo</button>
+   <button class="btn" id="btnEditor" aria-pressed="false">✏️ Editor</button>
+  </div>
+  <div class="prog" id="prog"></div>
+  <div id="grupos"></div>
+ </div>
+</aside>
+<div class="aviso" id="aviso" hidden></div>
+<section class="ficha" id="ficha" hidden aria-live="polite"></section>
+<section class="editor" id="editor" hidden>
+ <h3>✏️ Modo editor</h3>
+ <p class="dica" id="edDica">Clique no mapa para pegar a posição.</p>
+ <div class="coord" id="edPos">—</div>
+ <div class="linha"><button class="btn" id="edCopiar" disabled>Copiar pos para o guia</button></div>
+ <label>Tipo
+  <select id="edTipo"><option value="ponto">Ponto</option><option value="state">Nome: estado</option><option value="county">Nome: condado</option><option value="area">Nome: área</option><option value="district">Nome: bairro</option><option value="place">Nome: lugar</option></select>
+ </label>
+ <label>Nome <input id="edNome" maxlength="80"></label>
+ <label id="edCatL">Categoria <select id="edCat"></select></label>
+ <label id="edDescL">Descrição (aceita **negrito**, _itálico_ e listas com "- ") <textarea id="edDesc"></textarea></label>
+ <label id="edFotL">Fotos (caminhos separados por vírgula, ex.: i/a01.jpg) <input id="edFot"></label>
+ <div class="linha"><button class="btn pri" id="edAdd" disabled>Adicionar</button></div>
+ <p class="dica" id="edConta"></p>
+ <div class="linha"><button class="btn" id="edExpP">⬇ pontos.json</button><button class="btn" id="edExpR">⬇ regioes.json</button><button class="btn" id="edLimpar">Apagar novos</button></div>
+</section>
+<div class="zoomimg" id="zoomimg"><img alt=""></div>
+<div class="toast" id="toast"></div>
+<script src="guia-dados.js"></script>
+<script>
+{
+/* ===== Configuração =====
+   Esquema de coordenadas: o mapa inteiro ocupa o tile z8 x=127 y=127 do Web Mercator
+   (lng -1.40625 → 0, lat 0 → 1.40611). Ver docs/ENGENHARIA-REVERSA.md. */
+const CFG={
+ tiles:"mapa/tiles/{z}/{x}/{y}.webp",
+ meta:"mapa/tiles/tiles.json",
+ dados:{cats:"mapa/categorias.json",pontos:"mapa/pontos.json",gtadb:"mapa/pontos-gtadb.json",regioes:"mapa/regioes.json"},
+ limites:[[-1.6,-0.15],[0.2,1.55]],
+ centro:[-0.703,0.703],zoom:9,minZoom:8,maxZoom:17.5,
+ mar:"#2f90b0"
+};
+const CREDITO='Mapa e pontos: <a href="https://map.gtadb.org" target="_blank" rel="noopener">GTADB</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>) · arte do mapa © Rockstar Games';
+const LS={on:"gta6mapaOn",achados:"gta6mapaAchados",novos:"gta6mapaNovos",novosReg:"gta6mapaNovosReg"};
+const GUIA_IC={misterios:["👁️","#7b2ff7"],carros:["🚗","#ff3d7f"],armas:["🔫","#c0392b"],cartas:["🃏","#e84393"],dinheiro:["💵","#2e9e5b"],tesouros:["⚓","#0b6e79"]};
+const ZOOM_REG={state:[8,9.2,40],county:[8.4,11.2,26],area:[9.4,13.8,20],district:[10.8,15.5,16],place:[11.6,18,13]};
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ler=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const gravar=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const r6=v=>Math.round(v*1e6)/1e6;
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("show"),1800)}
+function md(t){ // markdown mínimo e seguro
+ const linhas=esc(t).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/(^|\W)_(.+?)_(?=\W|$)/g,"$1<i>$2</i>").split(/\n/);
+ let h="",lista=false;
+ for(const l of linhas){if(/^\s*- /.test(l)){if(!lista){h+="<ul>";lista=true}h+="<li>"+l.replace(/^\s*- /,"")+"</li>"}else{if(lista){h+="</ul>";lista=false}if(l.trim())h+="<p>"+l+"</p>"}}
+ return h+(lista?"</ul>":"");
+}
+async function json(url,padrao){try{const r=await fetch(url);if(!r.ok)throw 0;return await r.json()}catch(e){return padrao}}
+
+/* ===== Estado ===== */
+let GRUPOS=[],CAT={},PONTOS=[],REG=[],META=null;
+let on=new Set(ler(LS.on,null)||[]),primeiraVez=!localStorage.getItem(LS.on);
+let achados=ler(LS.achados,{}),novos=ler(LS.novos,[]),novosReg=ler(LS.novosReg,[]);
+let modo="todos",busca="",editor=false,sel=null,pick=null,base={pontos:[],gtadb:[],regioes:[]};
+
+function montarPontos(){
+ const guia=(window.GUIA_D||[]).filter(d=>Array.isArray(d.pos)).map(d=>({id:"guia-"+d.id,c:"guia-"+d.c,n:d.t,lat:d.pos[0],lng:d.pos[1],d:d.where+(d.rec?"\n\n**Recompensa:** "+d.rec:""),f:d.img.map(x=>"i/"+x[0]+".jpg"),guia:d.id}));
+ PONTOS=[...base.gtadb,...base.pontos,...novos.map(p=>({...p,novo:1})),...guia].filter(p=>CAT[p.c]);
+ REG=[...base.regioes,...novosReg];
+}
+function geo(){return{type:"FeatureCollection",features:PONTOS.map((p,i)=>({type:"Feature",id:i,geometry:{type:"Point",coordinates:[p.lng,p.lat]},properties:{id:p.id,c:p.c,n:p.n,a:achados[p.id]?1:0}}))}}
+function geoReg(){return{type:"FeatureCollection",features:REG.map((r,i)=>({type:"Feature",geometry:{type:"Point",coordinates:[r.lng,r.lat]},properties:{t:r.t,i:"rg-"+i,o:i}}))}}
+
+/* ===== Ícones e rótulos desenhados em canvas (sem sprite e sem servidor de fontes) ===== */
+function icone(cat){
+ const s=64,c=document.createElement("canvas");c.width=c.height=s;const x=c.getContext("2d");
+ x.beginPath();x.arc(s/2,s/2,s/2-4,0,Math.PI*2);x.fillStyle=cat.cor||"#ff3d7f";x.fill();x.lineWidth=5;x.strokeStyle="#fff";x.stroke();
+ x.textAlign="center";x.textBaseline="middle";const t=cat.icone||"•";
+ x.font=/^[\x20-\x7e]{1,2}$/.test(t)?"700 30px Inter,sans-serif":"28px 'Segoe UI Emoji','Apple Color Emoji','Noto Color Emoji',sans-serif";
+ x.fillStyle="#fff";x.fillText(t,s/2,s/2+2);
+ return x.getImageData(0,0,s,s);
+}
+function rotulo(r){
+ const [,,px]=ZOOM_REG[r.t]||ZOOM_REG.place;const f=px*2;const linhas=String(r.n).split("\n");
+ const c=document.createElement("canvas"),x=c.getContext("2d");
+ const fonte=(r.t==="state"||r.t==="county"?"400 ":"700 ")+f+"px "+(r.t==="state"||r.t==="county"?"Anton,Impact,sans-serif":"Inter,sans-serif");
+ x.font=fonte;const txt=linhas.map(l=>r.t==="state"||r.t==="county"||r.t==="area"?l.toUpperCase():l);
+ const w=Math.ceil(Math.max(...txt.map(l=>x.measureText(l).width)))+f,h=Math.ceil(f*1.15*txt.length+f*.4);
+ c.width=w;c.height=h;x.font=fonte;x.textAlign="center";x.textBaseline="middle";x.lineJoin="round";
+ if(r.t==="state"||r.t==="county")x.letterSpacing=Math.round(f*.08)+"px";
+ txt.forEach((l,i)=>{const y=f*.7+i*f*1.15;x.lineWidth=f*.22;x.strokeStyle="rgba(15,26,36,.85)";x.strokeText(l,w/2,y);x.fillStyle=r.t==="state"?"rgba(255,255,255,.85)":"#fff";x.fillText(l,w/2,y)});
+ return x.getImageData(0,0,w,h);
+}
+
+/* ===== Mapa ===== */
+let map;
+async function iniciar(){
+ if(location.protocol==="file:"){aviso(`Abra por um servidor local para o mapa carregar os dados: na pasta do projeto rode <code>npx serve .</code> e abra <code>http://localhost:3000/mapa.html</code>.`)}
+ const [cats,pts,gtadb,reg,meta]=await Promise.all([json(CFG.dados.cats,[]),json(CFG.dados.pontos,[]),json(CFG.dados.gtadb,[]),json(CFG.dados.regioes,[]),json(CFG.meta,null)]);
+ META=meta;base={pontos:pts,gtadb,regioes:reg};
+ const guiaG={id:"guia",nome:"Do guia",cats:(window.GUIA_C||[]).map(c=>({id:"guia-"+c.id,nome:c.n,icone:(GUIA_IC[c.id]||["★"])[0],cor:(GUIA_IC[c.id]||[,"#ff3d7f"])[1]}))};
+ GRUPOS=[guiaG,...cats];CAT={};GRUPOS.forEach(g=>g.cats.forEach(c=>CAT[c.id]={...c,grupo:g.id}));
+ if(primeiraVez)on=new Set(Object.keys(CAT).filter(id=>!CAT[id].off));
+ montarPontos();
+ if(!META&&location.protocol!=="file:")aviso(`Ainda não há imagem do mapa. Corte a sua com <code>node ferramentas/cortar-tiles.mjs sua-imagem.png</code> (ou <code>npm run tiles:teste</code> na pasta <code>ferramentas</code> para uma grade de teste).`);
+
+ const sources={},layers=[{id:"fundo",type:"background",paint:{"background-color":CFG.mar}}];
+ if(META){
+  sources.base={type:"raster",tiles:[new URL(".",location.href).href+CFG.tiles],tileSize:512,minzoom:META.base.minzoom,maxzoom:META.base.maxzoom,bounds:META.base.bounds};
+  layers.push({id:"base",type:"raster",source:"base",paint:{"raster-fade-duration":0}});
+  if(META.fino){sources.fino={type:"raster",tiles:[new URL(".",location.href).href+CFG.tiles],tileSize:512,minzoom:META.fino.minzoom,maxzoom:META.fino.maxzoom,bounds:META.fino.bounds};
+   layers.push({id:"fino",type:"raster",source:"fino",minzoom:META.fino.minzoom,paint:{"raster-fade-duration":0}})}
+ }
+ map=new maplibregl.Map({container:"map",style:{version:8,sources,layers},center:CFG.centro,zoom:CFG.zoom,minZoom:CFG.minZoom,maxZoom:CFG.maxZoom,maxBounds:CFG.limites,renderWorldCopies:false,attributionControl:{compact:true,customAttribution:CREDITO},dragRotate:false,pitchWithRotate:false,touchPitch:false});
+ window.mapa=map; // útil para depurar no console
+ map.touchZoomRotate.disableRotation();
+ map.addControl(new maplibregl.NavigationControl({showCompass:false}),"bottom-right");
+ map.on("styleimagemissing",e=>{if(!map.hasImage(e.id))map.addImage(e.id,icone({cor:"#999",icone:"?"}),{pixelRatio:2})});
+ map.on("load",async()=>{
+  try{await document.fonts.load("40px Anton");await document.fonts.load("700 20px Inter")}catch(e){}
+  for(const id in CAT)map.addImage("c-"+id,icone(CAT[id]),{pixelRatio:2});
+  map.addSource("regioes",{type:"geojson",data:geoReg()});
+  map.addSource("pontos",{type:"geojson",data:geo()});
+  map.addSource("sel",{type:"geojson",data:{type:"FeatureCollection",features:[]}});
+  desenharRotulos();
+  for(const t of ["nature","area","county","state"].concat(["district","place"])){const z=ZOOM_REG[t]||[9.6,13.8];
+   map.addLayer({id:"reg-"+t,type:"symbol",source:"regioes",filter:["==",["get","t"],t],minzoom:z[0],maxzoom:z[1],layout:{"icon-image":["get","i"],"icon-padding":3,"symbol-sort-key":["get","o"],"icon-size":["interpolate",["linear"],["zoom"],z[0],.55,z[1],1.05]},paint:{"icon-opacity":["interpolate",["linear"],["zoom"],z[0],0,z[0]+.4,.95,z[1]-.4,.95,z[1],0]}})}
+  map.addLayer({id:"sel",type:"circle",source:"sel",paint:{"circle-radius":["interpolate",["linear"],["zoom"],8,14,14,22],"circle-color":"rgba(255,194,61,.35)","circle-stroke-color":"#ffc23d","circle-stroke-width":3}});
+  map.addLayer({id:"pontos",type:"symbol",source:"pontos",layout:{"icon-image":["concat","c-",["get","c"]],"icon-allow-overlap":true,"icon-ignore-placement":true,"icon-size":["interpolate",["linear"],["zoom"],8,.5,11,.72,14,1]},paint:{"icon-opacity":["case",["==",["get","a"],1],.35,1]}});
+  map.on("click","pontos",e=>{if(editor)return;abrir(e.features[0].properties.id)});
+  map.on("mouseenter","pontos",()=>map.getCanvas().style.cursor="pointer");
+  map.on("mouseleave","pontos",()=>map.getCanvas().style.cursor="");
+  map.on("click",e=>{if(editor){escolher(e.lngLat);return}if(!map.queryRenderedFeatures(e.point,{layers:["pontos"]}).length)fechar()});
+  map.on("mousemove",e=>{if(editor&&!pick)$("#edPos").textContent=`lat ${r6(e.lngLat.lat)} · lng ${r6(e.lngLat.lng)}`});
+  filtrar();desenharPainel();
+  const h=new URLSearchParams(location.hash.slice(1)).get("p");if(h)abrir(h,true);
+ });
+}
+function desenharRotulos(){REG.forEach((r,i)=>{const id="rg-"+i;if(map.hasImage(id))map.removeImage(id);map.addImage(id,rotulo(r),{pixelRatio:2})});map.getSource("regioes")?.setData(geoReg())}
+function atualizar(){map.getSource("pontos").setData(geo());filtrar();desenharPainel()}
+function filtrar(){
+ const f=["all",["in",["get","c"],["literal",[...on]]]];
+ if(modo==="achados")f.push(["==",["get","a"],1]);if(modo==="faltam")f.push(["!=",["get","a"],1]);
+ if(busca)f.push(["in",busca,["downcase",["get","n"]]]);
+ map.setFilter("pontos",f);gravar(LS.on,[...on]);
+}
+function aviso(h){const a=$("#aviso");a.innerHTML=h;a.hidden=false}
+
+/* ===== Painel ===== */
+function desenharPainel(){
+ const cont={},ach={};PONTOS.forEach(p=>{cont[p.c]=(cont[p.c]||0)+1;if(achados[p.id])ach[p.c]=(ach[p.c]||0)+1});
+ const nA=PONTOS.filter(p=>achados[p.id]).length;
+ $("#total").textContent=`${PONTOS.length.toLocaleString("pt-BR")} pontos`;
+ $("#prog").innerHTML=`${nA} de ${PONTOS.length} achados<div class="bar"><i style="width:${PONTOS.length?nA/PONTOS.length*100:0}%"></i></div>`;
+ const fechados=ler("gta6mapaFechados",{});
+ $("#grupos").innerHTML=GRUPOS.map(g=>{const t=g.cats.reduce((s,c)=>s+(cont[c.id]||0),0);
+  return `<div class="grupo${fechados[g.id]?" fechado":""}" data-g="${esc(g.id)}"><button class="gcab" aria-expanded="${!fechados[g.id]}"><span>${esc(g.nome)}</span><small>${t}</small><small>${fechados[g.id]?"▸":"▾"}</small></button><div class="cats">${
+   g.cats.map(c=>`<button class="cat${on.has(c.id)?"":" off"}" data-c="${esc(c.id)}" aria-pressed="${on.has(c.id)}"><span class="ic" style="background:${esc(c.cor||"#ff3d7f")}">${esc(c.icone||"•")}</span><span class="n">${esc(c.nome)}</span><span class="ct">${ach[c.id]?ach[c.id]+"/":""}${cont[c.id]||0}</span><span class="so" data-so="${esc(c.id)}" role="button" title="Mostrar só esta">só</span></button>`).join("")
+  }${g.id==="guia"&&!t?`<p class="vazio">Nenhum item do guia tem posição ainda. Use o ✏️ Editor para pegar a posição e cole <code>pos:[lat,lng]</code> no item em <code>guia-dados.js</code>.</p>`:""}</div></div>`}).join("");
+ document.querySelectorAll(".seg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===modo));
+}
+$("#grupos").addEventListener("click",e=>{
+ const so=e.target.closest("[data-so]");if(so){on=new Set([so.dataset.so]);filtrar();desenharPainel();return}
+ const c=e.target.closest(".cat");if(c){const id=c.dataset.c;on.has(id)?on.delete(id):on.add(id);filtrar();desenharPainel();return}
+ const g=e.target.closest(".gcab");if(g){const id=g.parentElement.dataset.g,f=ler("gta6mapaFechados",{});f[id]=!f[id];gravar("gta6mapaFechados",f);desenharPainel()}
+});
+document.querySelector(".seg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;modo=b.dataset.m;filtrar();desenharPainel()});
+$("#mostrar").onclick=()=>{on=new Set(Object.keys(CAT));filtrar();desenharPainel()};
+$("#ocultar").onclick=()=>{on=new Set();filtrar();desenharPainel()};
+$("#q").addEventListener("input",e=>{busca=e.target.value.trim().toLowerCase();filtrar();
+ const L=busca?PONTOS.filter(p=>(p.n+" "+(p.d||"")).toLowerCase().includes(busca)).slice(0,25):[];
+ $("#res").innerHTML=L.map(p=>`<button data-id="${esc(p.id)}">${esc(p.n)}<small>${esc(CAT[p.c]?.nome||"")}</small></button>`).join("")+(busca&&!L.length?`<p class="vazio">Nada encontrado.</p>`:"")});
+$("#res").addEventListener("click",e=>{const b=e.target.closest("button");if(b){const p=PONTOS.find(x=>x.id===b.dataset.id);if(p&&!on.has(p.c)){on.add(p.c);filtrar();desenharPainel()}abrir(b.dataset.id,true);fecharPainelCel()}});
+$("#abrir").onclick=()=>$("#painel").classList.toggle("aberto");
+const fecharPainelCel=()=>$("#painel").classList.remove("aberto");
+
+/* ===== Ficha do ponto ===== */
+function abrir(id,voar){
+ const p=PONTOS.find(x=>x.id===id);if(!p)return;sel=p;const c=CAT[p.c]||{};
+ map.getSource("sel").setData({type:"Feature",geometry:{type:"Point",coordinates:[p.lng,p.lat]}});
+ if(voar)map.flyTo({center:[p.lng,p.lat],zoom:Math.max(map.getZoom(),12),speed:1.6});
+ const f=$("#ficha");f.hidden=false;
+ f.innerHTML=`<button class="fechar" id="fx" aria-label="Fechar">×</button>${p.f&&p.f.length?`<div class="fotos">${p.f.map(u=>`<img src="${esc(u)}" alt="" loading="lazy">`).join("")}</div>`:""}<div class="corpo"><h2>${esc(p.n)}</h2><span class="chip" style="background:color-mix(in srgb,${esc(c.cor||"#ff3d7f")} 18%,var(--panel))">${esc(c.icone||"")} ${esc(c.nome||"")}</span>${p.novo?` <span class="chip">novo (só neste navegador)</span>`:""}${p.d?`<div class="desc">${md(p.d)}</div>`:""}<div class="acoes"><button class="btn${achados[p.id]?" on":""}" id="fa">${achados[p.id]?"✓ Achado":"Marcar como achado"}</button><button class="btn" id="fl">🔗 Link</button>${p.guia?`<a class="btn pri" href="index.html#${esc(p.guia)}">Abrir no guia →</a>`:""}</div>${p.fonte==="gtadb"?`<div class="coord">Fonte: <a href="https://map.gtadb.org" target="_blank" rel="noopener">GTADB</a> (CC BY 4.0)</div>`:""}<div class="coord">lat ${p.lat} · lng ${p.lng}</div></div>`;
+ history.replaceState(null,"","#p="+encodeURIComponent(id));
+}
+function fechar(){$("#ficha").hidden=true;sel=null;map.getSource("sel")?.setData({type:"FeatureCollection",features:[]});history.replaceState(null,"",location.pathname)}
+$("#ficha").addEventListener("click",e=>{
+ if(e.target.closest("#fx"))return fechar();
+ if(e.target.closest("#fa")&&sel){achados[sel.id]?delete achados[sel.id]:achados[sel.id]=Date.now();gravar(LS.achados,achados);atualizar();abrir(sel.id);return}
+ if(e.target.closest("#fl")&&sel){navigator.clipboard?.writeText(location.href).then(()=>toast("Link copiado"));return}
+ const im=e.target.closest(".fotos img");if(im){$("#zoomimg img").src=im.src;$("#zoomimg").classList.add("show")}
+});
+$("#zoomimg").onclick=()=>$("#zoomimg").classList.remove("show");
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){if($("#zoomimg").classList.contains("show"))$("#zoomimg").classList.remove("show");else fechar()}});
+
+/* ===== Editor: pega posição, cria pontos e nomes, exporta JSON ===== */
+let marcador=null;
+function opcoesCat(){$("#edCat").innerHTML=GRUPOS.filter(g=>g.id!=="guia").map(g=>`<optgroup label="${esc(g.nome)}">${g.cats.map(c=>`<option value="${esc(c.id)}">${esc(c.nome)}</option>`).join("")}</optgroup>`).join("")}
+function contaNovos(){$("#edConta").textContent=`${novos.length} ponto(s) e ${novosReg.length} nome(s) novos neste navegador. Exporte e substitua os arquivos em mapa/ para publicar.`}
+$("#btnEditor").onclick=()=>{editor=!editor;$("#btnEditor").classList.toggle("on",editor);$("#btnEditor").setAttribute("aria-pressed",editor);$("#editor").hidden=!editor;
+ if(editor){opcoesCat();contaNovos();fechar();map.getCanvas().style.cursor="crosshair";fecharPainelCel()}else{map.getCanvas().style.cursor="";marcador?.remove();marcador=null;pick=null}};
+function escolher(ll){pick={lat:r6(ll.lat),lng:r6(ll.lng)};
+ if(!marcador)marcador=new maplibregl.Marker({color:"#ffc23d",draggable:true}).on("dragend",()=>escolher(marcador.getLngLat()));
+ marcador.setLngLat([pick.lng,pick.lat]).addTo(map);
+ $("#edPos").textContent=`lat ${pick.lat} · lng ${pick.lng}`;$("#edDica").textContent="Arraste o pino para ajustar.";$("#edCopiar").disabled=false;$("#edAdd").disabled=false}
+$("#edTipo").onchange=()=>{const pt=$("#edTipo").value==="ponto";["#edCatL","#edDescL","#edFotL"].forEach(s=>$(s).hidden=!pt);$("#edNome").placeholder=pt?"":"Use \\n para quebrar linha"};
+$("#edCopiar").onclick=()=>{if(!pick)return;navigator.clipboard?.writeText(`pos:[${pick.lat},${pick.lng}]`).then(()=>toast("pos copiado: cole no item do guia-dados.js"))};
+$("#edAdd").onclick=()=>{if(!pick)return;const n=$("#edNome").value.trim();if(!n){$("#edNome").focus();toast("Dê um nome");return}
+ const tipo=$("#edTipo").value;
+ if(tipo==="ponto"){const p={id:"n"+Date.now().toString(36),c:$("#edCat").value,n,lat:pick.lat,lng:pick.lng,d:$("#edDesc").value.trim(),f:$("#edFot").value.split(",").map(s=>s.trim()).filter(Boolean)};
+  novos.push(p);gravar(LS.novos,novos);on.add(p.c);montarPontos();atualizar();toast("Ponto adicionado")}
+ else{novosReg.push({n:n.replace(/\\n/g,"\n"),t:tipo,lat:pick.lat,lng:pick.lng});gravar(LS.novosReg,novosReg);montarPontos();desenharRotulos();toast("Nome adicionado")}
+ $("#edNome").value="";$("#edDesc").value="";$("#edFot").value="";contaNovos()};
+function baixar(nome,dados){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(dados,null,1)],{type:"application/json"}));a.download=nome;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+$("#edExpP").onclick=()=>baixar("pontos.json",[...base.pontos,...novos]);
+$("#edExpR").onclick=()=>baixar("regioes.json",[...base.regioes,...novosReg]);
+$("#edLimpar").onclick=()=>{if(!novos.length&&!novosReg.length)return;if(!confirm(`Apagar ${novos.length} ponto(s) e ${novosReg.length} nome(s) que ainda não foram exportados?`))return;novos=[];novosReg=[];gravar(LS.novos,novos);gravar(LS.novosReg,novosReg);montarPontos();desenharRotulos();atualizar();contaNovos()};
+
+iniciar();
+}
+</script>
+</body>
+</html>
