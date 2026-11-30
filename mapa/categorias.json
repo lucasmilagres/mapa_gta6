@@ -1,13 +1,67 @@
 [
+ {"id":"colecionaveis","nome":"Colecionáveis","cats":[
+  {"id":"carta","nome":"Cartas colecionáveis","icone":"🃏","cor":"#e84393"},
+  {"id":"pacote","nome":"Pacotes escondidos","icone":"📦","cor":"#b07d3c"},
+  {"id":"meteorito","nome":"Meteoritos","icone":"☄️","cor":"#6c5ce7"},
+  {"id":"tesouro","nome":"Tesouros","icone":"💰","cor":"#d4a017"},
+  {"id":"veiculo-raro","nome":"Veículos raros","icone":"🚗","cor":"#ff3d7f"},
+  {"id":"wyman","nome":"Carros abandonados do Wyman","icone":"🚙","cor":"#c2185b"},
+  {"id":"caixa-amarela","nome":"Caixas amarelas","icone":"🟨","cor":"#e0b000"},
+  {"id":"scoop","nome":"Containers SCOOP","icone":"🚢","cor":"#2d6a8f"},
+  {"id":"relogio","nome":"Relógios de luxo","icone":"⌚","cor":"#8e6c3a"},
+  {"id":"flamingo","nome":"Flamingos de cocaína","icone":"🦩","cor":"#ff6fae"},
+  {"id":"waink","nome":"Scans do WAiNK","icone":"📷","cor":"#3aa65a"},
+  {"id":"revista","nome":"Revistas, livros e HQs","icone":"📚","cor":"#9b59b6"},
+  {"id":"subaquatico","nome":"Descobertas subaquáticas","icone":"🐚","cor":"#2a9df4"},
+  {"id":"kenton","nome":"Conjuntos do Kenton","icone":"🧩","cor":"#e67e22"},
+  {"id":"playlist","nome":"Playlists únicas","icone":"🎵","cor":"#e76f51"},
+  {"id":"garrafa","nome":"Mensagens na garrafa","icone":"🍾","cor":"#16a085"},
+  {"id":"troca-livro","nome":"Trocas de livros","icone":"📖","cor":"#8d6e63"},
+  {"id":"mural","nome":"Murais da 1010","icone":"🎨","cor":"#d35400"},
+  {"id":"ahol","nome":"Arte do Ahol","icone":"🖌️","cor":"#c0392b"}
+ ]},
+ {"id":"misterios","nome":"Mistérios","cats":[
+  {"id":"easter-egg","nome":"Easter eggs","icone":"🥚","cor":"#7b2ff7"},
+  {"id":"evento","nome":"Eventos aleatórios","icone":"❗","cor":"#e74c3c","off":true}
+ ]},
+ {"id":"atividades","nome":"Atividades","cats":[
+  {"id":"salto","nome":"Saltos e manobras","icone":"🏍️","cor":"#ff7a59"},
+  {"id":"ponte","nome":"Passar sob a ponte","icone":"🌉","cor":"#5d6d7e"},
+  {"id":"knife","nome":"Knife Flight","icone":"🔪","cor":"#7f8c8d"},
+  {"id":"basejump","nome":"Base jump e paraquedas","icone":"🪂","cor":"#00a8a8"},
+  {"id":"corrida","nome":"Corridas","icone":"🏁","cor":"#34495e"},
+  {"id":"drone","nome":"Drones contra o relógio","icone":"🛸","cor":"#6c5ce7"},
+  {"id":"basquete","nome":"Cestas de basquete","icone":"🏀","cor":"#e67e22"},
+  {"id":"estande","nome":"Estandes de tiro","icone":"🎯","cor":"#c0392b"},
+  {"id":"bret","nome":"Alvos do Bret","icone":"🦌","cor":"#8e6c3a"},
+  {"id":"fliperama","nome":"Fliperama, sinuca e minigolfe","icone":"🕹️","cor":"#9b2fae"},
+  {"id":"pesca","nome":"Pontos de pesca","icone":"🎣","cor":"#1f618d"},
+  {"id":"caca","nome":"Caça","icone":"🏹","cor":"#6d4c41"},
+  {"id":"meditacao","nome":"Pontos de meditação","icone":"🧘","cor":"#4cc9f0"}
+ ]},
+ {"id":"crime","nome":"Crime e dinheiro","cats":[
+  {"id":"banco","nome":"Bancos e cofres-forte","icone":"🏦","cor":"#b8860b"},
+  {"id":"cofre","nome":"Cofres","icone":"🔐","cor":"#7f8c8d"},
+  {"id":"assalto-loja","nome":"Lojas para assaltar","icone":"🏪","cor":"#d35400"},
+  {"id":"vitrine","nome":"Smash 'n' Grab","icone":"💎","cor":"#1abc9c"},
+  {"id":"atm-rebocavel","nome":"Caixas eletrônicos rebocáveis","icone":"🏧","cor":"#2e9e5b"},
+  {"id":"arma-chao","nome":"Armas no chão","icone":"🧨","cor":"#a93226"},
+  {"id":"gangue","nome":"Operações de gangue","icone":"💀","cor":"#2c2c2c"},
+  {"id":"laboratorio","nome":"Laboratórios Kitty Litter","icone":"🧪","cor":"#27ae60"},
+  {"id":"receptador","nome":"Receptadores","icone":"🤝","cor":"#5d4037"},
+  {"id":"agiota","nome":"Agiotas (Payday Loans)","icone":"💵","cor":"#2e7d32"}
+ ]},
  {"id":"servicos","nome":"Serviços","cats":[
   {"id":"atm","nome":"Caixa eletrônico","icone":"$","cor":"#2e9e5b"},
-  {"id":"banco","nome":"Banco","icone":"🏦","cor":"#b8860b"},
   {"id":"posto","nome":"Posto de gasolina","icone":"⛽","cor":"#e67e22"},
+  {"id":"eletroposto","nome":"Carregador elétrico","icone":"⚡","cor":"#f1c40f","off":true},
   {"id":"ammu","nome":"Loja de armas","icone":"🔫","cor":"#c0392b"},
   {"id":"pnspray","nome":"Pay 'N' Spray e lava-rápido","icone":"🎨","cor":"#16a085"},
-  {"id":"oficina","nome":"Oficina e garagem","icone":"🔧","cor":"#34495e"},
+  {"id":"oficina","nome":"Oficina e tunagem","icone":"🔧","cor":"#34495e"},
+  {"id":"aluguel","nome":"Aluguel e pedido de veículo","icone":"🔑","cor":"#3b6fd8"},
   {"id":"garagem","nome":"Garagem à venda","icone":"🅿️","cor":"#3b6fd8"},
   {"id":"esconderijo","nome":"Esconderijo","icone":"🏠","cor":"#8e44ad"},
+  {"id":"heliponto","nome":"Heliponto","icone":"🚁","cor":"#607d8b","off":true},
   {"id":"hospital","nome":"Hospital e farmácia","icone":"🏥","cor":"#e74c3c"},
   {"id":"policia","nome":"Polícia e prisão","icone":"🚓","cor":"#2c3e94"}
  ]},
@@ -15,37 +69,31 @@
   {"id":"roupa","nome":"Roupas e calçados","icone":"👕","cor":"#d63384"},
   {"id":"beleza","nome":"Cabelo e tatuagem","icone":"✂️","cor":"#b5179e"},
   {"id":"mercado","nome":"Mercado, bebidas e eletrônicos","icone":"🛒","cor":"#f39c12"},
-  {"id":"joalheria","nome":"Joalheria","icone":"💎","cor":"#1abc9c"},
-  {"id":"loja","nome":"Outras lojas","icone":"🏪","cor":"#d35400"}
+  {"id":"joalheria","nome":"Joalheria","icone":"💍","cor":"#1abc9c"},
+  {"id":"loja","nome":"Outras lojas","icone":"🛍️","cor":"#d35400"}
  ]},
  {"id":"comida","nome":"Comida e noite","cats":[
-  {"id":"comida","nome":"Restaurante e lanchonete","icone":"🍔","cor":"#e1701a"},
+  {"id":"comida","nome":"Restaurante, café e comida de rua","icone":"🍔","cor":"#e1701a"},
   {"id":"bar","nome":"Bar e boate","icone":"🍸","cor":"#9b2fae"}
  ]},
  {"id":"transporte","nome":"Transporte","cats":[
-  {"id":"onibus","nome":"Ponto de ônibus","icone":"🚌","cor":"#2980b9"},
+  {"id":"onibus","nome":"Ponto de ônibus","icone":"🚌","cor":"#2980b9","off":true},
   {"id":"trem","nome":"Trem e metrô","icone":"🚆","cor":"#1f618d"},
   {"id":"aeroporto","nome":"Aeroporto","icone":"✈️","cor":"#5d6d7e"},
-  {"id":"marina","nome":"Marina","icone":"⛵","cor":"#0b6e79"},
+  {"id":"marina","nome":"Marina e balsa","icone":"⛵","cor":"#0b6e79"},
   {"id":"transporte","nome":"Outros (pontes, estações)","icone":"🛣️","cor":"#7f8c8d","off":true}
  ]},
  {"id":"lugares","nome":"Lugares","cats":[
   {"id":"marco","nome":"Pontos turísticos","icone":"📍","cor":"#ff3d7f"},
   {"id":"hotel","nome":"Hotel","icone":"🏨","cor":"#6c5ce7"},
   {"id":"lazer","nome":"Lazer e esporte","icone":"🎡","cor":"#00a8a8"},
-  {"id":"governo","nome":"Prédios públicos e igrejas","icone":"🏛️","cor":"#8d6e63"},
+  {"id":"governo","nome":"Prédios públicos, bombeiros e igrejas","icone":"🏛️","cor":"#8d6e63"},
   {"id":"personagem","nome":"Lugares de personagens","icone":"👤","cor":"#ff7a59"},
+  {"id":"outros-pontos","nome":"Outros pontos","icone":"✳️","cor":"#9aa5ad"},
   {"id":"natureza","nome":"Natureza","icone":"🌴","cor":"#27ae60","off":true},
   {"id":"industria","nome":"Indústria e escritórios","icone":"🏭","cor":"#95a5a6","off":true},
   {"id":"residencial","nome":"Residencial","icone":"🏘️","cor":"#a1887f","off":true},
   {"id":"inspirados","nome":"Prédios sem nome (inspirados em lugares reais)","icone":"🏙️","cor":"#7a8ca0","off":true},
   {"id":"outros","nome":"Outros prédios","icone":"•","cor":"#9aa5ad","off":true}
- ]},
- {"id":"coleta","nome":"Roubos e colecionáveis","cats":[
-  {"id":"cofre","nome":"Cofre","icone":"🔐","cor":"#7f8c8d"},
-  {"id":"carta","nome":"Carta colecionável","icone":"🃏","cor":"#e84393"},
-  {"id":"tesouro","nome":"Tesouro","icone":"💰","cor":"#f1c40f"},
-  {"id":"naufragio","nome":"Naufrágio","icone":"⚓","cor":"#0b6e79"},
-  {"id":"veiculo-raro","nome":"Veículo raro","icone":"🚗","cor":"#ff3d7f"}
  ]}
 ]

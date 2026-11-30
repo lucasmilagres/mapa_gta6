@@ -15,32 +15,41 @@ Abra `http://localhost:3000` (guia) e `http://localhost:3000/mapa` (mapa). Para 
 - `index.html` — o guia.
 - `guia-dados.js` — dados do guia (`GUIA_C` categorias, `GUIA_D` itens). Usado pelo guia e pelo mapa.
 - `mapa.html` — o mapa interativo (MapLibre GL, HTML/CSS/JS num arquivo só).
-- `mapa/categorias.json`, `mapa/pontos.json` (seus pontos), `mapa/pontos-gtadb.json` (GTADB), `mapa/regioes.json` — dados do mapa.
+- `mapa/categorias.json`, `mapa/pontos.json` (seus pontos), `mapa/pontos-gtadb.json`, `mapa/pontos-opengta6.json`, `mapa/regioes.json` — dados do mapa. `mapa/fotos/` — prints dos pontos.
 - `mapa/tiles/` — a imagem do mapa cortada em tiles (`{z}/{x}/{y}.webp` + `tiles.json`).
-- `ferramentas/importar-gtadb.mjs` — importa mapa e pontos do GTADB. `ferramentas/cortar-tiles.mjs` — corta qualquer imagem grande em tiles.
+- `ferramentas/importar-gtadb.mjs` e `importar-opengta6.mjs` — importam as fontes abertas. `ferramentas/cortar-tiles.mjs` — corta qualquer imagem grande em tiles.
 - `docs/ENGENHARIA-REVERSA.md` — como o mapa.clubegta6.com.br funciona por dentro e o que foi aproveitado aqui.
 - `i/` — prints do guia.
 
-## Mapa e pontos do GTADB
-O mapa (arte oficial da Rockstar, cortada em tiles) e os 5.042 pontos vêm do [GTADB](https://map.gtadb.org), que libera tiles e dados sob **CC BY 4.0**. O crédito é obrigatório e já aparece no rodapé do mapa e na ficha de cada ponto:
+## Fontes do mapa e dos pontos
+Tudo sob **CC BY 4.0**, com crédito obrigatório (já aparece no rodapé do mapa e na ficha de cada ponto):
 
-> GTA VI Map Tiles (CC BY 4.0) — https://map.gtadb.org · GTA VI Landmarks Data (CC BY 4.0) — https://map.gtadb.org · arte do mapa © Rockstar Games
+| Fonte | O que vem dela | Arquivos |
+|---|---|---|
+| [GTADB](https://map.gtadb.org) | Imagem do mapa (arte oficial da Rockstar em tiles, zoom 7 a 15) e 4.890 prédios e lugares | `mapa/tiles/`, `mapa/pontos-gtadb.json` |
+| [Open GTA 6 Map (fbritoferreira)](https://github.com/fbritoferreira/gta6) | 5.838 colecionáveis, atividades, crimes e serviços, 1.470 prints, nomes de cidades, bairros e condados | `mapa/pontos-opengta6.json`, `mapa/fotos/ogm/`, `mapa/regioes.json` |
 
-- `mapa/tiles/` — 7.846 tiles WebP (zoom 7 a 15, ~44 MB).
-- `mapa/pontos-gtadb.json` — pontos do GTADB já convertidos. Prédios sem nome no jogo viram "Inspirado em X · Bairro" (categoria desligada por padrão).
-- `mapa/pontos.json` — os **seus** pontos (os do editor). Ficam separados para a atualização do GTADB não apagar nada seu.
+> GTA VI Map Tiles e Landmarks Data (CC BY 4.0) — https://map.gtadb.org · Map data from Open GTA 6 Map (fbritoferreira), CC BY 4.0 · arte do mapa © Rockstar Games
 
-Para atualizar com a versão mais nova do GTADB (eles pedem para baixar pelo git, não direto do site):
+- `mapa/pontos.json` — os **seus** pontos (os do editor). Ficam separados para as atualizações não apagarem nada seu.
+- As descrições do Open GTA 6 Map estão em inglês, como na fonte.
+- Prédios sem nome no jogo (GTADB) viram "Inspirado em X · Bairro", numa categoria desligada por padrão.
+
+### Atualizar as fontes
+As duas pedem para baixar pelo git, não direto do site:
 ```
 git clone --depth 1 --filter=blob:none --sparse https://github.com/rolux/gtadb.org gtadb-fonte
 cd gtadb-fonte && git sparse-checkout set maps/tiles/6/day map/data/6 && cd ..
-cd mapa_gta6/ferramentas && npm install
-node importar-gtadb.mjs ../../gtadb-fonte              # tiles + pontos (~10 min)
-node importar-gtadb.mjs ../../gtadb-fonte --so-pontos  # só os pontos (segundos)
-```
-As etiquetas do GTADB viram categorias pela lista `REGRAS` em `ferramentas/importar-gtadb.mjs`. Para conferir se os pinos caem no lugar: `node conferir-alinhamento.mjs g-L345 14 teste.jpg`.
+git clone --depth 1 --filter=blob:none --sparse https://github.com/fbritoferreira/gta6 opengta6-fonte
+cd opengta6-fonte && git sparse-checkout set public/data public/screenshots && cd ..
 
-Coordenadas: o mundo do jogo (32.768 m, centro em 0,0) ocupa `lng -1.40625 → 0` e `lat 0 → 1.40611` (o tile z8 127/127). Um ponto em metros do jogo vira lat/lng com `jogoParaLatLng(x, y)` do importador. Detalhes em `docs/ENGENHARIA-REVERSA.md`.
+cd mapa_gta6/ferramentas && npm install
+node importar-gtadb.mjs ../../gtadb-fonte              # tiles + pontos (~10 min; --so-pontos leva segundos)
+node importar-opengta6.mjs ../../opengta6-fonte        # sempre depois do GTADB: tira do GTADB o que se repete
+```
+As categorias saem das listas `REGRAS` (GTADB) e `POR_KIND`/`POR_TIPO` (Open GTA 6 Map) nos importadores. Para conferir se os pinos caem no lugar: `node conferir-alinhamento.mjs o-gas-station-004 15 teste.jpg`.
+
+Coordenadas: o mundo do jogo (32.768 m, centro em 0,0) ocupa `lng -1.40625 → 0` e `lat 0 → 1.40611` (o tile z8 127/127); a conversão está em `ferramentas/coords.mjs`. Detalhes em `docs/ENGENHARIA-REVERSA.md`.
 
 Quer usar outra imagem do mapa? `ferramentas/cortar-tiles.mjs` corta qualquer imagem grande no mesmo esquema.
 

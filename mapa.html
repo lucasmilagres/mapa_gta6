@@ -148,12 +148,12 @@ button,input,select,textarea{font:inherit;color:inherit}
 const CFG={
  tiles:"mapa/tiles/{z}/{x}/{y}.webp",
  meta:"mapa/tiles/tiles.json",
- dados:{cats:"mapa/categorias.json",pontos:"mapa/pontos.json",gtadb:"mapa/pontos-gtadb.json",regioes:"mapa/regioes.json"},
+ dados:{cats:"mapa/categorias.json",pontos:"mapa/pontos.json",gtadb:"mapa/pontos-gtadb.json",ogm:"mapa/pontos-opengta6.json",regioes:"mapa/regioes.json"},
  limites:[[-1.6,-0.15],[0.2,1.55]],
  centro:[-0.703,0.703],zoom:9,minZoom:8,maxZoom:17.5,
  mar:"#2f90b0"
 };
-const CREDITO='Mapa e pontos: <a href="https://map.gtadb.org" target="_blank" rel="noopener">GTADB</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>) · arte do mapa © Rockstar Games';
+const CREDITO='Mapa e pontos: <a href="https://map.gtadb.org" target="_blank" rel="noopener">GTADB</a> e <a href="https://github.com/fbritoferreira/gta6" target="_blank" rel="noopener">Open GTA 6 Map (fbritoferreira)</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>) · arte do mapa © Rockstar Games';
 const LS={on:"gta6mapaOn",achados:"gta6mapaAchados",novos:"gta6mapaNovos",novosReg:"gta6mapaNovosReg"};
 const GUIA_IC={misterios:["👁️","#7b2ff7"],carros:["🚗","#ff3d7f"],armas:["🔫","#c0392b"],cartas:["🃏","#e84393"],dinheiro:["💵","#2e9e5b"],tesouros:["⚓","#0b6e79"]};
 const ZOOM_REG={state:[8,9.2,40],county:[8.4,11.2,26],area:[9.4,13.8,20],district:[10.8,15.5,16],place:[11.6,18,13]};
@@ -176,11 +176,11 @@ async function json(url,padrao){try{const r=await fetch(url);if(!r.ok)throw 0;re
 let GRUPOS=[],CAT={},PONTOS=[],REG=[],META=null;
 let on=new Set(ler(LS.on,null)||[]),primeiraVez=!localStorage.getItem(LS.on);
 let achados=ler(LS.achados,{}),novos=ler(LS.novos,[]),novosReg=ler(LS.novosReg,[]);
-let modo="todos",busca="",editor=false,sel=null,pick=null,base={pontos:[],gtadb:[],regioes:[]};
+let modo="todos",busca="",editor=false,sel=null,pick=null,base={pontos:[],gtadb:[],ogm:[],regioes:[]};
 
 function montarPontos(){
  const guia=(window.GUIA_D||[]).filter(d=>Array.isArray(d.pos)).map(d=>({id:"guia-"+d.id,c:"guia-"+d.c,n:d.t,lat:d.pos[0],lng:d.pos[1],d:d.where+(d.rec?"\n\n**Recompensa:** "+d.rec:""),f:d.img.map(x=>"i/"+x[0]+".jpg"),guia:d.id}));
- PONTOS=[...base.gtadb,...base.pontos,...novos.map(p=>({...p,novo:1})),...guia].filter(p=>CAT[p.c]);
+ PONTOS=[...base.ogm,...base.gtadb,...base.pontos,...novos.map(p=>({...p,novo:1})),...guia].filter(p=>CAT[p.c]);
  REG=[...base.regioes,...novosReg];
 }
 function geo(){return{type:"FeatureCollection",features:PONTOS.map((p,i)=>({type:"Feature",id:i,geometry:{type:"Point",coordinates:[p.lng,p.lat]},properties:{id:p.id,c:p.c,n:p.n,a:achados[p.id]?1:0}}))}}
@@ -211,8 +211,8 @@ function rotulo(r){
 let map;
 async function iniciar(){
  if(location.protocol==="file:"){aviso(`Abra por um servidor local para o mapa carregar os dados: na pasta do projeto rode <code>npx serve .</code> e abra <code>http://localhost:3000/mapa.html</code>.`)}
- const [cats,pts,gtadb,reg,meta]=await Promise.all([json(CFG.dados.cats,[]),json(CFG.dados.pontos,[]),json(CFG.dados.gtadb,[]),json(CFG.dados.regioes,[]),json(CFG.meta,null)]);
- META=meta;base={pontos:pts,gtadb,regioes:reg};
+ const [cats,pts,gtadb,ogm,reg,meta]=await Promise.all([json(CFG.dados.cats,[]),json(CFG.dados.pontos,[]),json(CFG.dados.gtadb,[]),json(CFG.dados.ogm,[]),json(CFG.dados.regioes,[]),json(CFG.meta,null)]);
+ META=meta;base={pontos:pts,gtadb,ogm,regioes:reg};
  const guiaG={id:"guia",nome:"Do guia",cats:(window.GUIA_C||[]).map(c=>({id:"guia-"+c.id,nome:c.n,icone:(GUIA_IC[c.id]||["★"])[0],cor:(GUIA_IC[c.id]||[,"#ff3d7f"])[1]}))};
  GRUPOS=[guiaG,...cats];CAT={};GRUPOS.forEach(g=>g.cats.forEach(c=>CAT[c.id]={...c,grupo:g.id}));
  if(primeiraVez)on=new Set(Object.keys(CAT).filter(id=>!CAT[id].off));
@@ -295,7 +295,7 @@ function abrir(id,voar){
  map.getSource("sel").setData({type:"Feature",geometry:{type:"Point",coordinates:[p.lng,p.lat]}});
  if(voar)map.flyTo({center:[p.lng,p.lat],zoom:Math.max(map.getZoom(),12),speed:1.6});
  const f=$("#ficha");f.hidden=false;
- f.innerHTML=`<button class="fechar" id="fx" aria-label="Fechar">×</button>${p.f&&p.f.length?`<div class="fotos">${p.f.map(u=>`<img src="${esc(u)}" alt="" loading="lazy">`).join("")}</div>`:""}<div class="corpo"><h2>${esc(p.n)}</h2><span class="chip" style="background:color-mix(in srgb,${esc(c.cor||"#ff3d7f")} 18%,var(--panel))">${esc(c.icone||"")} ${esc(c.nome||"")}</span>${p.novo?` <span class="chip">novo (só neste navegador)</span>`:""}${p.d?`<div class="desc">${md(p.d)}</div>`:""}<div class="acoes"><button class="btn${achados[p.id]?" on":""}" id="fa">${achados[p.id]?"✓ Achado":"Marcar como achado"}</button><button class="btn" id="fl">🔗 Link</button>${p.guia?`<a class="btn pri" href="index.html#${esc(p.guia)}">Abrir no guia →</a>`:""}</div>${p.fonte==="gtadb"?`<div class="coord">Fonte: <a href="https://map.gtadb.org" target="_blank" rel="noopener">GTADB</a> (CC BY 4.0)</div>`:""}<div class="coord">lat ${p.lat} · lng ${p.lng}</div></div>`;
+ f.innerHTML=`<button class="fechar" id="fx" aria-label="Fechar">×</button>${p.f&&p.f.length?`<div class="fotos">${p.f.map(u=>`<img src="${esc(u)}" alt="" loading="lazy">`).join("")}</div>`:""}<div class="corpo"><h2>${esc(p.n)}</h2><span class="chip" style="background:color-mix(in srgb,${esc(c.cor||"#ff3d7f")} 18%,var(--panel))">${esc(c.icone||"")} ${esc(c.nome||"")}</span>${p.novo?` <span class="chip">novo (só neste navegador)</span>`:""}${p.d?`<div class="desc">${md(p.d)}</div>`:""}<div class="acoes"><button class="btn${achados[p.id]?" on":""}" id="fa">${achados[p.id]?"✓ Achado":"Marcar como achado"}</button><button class="btn" id="fl">🔗 Link</button>${p.guia?`<a class="btn pri" href="index.html#${esc(p.guia)}">Abrir no guia →</a>`:""}</div>${p.fonte==="ogm"?`<div class="coord">Fonte: <a href="https://github.com/fbritoferreira/gta6" target="_blank" rel="noopener">Open GTA 6 Map</a> (CC BY 4.0)</div>`:""}${p.fonte==="gtadb"?`<div class="coord">Fonte: <a href="https://map.gtadb.org" target="_blank" rel="noopener">GTADB</a> (CC BY 4.0)</div>`:""}<div class="coord">lat ${p.lat} · lng ${p.lng}</div></div>`;
  history.replaceState(null,"","#p="+encodeURIComponent(id));
 }
 function fechar(){$("#ficha").hidden=true;sel=null;map.getSource("sel")?.setData({type:"FeatureCollection",features:[]});history.replaceState(null,"",location.pathname)}

@@ -22,6 +22,7 @@ import fs from "node:fs/promises";
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { jogoParaLatLng, MUNDO, MEIO, X0, Z0 } from "./coords.mjs";
 
 sharp.cache(false);
 const AQUI = path.dirname(fileURLToPath(import.meta.url));
@@ -31,18 +32,9 @@ const fonte = args.find(a => !a.startsWith("--") && !/^\d+$/.test(a));
 if (!fonte) { console.log("Uso: node importar-gtadb.mjs <pasta gtadb-fonte> [--so-pontos] [--max-nivel 6]"); process.exit(1); }
 
 const MAR = { r: 47, g: 144, b: 176 };        // cor do mar dos tiles oficiais (#2f90b0)
-const MUNDO = 32768, MEIO = 16384, X0 = 127, Z0 = 8, T = 512;
+const T = 512;
 const saidaTiles = path.resolve(AQUI, "../mapa/tiles");
 const saidaPontos = path.resolve(AQUI, "../mapa/pontos-gtadb.json");
-const r6 = v => Math.round(v * 1e6) / 1e6;
-const tile2lat = (y, z) => { const n = Math.PI - 2 * Math.PI * y / 2 ** z; return 180 / Math.PI * Math.atan(0.5 * (Math.exp(n) - Math.exp(-n))); };
-
-// metros do jogo -> lat/lng do mapa.html
-export function jogoParaLatLng(x, y) {
-  const fx = (x + MEIO) / MUNDO, fy = (MEIO - y) / MUNDO;
-  return { lat: r6(tile2lat(X0 + fy, Z0)), lng: r6(-1.40625 + fx * 1.40625) };
-}
-
 async function tiles() {
   const dir = path.join(fonte, "maps/tiles/6/day");
   const niveis = (await fs.readdir(dir)).map(Number).filter(n => !isNaN(n)).sort((a, b) => a - b);

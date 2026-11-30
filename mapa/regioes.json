@@ -1,1 +1,282 @@
-[]
+[
+ {
+  "n": "Vice City",
+  "t": "area",
+  "lat": 0.733729,
+  "lng": -0.714249,
+  "fonte": "ogm"
+ },
+ {
+  "n": "Vice Beach",
+  "t": "area",
+  "lat": 0.739771,
+  "lng": -0.63913,
+  "fonte": "ogm"
+ },
+ {
+  "n": "Gloriana Key",
+  "t": "area",
+  "lat": 0.641314,
+  "lng": -0.673874,
+  "fonte": "ogm"
+ },
+ {
+  "n": "Hamlet",
+  "t": "area",
+  "lat": 0.567709,
+  "lng": -0.827545,
+  "fonte": "ogm"
+ },
+ {
+  "n": "Capri",
+  "t": "area",
+  "lat": 0.710248,
+  "lng": -1.008957,
+  "fonte": "ogm"
+ },
+ {
+  "n": "Key Lento",
+  "t": "area",
+  "lat": 0.444393,
+  "lng": -0.806122,
+  "fonte": "ogm"
+ },
+ {
+  "n": "Watson Bay",
+  "t": "area",
+  "lat": 0.555488,
+  "lng": -0.913376,
+  "fonte": "ogm"
+ },
+ {
+  "n": "Port Gellhorn",
+  "t": "area",
+  "lat": 0.884639,
+  "lng": -0.986298,
+  "fonte": "ogm"
+ },
+ {
+  "n": "Ambrosia",
+  "t": "area",
+  "lat": 0.883266,
+  "lng": -0.835236,
+  "fonte": "ogm"
+ },
+ {
+  "n": "Waning Sands",
+  "t": "area",
+  "lat": 0.874203,
+  "lng": -0.715347,
+  "fonte": "ogm"
+ },
+ {
+  "n": "Washington Beach",
+  "t": "district",
+  "lat": 0.780966,
+  "lng": -0.623062,
+  "fonte": "ogm"
+ },
+ {
+  "n": "Ocean Beach",
+  "t": "district",
+  "lat": 0.74087,
+  "lng": -0.626495,
+  "fonte": "ogm"
+ },
+ {
+  "n": "Catalan Key",
+  "t": "district",
+  "lat": 0.627719,
+  "lng": -0.702164,
+  "fonte": "ogm"
+ },
+ {
+  "n": "Tequesta Retreat",
+  "t": "district",
+  "lat": 0.656007,
+  "lng": -0.709717,
+  "fonte": "ogm"
+ },
+ {
+  "n": "Rialto Islands",
+  "t": "district",
+  "lat": 0.755014,
+  "lng": -0.697495,
+  "fonte": "ogm"
+ },
+ {
+  "n": "Leonard County",
+  "t": "county",
+  "lat": 0.869809,
+  "lng": -0.72702,
+  "fonte": "ogm"
+ },
+ {
+  "n": "Belville",
+  "t": "district",
+  "lat": 0.824633,
+  "lng": -0.738007,
+  "fonte": "ogm"
+ },
+ {
+  "n": "Vice Decor District",
+  "t": "district",
+  "lat": 0.797444,
+  "lng": -0.711777,
+  "fonte": "ogm"
+ },
+ {
+  "n": "Crosstown",
+  "t": "district",
+  "lat": 0.757348,
+  "lng": -0.729492,
+  "fonte": "ogm"
+ },
+ {
+  "n": "Stockyard",
+  "t": "district",
+  "lat": 0.778907,
+  "lng": -0.719467,
+  "fonte": "ogm"
+ },
+ {
+  "n": "Bayside",
+  "t": "district",
+  "lat": 0.743342,
+  "lng": -0.719742,
+  "fonte": "ogm"
+ },
+ {
+  "n": "Downtown",
+  "t": "district",
+  "lat": 0.698439,
+  "lng": -0.729767,
+  "fonte": "ogm"
+ },
+ {
+  "n": "Rockridge",
+  "t": "district",
+  "lat": 0.73675,
+  "lng": -0.759979,
+  "fonte": "ogm"
+ },
+ {
+  "n": "Little Cuba",
+  "t": "district",
+  "lat": 0.702695,
+  "lng": -0.754486,
+  "fonte": "ogm"
+ },
+ {
+  "n": "Vice City International Airport",
+  "t": "district",
+  "lat": 0.680038,
+  "lng": -0.80722,
+  "fonte": "ogm"
+ },
+ {
+  "n": "Salton",
+  "t": "district",
+  "lat": 0.696516,
+  "lng": -0.770004,
+  "fonte": "ogm"
+ },
+ {
+  "n": "Tequesta",
+  "t": "district",
+  "lat": 0.651887,
+  "lng": -0.738968,
+  "fonte": "ogm"
+ },
+ {
+  "n": "Mariana County",
+  "t": "county",
+  "lat": 0.510171,
+  "lng": -0.879318,
+  "fonte": "ogm"
+ },
+ {
+  "n": "Peregrine Bay",
+  "t": "district",
+  "lat": 0.544502,
+  "lng": -0.770416,
+  "fonte": "ogm"
+ },
+ {
+  "n": "Kelly County",
+  "t": "county",
+  "lat": 0.855529,
+  "lng": -0.920105,
+  "fonte": "ogm"
+ },
+ {
+  "n": "Allied Crystal",
+  "t": "district",
+  "lat": 0.863081,
+  "lng": -0.823288,
+  "fonte": "ogm"
+ },
+ {
+  "n": "La Perle",
+  "t": "district",
+  "lat": 0.767372,
+  "lng": -0.743637,
+  "fonte": "ogm"
+ },
+ {
+  "n": "Vice-Dale County",
+  "t": "county",
+  "lat": 0.766823,
+  "lng": -0.695435,
+  "fonte": "ogm"
+ },
+ {
+  "n": "Lummox County",
+  "t": "county",
+  "lat": 1.001902,
+  "lng": -0.827682,
+  "fonte": "ogm"
+ },
+ {
+  "n": "Leonida",
+  "t": "state",
+  "lat": 0.775748,
+  "lng": -0.825073,
+  "fonte": "ogm"
+ },
+ {
+  "n": "Port Vice City",
+  "t": "district",
+  "lat": 0.677291,
+  "lng": -0.654099,
+  "fonte": "ogm"
+ },
+ {
+  "n": "Prison",
+  "t": "district",
+  "lat": 0.581304,
+  "lng": -0.818207,
+  "fonte": "ogm"
+ },
+ {
+  "n": "Southside",
+  "t": "district",
+  "lat": 0.605198,
+  "lng": -0.784561,
+  "fonte": "ogm"
+ },
+ {
+  "n": "Gellhorn International Raceway",
+  "t": "district",
+  "lat": 0.78948,
+  "lng": -0.979431,
+  "fonte": "ogm"
+ },
+ {
+  "n": "Millport",
+  "t": "district",
+  "lat": 0.981443,
+  "lng": -0.747757,
+  "fonte": "ogm"
+ }
+]

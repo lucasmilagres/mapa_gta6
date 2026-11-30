@@ -95,3 +95,9 @@ Aqui usamos o GTADB direto, que permite o reuso sob CC BY 4.0:
 - Conversão: nível L = zoom L+9 no nosso esquema; cada tile nosso de 512 px junta 2×2 tiles deles.
 - Pontos: `map/data/6/landmarks.json`, objeto `{id: [nome, [x, y] em metros, …, lugar real, [lat, lng] reais, …, etiquetas, …]}`.
 - Alinhamento conferido desenhando os pinos sobre os tiles (torre de controle no terminal do aeroporto, salva-vidas na praia, pontes sobre as pontes).
+
+## 8. Segunda fonte aberta (Open GTA 6 Map)
+
+Os colecionáveis e atividades (cartas, saltos, passar sob a ponte, meteoritos, eventos…) vêm do Open GTA 6 Map (github.com/fbritoferreira/gta6, CC BY 4.0).
+As coordenadas deles são "map units" = metros do jogo / 32 (`x = (gx+16384)/32`, `y = (16384-gy)/32`), o mesmo mundo do GTADB, então a conversão é exata, sem calibrar.
+Conferido nos tiles: pontos "Under the Bridge" caem nas pontes, postos nos postos, lojas dentro do shopping.
