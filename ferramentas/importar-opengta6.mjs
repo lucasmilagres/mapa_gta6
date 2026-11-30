@@ -58,6 +58,36 @@ function categoria(p) {
   return "outros-pontos";
 }
 
+/* Tradução: ferramentas/traducao/opengta6-pt.json ({tipos, segmentos}). Descrições vêm separadas por "; "
+   e cada pedaço é traduzido. O que não estiver no dicionário fica em inglês e vai para traducao/faltando-opengta6.txt. */
+const DIC_PATH = path.join(AQUI, "traducao/opengta6-pt.json");
+const DIC = existsSync(DIC_PATH) ? JSON.parse(await fs.readFile(DIC_PATH, "utf8")) : { tipos: {}, segmentos: {} };
+const faltando = new Set();
+const ptTipo = t => DIC.tipos[t] || (t && faltando.add("TIPO: " + t), t);
+function ptDesc(s) {
+  const partes = String(s).split(/;\s+/).map(x => x.trim()).filter(Boolean);
+  let out = "";
+  partes.forEach((x, i) => {
+    const t = DIC.segmentos[x] || (faltando.add(x), x);
+    out += i === 0 ? t : (/^[A-ZÀ-Ú][^:]{1,30}: /.test(t) ? "\n" : "; ") + t;
+  });
+  return out;
+}
+/* Nomes genéricos em inglês -> português (nomes próprios ficam como no jogo). */
+const NOMES = [
+  [/^Yellow Loot Box/, "Caixa amarela"], [/^Under the Bridge:/, "Sob a ponte:"], [/^Towable ATM/, "Caixa eletrônico rebocável"],
+  [/^ATM\b/, "Caixa eletrônico"], [/^Hoop (\d+)/, "Cesta $1"], [/^Electric Vehicle Charger/, "Carregador elétrico"],
+  [/^Ahol Street Art:/, "Arte do Ahol:"], [/^Meteorite Fragment/, "Fragmento de meteorito"], [/^Meteorite\b/, "Meteorito"],
+  [/^Street Food Vendor/, "Vendedor de comida de rua"], [/^SCOOP Container/, "Container SCOOP"], [/^Cocaine Flamingo/, "Flamingo de cocaína"],
+  [/^Safe\b/, "Cofre"], [/^Collectible Card/i, "Carta colecionável"], [/^(.+?) card:/, "Carta $1:"], [/^Helipad/, "Heliponto"],
+  [/^Kitty Litter Lab/, "Laboratório Kitty Litter"], [/^Book:/, "Livro:"], [/^Styling Magazine:/, "Revista de estilo:"], [/^Magazine:/, "Revista:"],
+  [/^Luxury Watch/, "Relógio de luxo"], [/^Street Trash (\d+)/, "Lixo de rua $1"], [/^Bus Stop/, "Ponto de ônibus"],
+  [/^Hidden Package/, "Pacote escondido"], [/^Stunt Jump/, "Salto"], [/^Treasure\b/, "Tesouro"], [/^Fishing Spot/, "Ponto de pesca"],
+  [/^Message in a Bottle/i, "Mensagem na garrafa"], [/^Cafe$/, "Café"], [/^Wyman Car/, "Carro do Wyman"], [/^Random Event:?/, "Evento aleatório:"],
+  [/^Unique Weapon:?/, "Arma única:"], [/^Weapon Pickup:?/, "Arma no chão:"], [/^Shooting Range/, "Estande de tiro"], [/^Mini Golf/i, "Minigolfe"],
+];
+const ptNome = n => { for (const [re, t] of NOMES) if (re.test(n)) return n.replace(re, t).replace(/:\s*$/, ""); return n; };
+
 const norm = s => String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
 
 async function main() {
@@ -79,23 +109,27 @@ async function main() {
     if (!validas.has(c)) { semCat[c] = (semCat[c] || 0) + 1; c = "outros-pontos"; }
     const { lat, lng } = unidade(p.x, p.y);
     const d = [];
-    if (p.type && norm(p.type) !== norm(p.name)) d.push(`**${p.type}**`);
+    if (p.type && norm(p.type) !== norm(p.name)) d.push(`**${ptTipo(p.type)}**`);
     if (p.area) d.push(`**Área:** ${p.area}`);
-    if (p.description) d.push(p.description);
+    if (p.description) d.push(ptDesc(p.description));
     const f = [];
     if (comFotos && p.screenshot) {
       const src = path.join(fonte, "public", p.screenshot);
       if (existsSync(src)) { const nome = path.basename(p.screenshot); await fs.copyFile(src, path.join(dirFotos, nome)); f.push("mapa/fotos/ogm/" + nome); fotos++; }
     }
-    out.push({ id: "o-" + p.id, c, n: p.name || p.type || "Sem nome", lat, lng, d: d.join("\n\n"), f, fonte: "ogm" });
+    const nomeEn = p.name || p.type || "Sem nome";
+    out.push({ id: "o-" + p.id, c, n: ptNome(nomeEn), en: nomeEn, lat, lng, d: d.join("\n\n"), f, fonte: "ogm" });
   }
-  await fs.writeFile(path.join(RAIZ, "mapa/pontos-opengta6.json"), JSON.stringify(out));
+  await fs.writeFile(path.join(RAIZ, "mapa/pontos-opengta6.json"), JSON.stringify(out.map(({ en, ...o }) => o)));
+  const fPath = path.join(AQUI, "traducao/faltando-opengta6.txt");
+  if (faltando.size) { await fs.writeFile(fPath, [...faltando].join("\n")); console.log(`Sem tradução: ${faltando.size} trechos (lista em traducao/faltando-opengta6.txt)`); }
+  else { await fs.rm(fPath, { force: true }); console.log("Tradução: 100% coberta"); }
 
   // tira do GTADB o que já veio daqui (mesmo nome a menos de ~64 m)
   const gPath = path.join(RAIZ, "mapa/pontos-gtadb.json");
   if (existsSync(gPath)) {
     const g = JSON.parse(await fs.readFile(gPath, "utf8"));
-    const idx = new Map(); out.forEach(o => { const k = norm(o.n); if (!idx.has(k)) idx.set(k, []); idx.get(k).push(o); });
+    const idx = new Map(); out.forEach(o => { const k = norm(o.en); if (!idx.has(k)) idx.set(k, []); idx.get(k).push(o); });
     const perto = 64 / 32768 * 1.40625; // ~64 m em graus
     const fica = g.filter(p => { const k = norm(String(p.n).split(",")[0]); return !(idx.get(k) || []).some(o => Math.hypot(o.lat - p.lat, o.lng - p.lng) < perto); });
     await fs.writeFile(gPath, JSON.stringify(fica));

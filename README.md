@@ -32,7 +32,8 @@ Tudo sob **CC BY 4.0**, com crédito obrigatório (já aparece no rodapé do map
 > GTA VI Map Tiles e Landmarks Data (CC BY 4.0) — https://map.gtadb.org · Map data from Open GTA 6 Map (fbritoferreira), CC BY 4.0 · arte do mapa © Rockstar Games
 
 - `mapa/pontos.json` — os **seus** pontos (os do editor). Ficam separados para as atualizações não apagarem nada seu.
-- As descrições do Open GTA 6 Map estão em inglês, como na fonte.
+- As descrições e os tipos do Open GTA 6 Map são traduzidos para o português pelo dicionário `ferramentas/traducao/opengta6-pt.json` (texto em inglês → português). Nomes genéricos ("Yellow Loot Box", "ATM", "Hoop 74"...) viram português pela lista `NOMES` do importador; nomes próprios ficam como no jogo.
+- Depois de atualizar a fonte, o importador lista o que ainda não tem tradução em `ferramentas/traducao/faltando-opengta6.txt`: traduza e acrescente no dicionário.
 - Prédios sem nome no jogo (GTADB) viram "Inspirado em X · Bairro", numa categoria desligada por padrão.
 
 ### Atualizar as fontes
