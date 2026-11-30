@@ -82,6 +82,10 @@ button,input,select,textarea{font:inherit;color:inherit}
 .colitem{display:grid;grid-template-columns:26px 1fr;gap:6px;align-items:center;padding:3px 2px;font-size:13px}
 .colitem input{width:18px;height:18px;accent-color:var(--sea);cursor:pointer}
 .colitem button{border:0;background:none;text-align:left;cursor:pointer;padding:2px 0;color:var(--ink)}
+.colitem{grid-template-columns:26px 1fr}.colnota{grid-column:2;font-size:12px;color:var(--mute);line-height:1.35;margin:-2px 0 4px}
+.coldesc{font-size:13px;margin:0 0 4px;color:var(--ink)}
+.colsem{font-size:12.5px;border-top:1px solid var(--line);margin-top:6px;padding-top:6px}.colsem p{margin:4px 0}
+.colfontes{font-size:12px;color:var(--mute);margin:6px 0 0}
 .colitem.ok button{color:var(--mute);text-decoration:line-through}
 .ficha{position:fixed;right:16px;top:16px;width:min(380px,calc(100vw - var(--w) - 32px));max-height:calc(100% - 32px);overflow:auto;background:var(--panel);border:1.5px solid var(--line);border-radius:18px;z-index:4;box-shadow:0 12px 40px rgba(0,0,0,.25)}
 .ficha .fotos{display:flex;gap:6px;overflow-x:auto;background:#0f1a24}
@@ -104,7 +108,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .editor .dica{font-size:12px;color:var(--mute);margin:0}
 .aviso{position:fixed;left:calc(var(--w) + 16px);top:16px;max-width:520px;background:var(--panel);border-left:5px solid var(--sun);border-radius:12px;padding:12px 16px;z-index:2;font-size:14px;box-shadow:0 6px 20px rgba(0,0,0,.2)}
 .cat .perto{display:block;font-size:11px;color:var(--mute);font-weight:400}
-.zoomav{top:auto;bottom:16px;border-left-color:#8d5a3b}
+.aviso.zoomav{top:auto!important;bottom:16px;height:auto;max-width:420px;padding:8px 12px;font-size:13px;border-left-color:#8d5a3b;cursor:pointer}
 .aviso code{font-size:13px;background:var(--bg);padding:1px 5px;border-radius:5px}
 .zoomimg{position:fixed;inset:0;background:rgba(5,10,15,.92);display:none;place-items:center;z-index:9;cursor:zoom-out;padding:20px}
 .zoomimg.show{display:grid}
@@ -156,7 +160,7 @@ button,input,select,textarea{font:inherit;color:inherit}
  </div>
 </aside>
 <div class="aviso" id="aviso" hidden></div>
-<div class="aviso zoomav" id="avisoZoom" hidden>🚪 Os prédios que dá para entrar aparecem quando você chega mais perto (zoom 12+).</div>
+<div class="aviso zoomav" id="avisoZoom" hidden role="status">🚪 Chegue mais perto para ver os prédios que dá para entrar. <b>✕</b></div>
 <section class="ficha" id="ficha" hidden aria-live="polite"></section>
 <section class="editor" id="editor" hidden>
  <h3>✏️ Modo editor</h3>
@@ -185,7 +189,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 const CFG={
  tiles:"mapa/tiles/{z}/{x}/{y}.webp",
  meta:"mapa/tiles/tiles.json",
- dados:{cats:"mapa/categorias.json",pontos:"mapa/pontos.json",gtadb:"mapa/pontos-gtadb.json",ogm:"mapa/pontos-opengta6.json",entrar:"mapa/pontos-entrar.json",regioes:"mapa/regioes.json"},
+ dados:{cats:"mapa/categorias.json",pontos:"mapa/pontos.json",gtadb:"mapa/pontos-gtadb.json",ogm:"mapa/pontos-opengta6.json",entrar:"mapa/pontos-entrar.json",listas:"mapa/listas.json",regioes:"mapa/regioes.json"},
  limites:[[-1.6,-0.15],[0.2,1.55]],
  centro:[-0.703,0.703],zoom:9,minZoom:8,maxZoom:17.5,
  mar:"#2f90b0"
@@ -249,7 +253,7 @@ function rotulo(r){
 let map;
 async function iniciar(){
  if(location.protocol==="file:"){aviso(`Abra por um servidor local para o mapa carregar os dados: na pasta do projeto rode <code>npx serve .</code> e abra <code>http://localhost:3000/mapa.html</code>.`)}
- const [cats,pts,gtadb,ogm,entrar,reg,meta]=await Promise.all([json(CFG.dados.cats,[]),json(CFG.dados.pontos,[]),json(CFG.dados.gtadb,[]),json(CFG.dados.ogm,[]),json(CFG.dados.entrar,[]),json(CFG.dados.regioes,[]),json(CFG.meta,null)]);
+ const [cats,pts,gtadb,ogm,entrar,reg,meta,listas]=await Promise.all([json(CFG.dados.cats,[]),json(CFG.dados.pontos,[]),json(CFG.dados.gtadb,[]),json(CFG.dados.ogm,[]),json(CFG.dados.entrar,[]),json(CFG.dados.regioes,[]),json(CFG.meta,null),json(CFG.dados.listas,[])]);LISTAS=listas;
  META=meta;base={pontos:pts,gtadb,ogm,entrar,regioes:reg};
  const guiaG={id:"guia",nome:"Do guia",cats:(window.GUIA_C||[]).map(c=>({id:"guia-"+c.id,nome:c.n,icone:(GUIA_IC[c.id]||["★"])[0],cor:(GUIA_IC[c.id]||[,"#ff3d7f"])[1]}))};
  GRUPOS=[guiaG,...cats];CAT={};GRUPOS.forEach(g=>g.cats.forEach(c=>CAT[c.id]={...c,grupo:g.id}));
@@ -318,13 +322,17 @@ function avisoZoom(){
  const z=map&&map.getZoom(),ligadas=[...on].filter(id=>CAT[id]);
  const temPerto=ligadas.some(id=>CAT[id].minzoom),soPerto=ligadas.length&&ligadas.every(id=>CAT[id].minzoom);
  const e=$("#avisoZoom");if(!e)return;
- e.hidden=!(temPerto&&!soPerto&&z<ZOOM_PERTO);
+ const mostrar=temPerto&&!soPerto&&z<ZOOM_PERTO&&!localStorage.getItem("gta6mapaAvisoZoom")&&!avisoZoom.visto;
+ if(!mostrar){e.hidden=true;return}
+ if(!e.hidden)return;
+ e.hidden=false;avisoZoom.visto=true;clearTimeout(avisoZoom.t);avisoZoom.t=setTimeout(()=>e.hidden=true,5000);
 }
+document.addEventListener("click",e=>{if(e.target.closest("#avisoZoom")){$("#avisoZoom").hidden=true;localStorage.setItem("gta6mapaAvisoZoom","1")}});
 
 /* ===== Painel ===== */
 /* ===== Coleções: progresso por coleção e por conjunto (cartas por time/série, tesouros por naufrágio) ===== */
 const COL_GRUPOS=["colecionaveis","misterios","atividades"];
-let verCol=false,colSel=null,colAberta=null;
+let verCol=false,colSel=null,colAberta=null,LISTAS=[];
 const semAcento=s=>String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/^the /,"").replace(/\s+/g," ").trim();
 function conjuntoDe(p){
  if(p.c==="carta"){const m=p.n.match(/^Carta (.+?):/)||p.n.match(/^(.+?) card\b/i);return m?m[1].replace(/\s*\((Standard|Silver|Gold|Bronze|Red|Blue|Purple|Maroon|Pink|Padrão)\)/i,"").trim():"Outras cartas"}
@@ -332,7 +340,9 @@ function conjuntoDe(p){
  return null;
 }
 function colecoes(){
- return GRUPOS.filter(g=>COL_GRUPOS.includes(g.id)).flatMap(g=>g.cats).map(c=>{
+ const porId=new Map(PONTOS.map(p=>[p.id,p]));
+ const especiais=LISTAS.map(L=>({c:{id:"lista:"+L.id,nome:L.nome,icone:L.icone,cor:L.cor},lista:L,notas:new Map(L.itens.map(i=>[i.id,i.nota])),itens:L.itens.map(i=>porId.get(i.id)).filter(Boolean),subs:[]}));
+ return [...especiais,...GRUPOS.filter(g=>COL_GRUPOS.includes(g.id)).flatMap(g=>g.cats).map(c=>{
   const itens=PONTOS.filter(p=>p.c===c.id);if(!itens.length)return null;
   const mapa=new Map();
   for(const p of itens){const s=conjuntoDe(p);if(s==null)continue;const k=semAcento(s);if(!mapa.has(k))mapa.set(k,{id:c.id+"|"+k,nome:s,itens:[]});mapa.get(k).itens.push(p)}
@@ -341,29 +351,29 @@ function colecoes(){
    if(soltos.length){subs=subs.filter(s=>s.itens.length>=3);let o=subs.find(s=>s.nome===outros);if(!o){o={id:c.id+"|outros",nome:outros,itens:[]};subs.push(o)}soltos.forEach(s=>{if(s!==o)o.itens.push(...s.itens)})}
    subs.sort((a,b)=>(a.nome===outros)-(b.nome===outros)||b.itens.length-a.itens.length)}
   return {c,itens,subs};
- }).filter(Boolean);
+ }).filter(Boolean)];
 }
 const contaAch=l=>l.filter(p=>achados[p.id]).length;
 function idsColSel(){const col=colecoes().find(x=>x.c.id===colSel.cat);if(!col)return[];const l=colSel.sub?(col.subs.find(s=>s.id===colSel.sub)||{itens:[]}).itens:col.itens;return l.map(p=>p.id)}
 function barra(a,t){return '<div class="colbar'+(t&&a===t?" cheia":"")+'"><i style="width:'+(t?a/t*100:0)+'%"></i></div>'}
-function listaCol(l){return '<div class="colitens">'+l.slice().sort((a,b)=>(!!achados[a.id])-(!!achados[b.id])||a.n.localeCompare(b.n)).map(p=>'<label class="colitem'+(achados[p.id]?" ok":"")+'"><input type="checkbox" data-ach="'+esc(p.id)+'"'+(achados[p.id]?" checked":"")+' aria-label="Achado"><button data-ir="'+esc(p.id)+'">'+esc(p.n)+'</button></label>').join("")+'</div>'}
+function listaCol(l,notas){return '<div class="colitens">'+(notas?l:l.slice().sort((a,b)=>(!!achados[a.id])-(!!achados[b.id])||a.n.localeCompare(b.n))).map(p=>'<label class="colitem'+(achados[p.id]?" ok":"")+'"><input type="checkbox" data-ach="'+esc(p.id)+'"'+(achados[p.id]?" checked":"")+' aria-label="Achado"><button data-ir="'+esc(p.id)+'">'+esc(p.n)+'</button>'+(notas&&notas.get(p.id)?'<small class="colnota">'+esc(notas.get(p.id))+'</small>':'')+'</label>').join("")+'</div>'}
 function desenharColecoes(){
- const cols=colecoes();const tA=cols.reduce((s,x)=>s+contaAch(x.itens),0),tT=cols.reduce((s,x)=>s+x.itens.length,0);
- let h='<div class="colresumo">'+tA.toLocaleString("pt-BR")+' de '+tT.toLocaleString("pt-BR")+' achados nas coleções</div>'+barra(tA,tT);
- for(const x of cols){
+ const cols=colecoes(),cats=cols.filter(x=>!x.lista);const tA=cats.reduce((s,x)=>s+contaAch(x.itens),0),tT=cats.reduce((s,x)=>s+x.itens.length,0);
+ let h='<div class="colresumo">⭐ Listas especiais</div>';
+ let sep=false;for(const x of cols){if(!x.lista&&!sep){sep=true;h+='<div class="colresumo" style="margin-top:6px">📋 Coleções por categoria</div><div style="font-size:13px;color:var(--mute)">'+tA.toLocaleString("pt-BR")+' de '+tT.toLocaleString("pt-BR")+' achados</div>'+barra(tA,tT)}
   const a=contaAch(x.itens),t=x.itens.length,aberta=colAberta===x.c.id,ativa=colSel&&colSel.cat===x.c.id;
   let corpo="";
   if(aberta){
    corpo='<div class="colcorpo"><div class="colacoes"><button class="btn'+(ativa&&!colSel.sub?" on":"")+'" data-vercol="'+esc(x.c.id)+'">🗺️ Ver no mapa</button><button class="btn'+(modo==="faltam"?" on":"")+'" data-faltam="1">Só o que falta</button>'+(colSel?'<button class="btn" data-limpacol="1">✕ Tirar filtro</button>':"")+'</div>';
    if(x.subs.length)corpo+=x.subs.map(s=>{const sa=contaAch(s.itens),st=s.itens.length,sel=colSel&&colSel.sub===s.id;return '<button class="colsub'+(sel?" ativa":"")+'" data-sub="'+esc(s.id)+'" data-cat="'+esc(x.c.id)+'"><span>'+esc(s.nome)+'</span><small>'+sa+'/'+st+'</small>'+barra(sa,st)+'</button>'+(sel?listaCol(s.itens):"")}).join("");
-   else corpo+=listaCol(x.itens);
+   else corpo+=(x.lista?'<p class="coldesc">'+esc(x.lista.descricao)+'</p>':'')+listaCol(x.itens,x.notas)+(x.lista&&x.lista.sem_local.length?'<div class="colsem"><b>Sem lugar fixo no mapa:</b>'+x.lista.sem_local.map(s=>'<p><b>'+esc(s.t)+'</b> — '+esc(s.nota)+'</p>').join('')+'</div>':'')+(x.lista?'<p class="colfontes">Fontes: '+x.lista.fontes.map(f=>'<a href="'+esc(f[1])+'" target="_blank" rel="noopener">'+esc(f[0])+'</a>').join(', ')+'</p>':'');
    corpo+='</div>';
   }
   h+='<div class="col'+(ativa?" ativa":"")+'"><button class="colcab" data-abre="'+esc(x.c.id)+'" aria-expanded="'+aberta+'"><span class="ic" style="background:'+esc(x.c.cor||"#ff3d7f")+'">'+esc(x.c.icone||"•")+'</span><b>'+esc(x.c.nome)+'</b><small>'+a+'/'+t+'</small>'+barra(a,t)+'</button>'+corpo+'</div>';
  }
  $("#colecoes").innerHTML=h;
 }
-function escolherCol(cat,sub){colSel={cat,sub:sub||null};on.add(cat);filtrar();desenharPainel();desenharColecoes();
+function escolherCol(cat,sub){colSel={cat,sub:sub||null};if(cat.startsWith("lista:")){const ids=new Set(idsColSel());PONTOS.filter(p=>ids.has(p.id)).forEach(p=>on.add(p.c))}else on.add(cat);filtrar();desenharPainel();desenharColecoes();
  const ids=new Set(idsColSel()),pts=PONTOS.filter(p=>ids.has(p.id));if(pts.length){const b=new maplibregl.LngLatBounds();pts.forEach(p=>b.extend([p.lng,p.lat]));map.fitBounds(b,{padding:60,maxZoom:14,duration:700})}}
 $("#btnCol").onclick=()=>{verCol=!verCol;$("#btnCol").classList.toggle("on",verCol);$("#btnCol").setAttribute("aria-pressed",verCol);$("#grupos").hidden=verCol;$("#colecoes").hidden=!verCol;
  if(verCol)desenharColecoes();else{colSel=null;filtrar()}};

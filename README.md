@@ -49,13 +49,17 @@ cd opengta6-fonte && git sparse-checkout set public/data public/screenshots && c
 cd mapa_gta6/ferramentas && npm install
 node importar-gtadb.mjs ../../gtadb-fonte              # tiles + pontos (~10 min; --so-pontos leva segundos)
 node importar-opengta6.mjs ../../opengta6-fonte        # sempre depois do GTADB: tira do GTADB o que se repete
-node detectar-predios.mjs                             # por último: pins nos prédios azul-escuro (dá para entrar)
+node detectar-predios.mjs                             # pins nos prédios azul-escuro (dá para entrar)
+node montar-listas.mjs                                # por último: listas especiais do mapa e abas do guia
 ```
 As categorias saem das listas `REGRAS` (GTADB) e `POR_KIND`/`POR_TIPO` (Open GTA 6 Map) nos importadores. Para conferir se os pinos caem no lugar: `node conferir-alinhamento.mjs o-gas-station-004 15 teste.jpg`.
 
 Coordenadas: o mundo do jogo (32.768 m, centro em 0,0) ocupa `lng -1.40625 → 0` e `lat 0 → 1.40611` (o tile z8 127/127); a conversão está em `ferramentas/coords.mjs`. Detalhes em `docs/ENGENHARIA-REVERSA.md`.
 
 Quer usar outra imagem do mapa? `ferramentas/cortar-tiles.mjs` corta qualquer imagem grande no mesmo esquema.
+
+## Listas especiais
+No painel **📋 Coleções** do mapa, no topo: carros grátis (melhores para o primeiro registro), garagens grátis, laboratórios do Tyrone, pontos de meditação, onde mais paga (roubos), troféus no mapa e perdíveis (com capítulo e prazo). O guia ganha as abas 🎁 Carros e garagens grátis, 🏆 Troféus no mapa e ⚠️ Perdíveis, com os itens que não têm lugar fixo. Os dados ficam em `ferramentas/listas.json` (itens ligados aos pontos pelo id); rode `node ferramentas/montar-listas.mjs` por último para gerar `mapa/listas.json` e `guia-listas.js`.
 
 ## App no celular
 O site é instalável (PWA): no Android/Chrome aparece o botão **📲 Instalar app** no painel do mapa; no iPhone, Compartilhar → Adicionar à Tela de Início. O **⬇ Usar sem internet** salva o mapa até o zoom 13 (cerca de 520 tiles) e os dados; o que você abrir mais de perto também fica salvo. Arquivos: `manifest.webmanifest`, `sw.js` (troque `VERSAO` quando quiser forçar todo mundo a baixar de novo) e os ícones gerados por `ferramentas/gerar-icones.mjs`.

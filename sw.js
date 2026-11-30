@@ -2,13 +2,14 @@
    - Páginas e dados (HTML, JS, JSON): rede primeiro, cache se estiver sem internet (assim as atualizações chegam).
    - Tiles do mapa, fotos, ícones e bibliotecas: cache primeiro (não mudam), guardados conforme você navega.
    - Mensagem {tipo:"baixar-mapa", ate: 13} baixa de uma vez os tiles até esse zoom para usar offline. */
-const VERSAO = "v1";
-const CACHE_APP = "app-" + VERSAO, CACHE_TILES = "tiles-" + VERSAO, CACHE_MIDIA = "midia-" + VERSAO;
+const VERSAO = "v2";
+// tiles e mídia têm nome fixo: trocar a VERSAO atualiza as páginas sem apagar o mapa salvo
+const CACHE_APP = "app-" + VERSAO, CACHE_TILES = "tiles-v1", CACHE_MIDIA = "midia-v1";
 
 const APP = [
-  "./", "./index.html", "./mapa.html", "./guia-dados.js", "./guia-codigos.js", "./manifest.webmanifest",
+  "./", "./index.html", "./mapa.html", "./guia-dados.js", "./guia-codigos.js", "./guia-listas.js", "./manifest.webmanifest",
   "./mapa/categorias.json", "./mapa/pontos.json", "./mapa/pontos-gtadb.json", "./mapa/pontos-opengta6.json",
-  "./mapa/pontos-entrar.json", "./mapa/regioes.json", "./mapa/tiles/tiles.json",
+  "./mapa/pontos-entrar.json", "./mapa/regioes.json", "./mapa/listas.json", "./mapa/tiles/tiles.json",
   "./icone-192.png", "./icone-512.png",
   "https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js", "https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css",
 ];
@@ -18,7 +19,7 @@ self.addEventListener("install", e => {
 });
 
 self.addEventListener("activate", e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => !k.endsWith(VERSAO)).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => ![CACHE_APP, CACHE_TILES, CACHE_MIDIA].includes(k)).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 
 const ehTile = u => /\/mapa\/tiles\/\d+\/\d+\/\d+\.webp$/.test(u.pathname);
