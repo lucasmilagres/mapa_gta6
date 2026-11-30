@@ -42,6 +42,7 @@
  {"id":"crime","nome":"Crime e dinheiro","cats":[
   {"id":"banco","nome":"Bancos e cofres-forte","icone":"🏦","cor":"#b8860b"},
   {"id":"cofre","nome":"Cofres","icone":"🔐","cor":"#7f8c8d"},
+  {"id":"porta-codigo","nome":"Portas e garagens com código","icone":"🔢","cor":"#455a64"},
   {"id":"assalto-loja","nome":"Lojas para assaltar","icone":"🏪","cor":"#d35400"},
   {"id":"vitrine","nome":"Smash 'n' Grab","icone":"💎","cor":"#1abc9c"},
   {"id":"atm-rebocavel","nome":"Caixas eletrônicos rebocáveis","icone":"🏧","cor":"#2e9e5b"},

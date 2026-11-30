@@ -113,6 +113,7 @@ button,input,select,textarea{font:inherit;color:inherit}
   <div class="linha">
    <button class="btn" id="mostrar">👁️ Mostrar tudo</button>
    <button class="btn" id="ocultar">🙈 Ocultar tudo</button>
+   <button class="btn" id="soCodigo" aria-pressed="false">🔑 Só com código</button>
    <button class="btn" id="btnEditor" aria-pressed="false">✏️ Editor</button>
   </div>
   <div class="prog" id="prog"></div>
@@ -176,14 +177,14 @@ async function json(url,padrao){try{const r=await fetch(url);if(!r.ok)throw 0;re
 let GRUPOS=[],CAT={},PONTOS=[],REG=[],META=null;
 let on=new Set(ler(LS.on,null)||[]),primeiraVez=!localStorage.getItem(LS.on);
 let achados=ler(LS.achados,{}),novos=ler(LS.novos,[]),novosReg=ler(LS.novosReg,[]);
-let modo="todos",busca="",editor=false,sel=null,pick=null,base={pontos:[],gtadb:[],ogm:[],regioes:[]};
+let soCodigo=false,modo="todos",busca="",editor=false,sel=null,pick=null,base={pontos:[],gtadb:[],ogm:[],regioes:[]};
 
 function montarPontos(){
  const guia=(window.GUIA_D||[]).filter(d=>Array.isArray(d.pos)).map(d=>({id:"guia-"+d.id,c:"guia-"+d.c,n:d.t,lat:d.pos[0],lng:d.pos[1],d:d.where+(d.rec?"\n\n**Recompensa:** "+d.rec:""),f:d.img.map(x=>"i/"+x[0]+".jpg"),guia:d.id}));
  PONTOS=[...base.ogm,...base.gtadb,...base.pontos,...novos.map(p=>({...p,novo:1})),...guia].filter(p=>CAT[p.c]);
  REG=[...base.regioes,...novosReg];
 }
-function geo(){return{type:"FeatureCollection",features:PONTOS.map((p,i)=>({type:"Feature",id:i,geometry:{type:"Point",coordinates:[p.lng,p.lat]},properties:{id:p.id,c:p.c,n:p.n,a:achados[p.id]?1:0}}))}}
+function geo(){return{type:"FeatureCollection",features:PONTOS.map((p,i)=>({type:"Feature",id:i,geometry:{type:"Point",coordinates:[p.lng,p.lat]},properties:{id:p.id,c:p.c,n:p.n,a:achados[p.id]?1:0,k:/🔑/.test(p.n)||/🔑 Código:\*\* (?!ainda|não precisa)/.test(p.d||"")?1:0}}))}}
 function geoReg(){return{type:"FeatureCollection",features:REG.map((r,i)=>({type:"Feature",geometry:{type:"Point",coordinates:[r.lng,r.lat]},properties:{t:r.t,i:"rg-"+i,o:i}}))}}
 
 /* ===== Ícones e rótulos desenhados em canvas (sem sprite e sem servidor de fontes) ===== */
@@ -258,6 +259,7 @@ function filtrar(){
  const f=["all",["in",["get","c"],["literal",[...on]]]];
  if(modo==="achados")f.push(["==",["get","a"],1]);if(modo==="faltam")f.push(["!=",["get","a"],1]);
  if(busca)f.push(["in",busca,["downcase",["get","n"]]]);
+ if(soCodigo)f.push(["==",["get","k"],1]);
  map.setFilter("pontos",f);gravar(LS.on,[...on]);
 }
 function aviso(h){const a=$("#aviso");a.innerHTML=h;a.hidden=false}
@@ -283,6 +285,7 @@ $("#grupos").addEventListener("click",e=>{
 document.querySelector(".seg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;modo=b.dataset.m;filtrar();desenharPainel()});
 $("#mostrar").onclick=()=>{on=new Set(Object.keys(CAT));filtrar();desenharPainel()};
 $("#ocultar").onclick=()=>{on=new Set();filtrar();desenharPainel()};
+$("#soCodigo").onclick=()=>{soCodigo=!soCodigo;$("#soCodigo").classList.toggle("on",soCodigo);$("#soCodigo").setAttribute("aria-pressed",soCodigo);if(soCodigo){const ids=new Set(PONTOS.filter(p=>/🔑/.test(p.n)||/🔑 Código:\*\* (?!ainda|não precisa)/.test(p.d||"")).map(p=>p.c));ids.forEach(c=>on.add(c));desenharPainel()}filtrar()};
 $("#q").addEventListener("input",e=>{busca=e.target.value.trim().toLowerCase();filtrar();
  const L=busca?PONTOS.filter(p=>(p.n+" "+(p.d||"")).toLowerCase().includes(busca)).sort((a,b)=>b.n.toLowerCase().includes(busca)-a.n.toLowerCase().includes(busca)).slice(0,25):[];
  $("#res").innerHTML=L.map(p=>`<button data-id="${esc(p.id)}">${esc(p.n)}<small>${esc(CAT[p.c]?.nome||"")}</small></button>`).join("")+(busca&&!L.length?`<p class="vazio">Nada encontrado.</p>`:"")});

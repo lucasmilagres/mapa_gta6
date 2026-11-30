@@ -91,9 +91,36 @@ const ptNome = n => { for (const [re, t] of NOMES) if (re.test(n)) return n.repl
 /* Códigos de acesso no texto em inglês: "Code: 1747", "safe code: 4242", "(code 23554)", "Code is 6961",
    "Door code: 789987, safe code: 031462", "pin “0212”". */
 /* Códigos pesquisados em guias (ferramentas/codigos-cofres.json), por id; valem por cima do texto da fonte. */
-const PESQ_PATH = path.join(AQUI, "codigos-cofres.json");
-const PESQUISA = existsSync(PESQ_PATH) ? JSON.parse(await fs.readFile(PESQ_PATH, "utf8")) : {};
-const FONTES_NOME = { vice: "Vice", "vice-pg": "Vice", dexerto: "Dexerto", gta6heists: "GTA6Heists" };
+const PESQ_PATH = path.join(AQUI, "codigos.json");
+const CODIGOS = existsSync(PESQ_PATH) ? JSON.parse(await fs.readFile(PESQ_PATH, "utf8")) : { pontos: {}, novos: [], sem_local: [] };
+const PESQUISA = CODIGOS.pontos || {};
+const FONTES_NOME = { vice: "Vice", dexerto: "Dexerto", gta6heists: "GTA6Heists", gtaboss: "GTA Boss", raiddex: "RaidDex", space4games: "Space4Games",
+  techwiser: "TechWiser", culturedvultures: "Cultured Vultures", thebestmods: "TheBestMods", gameboost: "GameBoost", outputlag: "OutputLag", gamerant: "Game Rant" };
+const STATUS = { confirmado: "confirmado em mais de um guia", "um-guia": "visto em um guia só", "a-confirmar": "a confirmar", varia: "muda a cada jogo", missao: "vale na missão" };
+/* linhas da ficha para um registro de codigos.json */
+export function linhasCodigo(r) {
+  const d = [];
+  const st = STATUS[r.status] || "";
+  d.push(`**🔑 Código:** ${r.codigos.map(([n, t]) => t ? `${n} (${t})` : n).join(" · ")}${st ? ` _(${st})_` : ""}`);
+  if (r.onde) d.push(`**Onde achar o código:** ${r.onde}.`);
+  if (r.nota) d.push(`_Obs.: ${r.nota}._`);
+  d.push("Fontes do código: " + [...new Set(r.fontes.map(x => FONTES_NOME[x] || x))].join(", "));
+  return d;
+}
+/* item do guia (formato de guia-dados.js) para um código */
+const URL_FONTE = { ogm: "https://github.com/fbritoferreira/gta6" };
+function itemGuia(r) {
+  const fontes = [...new Set(r.fontes.map(x => FONTES_NOME[x] || (x === "ogm" ? "Open GTA 6 Map" : x)))];
+  const url = URL_FONTE[r.fontes[0]] || (CODIGOS._fontes || {})[r.fontes[0]] || "";
+  return {
+    c: "codigos", id: "cod-" + r.id, t: r.n, reg: r.area || "Leonida", cap: STATUS[r.status] || "Da descrição do ponto",
+    rec: "🔑 " + r.codigos.map(([n, t]) => t ? `${n} (${t})` : n).join(" · "),
+    where: r.onde ? String(r.onde).replace(/\*\*/g, "").replace(/\n+/g, " ") : "Veja a ficha do ponto no mapa.",
+    steps: r.codigos.map(([n, t]) => `${t ? t[0].toUpperCase() + t.slice(1) : "Código"}: ${n}`),
+    warn: r.nota || "", img: [], src: [fontes.join(", "), url], ...(r.mapa ? { mapa: r.mapa } : {}),
+  };
+}
+const sufixoCodigo = r => r.status === "varia" ? " · 🔑 varia" : ` · 🔑 ${r.codigos.filter(([n]) => /^\d/.test(n)).map(([n]) => n).join(" / ")}`;
 const ROTULO = { safe: "cofre", door: "porta", garage: "garagem", keypad: "teclado", computer: "computador" };
 function codigos(texto) {
   const out = [], vistos = new Set();
@@ -119,7 +146,7 @@ async function main() {
   const dirFotos = path.join(RAIZ, "mapa/fotos/ogm");
   if (comFotos) { await fs.rm(dirFotos, { recursive: true, force: true }); await fs.mkdir(dirFotos, { recursive: true }); }
 
-  const out = [], semCat = {};
+  const out = [], semCat = {}, listaCodigos = [];
   let fotos = 0, semCodigoCofre = 0;
   for (const p of locs) {
     if (removidos.has(p.id) || !isFinite(p.x) || !isFinite(p.y)) continue;
@@ -132,12 +159,8 @@ async function main() {
     let sufixo = "";
     const pesq = PESQUISA[p.id];
     if (pesq) {
-      const st = { confirmado: "confirmado em mais de um guia", "um-guia": "visto em um guia só", "a-confirmar": "a confirmar", varia: "muda a cada jogo" }[pesq.status] || "";
-      d.push(`**🔑 Código:** ${pesq.codigo}${st ? ` _(${st})_` : ""}`);
-      if (pesq.onde) d.push(`**Onde achar o código:** ${pesq.onde}.`);
-      if (pesq.nota) d.push(`_Obs.: ${pesq.nota}._`);
-      d.push("Fontes do código: " + [...new Set(pesq.fontes.map(f => FONTES_NOME[f] || f))].join(", "));
-      sufixo = pesq.status === "varia" ? " · 🔑 varia" : ` · 🔑 ${pesq.codigo}`;
+      d.push(...linhasCodigo(pesq));
+      sufixo = sufixoCodigo(pesq);
     } else if (cods.length) {
       d.push(`**🔑 Código:** ${cods.map(k => k.rotulo ? `${k.num} (${k.rotulo})` : k.num).join(" · ")}`);
       sufixo = ` · 🔑 ${(cods.find(k => k.rotulo === "cofre") || cods[0]).num}`;
@@ -146,7 +169,6 @@ async function main() {
       if (semCodigo) sufixo = " · 🔑 sem código";
       else semCodigoCofre++;
     }
-    if (c !== "cofre") sufixo = "";
     if (p.type && norm(p.type) !== norm(p.name)) d.push(`**${ptTipo(p.type)}**`);
     if (p.area) d.push(`**Área:** ${p.area}`);
     if (p.description) d.push(ptDesc(p.description));
@@ -156,8 +178,23 @@ async function main() {
       if (existsSync(src)) { const nome = path.basename(p.screenshot); await fs.copyFile(src, path.join(dirFotos, nome)); f.push("mapa/fotos/ogm/" + nome); fotos++; }
     }
     const nomeEn = p.name || p.type || "Sem nome";
-    out.push({ id: "o-" + p.id, c, n: ptNome(nomeEn).replace(/\s*\(((code|pin)\s*\d+|no code)\)/i, "") + sufixo, en: nomeEn, lat, lng, d: d.join("\n\n"), f, fonte: "ogm" });
+    const nomePt = ptNome(nomeEn).replace(/\s*\(((code|pin)\s*\d+|no code)\)/i, "");
+    out.push({ id: "o-" + p.id, c, n: nomePt + sufixo, en: nomeEn, lat, lng, d: d.join("\n\n"), f, fonte: "ogm" });
+    // item da aba "Códigos" do guia
+    if (pesq) listaCodigos.push(itemGuia({ id: p.id, n: nomePt, area: p.area, ...pesq, mapa: "o-" + p.id }));
+    else if (cods.length) listaCodigos.push(itemGuia({ id: p.id, n: nomePt, area: p.area, codigos: cods.map(k => [k.num, k.rotulo]), status: "", onde: p.description ? ptDesc(p.description) : "", fontes: ["ogm"], mapa: "o-" + p.id }));
   }
+  // pontos novos de codigos.json (lugares com código que a fonte não tinha)
+  for (const r of CODIGOS.novos || []) {
+    const { lat, lng } = jogoParaLatLng(r.jogo[0], r.jogo[1]);
+    out.push({ id: "c-" + r.id, c: "porta-codigo", n: r.n + sufixoCodigo(r), en: r.n, lat, lng, d: linhasCodigo(r).join("\n\n"), f: [], fonte: "codigos" });
+    listaCodigos.push(itemGuia({ ...r, mapa: "c-" + r.id }));
+  }
+  for (const r of CODIGOS.sem_local || []) listaCodigos.push(itemGuia({ ...r, id: "sl-" + norm(r.n).replace(/ /g, "-") }));
+  // aba "Códigos" do guia: guia-codigos.js (gerado; não editar à mão)
+  listaCodigos.sort((a, b) => (a.reg || "~").localeCompare(b.reg || "~") || a.t.localeCompare(b.t));
+  await fs.writeFile(path.join(RAIZ, "guia-codigos.js"), "/* Gerado por ferramentas/importar-opengta6.mjs a partir de codigos.json e das descrições. Não editar à mão. */\nwindow.GUIA_CODIGOS=" + JSON.stringify(listaCodigos, null, 0).replace(/\},\{/g, "},\n{") + ";\n");
+  console.log(`Aba Códigos do guia: ${listaCodigos.length} itens`);
   await fs.writeFile(path.join(RAIZ, "mapa/pontos-opengta6.json"), JSON.stringify(out.map(({ en, ...o }) => o)));
   const fPath = path.join(AQUI, "traducao/faltando-opengta6.txt");
   if (faltando.size) { await fs.writeFile(fPath, [...faltando].join("\n")); console.log(`Sem tradução: ${faltando.size} trechos (lista em traducao/faltando-opengta6.txt)`); }
