@@ -90,6 +90,10 @@ const ptNome = n => { for (const [re, t] of NOMES) if (re.test(n)) return n.repl
 
 /* Códigos de acesso no texto em inglês: "Code: 1747", "safe code: 4242", "(code 23554)", "Code is 6961",
    "Door code: 789987, safe code: 031462", "pin “0212”". */
+/* Códigos pesquisados em guias (ferramentas/codigos-cofres.json), por id; valem por cima do texto da fonte. */
+const PESQ_PATH = path.join(AQUI, "codigos-cofres.json");
+const PESQUISA = existsSync(PESQ_PATH) ? JSON.parse(await fs.readFile(PESQ_PATH, "utf8")) : {};
+const FONTES_NOME = { vice: "Vice", "vice-pg": "Vice", dexerto: "Dexerto", gta6heists: "GTA6Heists" };
 const ROTULO = { safe: "cofre", door: "porta", garage: "garagem", keypad: "teclado", computer: "computador" };
 function codigos(texto) {
   const out = [], vistos = new Set();
@@ -126,7 +130,15 @@ async function main() {
     // código de acesso (cofre, porta, garagem...) em destaque; nos cofres também vai no nome do pin
     const cods = codigos(p.description), semCodigo = /\bno code needed\b/i.test(p.description || "");
     let sufixo = "";
-    if (cods.length) {
+    const pesq = PESQUISA[p.id];
+    if (pesq) {
+      const st = { confirmado: "confirmado em mais de um guia", "um-guia": "visto em um guia só", "a-confirmar": "a confirmar", varia: "muda a cada jogo" }[pesq.status] || "";
+      d.push(`**🔑 Código:** ${pesq.codigo}${st ? ` _(${st})_` : ""}`);
+      if (pesq.onde) d.push(`**Onde achar o código:** ${pesq.onde}.`);
+      if (pesq.nota) d.push(`_Obs.: ${pesq.nota}._`);
+      d.push("Fontes do código: " + [...new Set(pesq.fontes.map(f => FONTES_NOME[f] || f))].join(", "));
+      sufixo = pesq.status === "varia" ? " · 🔑 varia" : ` · 🔑 ${pesq.codigo}`;
+    } else if (cods.length) {
       d.push(`**🔑 Código:** ${cods.map(k => k.rotulo ? `${k.num} (${k.rotulo})` : k.num).join(" · ")}`);
       sufixo = ` · 🔑 ${(cods.find(k => k.rotulo === "cofre") || cods[0]).num}`;
     } else if (c === "cofre") {
