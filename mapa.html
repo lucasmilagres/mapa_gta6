@@ -54,6 +54,29 @@ button,input,select,textarea{font:inherit;color:inherit}
 .cat .ct{font-size:12px;color:var(--mute)}
 .cat .so{font-size:11px;border:1px solid var(--line);border-radius:6px;padding:1px 6px;background:var(--bg)}
 .vazio{font-size:13px;color:var(--mute);padding:4px 8px 8px}
+.colresumo{font-size:14px;font-weight:600}
+.col{border:1.5px solid var(--line);border-radius:14px;background:var(--panel);overflow:hidden}
+.col.ativa{border-color:var(--pink)}
+.colcab{display:grid;grid-template-columns:30px 1fr auto;gap:4px 8px;align-items:center;width:100%;border:0;background:none;padding:9px 10px;cursor:pointer;text-align:left}
+.colcab .ic{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:15px;color:#fff;border:2px solid #fff;box-shadow:0 0 0 1px var(--line)}
+.colcab b{font-size:14px}
+.colcab small{font-size:12px;color:var(--mute);white-space:nowrap}
+.colbar{grid-column:2/4;height:5px;border-radius:5px;background:var(--line);overflow:hidden}
+.colbar i{display:block;height:100%;background:var(--sea)}
+.colbar.cheia i{background:var(--sun)}
+.colcorpo{padding:0 10px 10px;display:flex;flex-direction:column;gap:4px}
+.colacoes{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 6px}
+.colacoes .btn{font-size:13px;padding:5px 10px}
+.colsub{display:grid;grid-template-columns:1fr auto;gap:4px 6px;align-items:center;border:1px solid var(--line);border-radius:9px;padding:6px 9px;cursor:pointer;background:var(--bg);text-align:left;width:100%}
+.colsub.ativa{border-color:var(--pink);box-shadow:inset 3px 0 0 var(--pink)}
+.colsub span{font-size:13px;font-weight:600}
+.colsub small{font-size:12px;color:var(--mute)}
+.colsub .colbar{grid-column:1/3}
+.colitens{display:flex;flex-direction:column;max-height:320px;overflow-y:auto;border-top:1px solid var(--line);margin-top:4px;padding-top:4px}
+.colitem{display:grid;grid-template-columns:26px 1fr;gap:6px;align-items:center;padding:3px 2px;font-size:13px}
+.colitem input{width:18px;height:18px;accent-color:var(--sea);cursor:pointer}
+.colitem button{border:0;background:none;text-align:left;cursor:pointer;padding:2px 0;color:var(--ink)}
+.colitem.ok button{color:var(--mute);text-decoration:line-through}
 .ficha{position:fixed;right:16px;top:16px;width:min(380px,calc(100vw - var(--w) - 32px));max-height:calc(100% - 32px);overflow:auto;background:var(--panel);border:1.5px solid var(--line);border-radius:18px;z-index:4;box-shadow:0 12px 40px rgba(0,0,0,.25)}
 .ficha .fotos{display:flex;gap:6px;overflow-x:auto;background:#0f1a24}
 .ficha .fotos img{height:170px;width:auto;max-width:none;cursor:zoom-in;display:block}
@@ -115,11 +138,13 @@ button,input,select,textarea{font:inherit;color:inherit}
   <div class="linha">
    <button class="btn" id="mostrar">👁️ Mostrar tudo</button>
    <button class="btn" id="ocultar">🙈 Ocultar tudo</button>
+   <button class="btn" id="btnCol" aria-pressed="false">📋 Coleções</button>
    <button class="btn" id="soCodigo" aria-pressed="false">🔑 Só com código</button>
    <button class="btn" id="btnEditor" aria-pressed="false">✏️ Editor</button>
   </div>
   <div class="prog" id="prog"></div>
   <div id="grupos"></div>
+  <div id="colecoes" hidden></div>
  </div>
 </aside>
 <div class="aviso" id="aviso" hidden></div>
@@ -264,12 +289,13 @@ async function iniciar(){
  });
 }
 function desenharRotulos(){REG.forEach((r,i)=>{const id="rg-"+i;if(map.hasImage(id))map.removeImage(id);map.addImage(id,rotulo(r),{pixelRatio:2})});map.getSource("regioes")?.setData(geoReg())}
-function atualizar(){map.getSource("pontos").setData(geo());filtrar();desenharPainel()}
+function atualizar(){map.getSource("pontos").setData(geo());filtrar();desenharPainel();if(verCol)desenharColecoes()}
 function filtrar(){
  const f=["all",["in",["get","c"],["literal",[...on]]]];
  if(modo==="achados")f.push(["==",["get","a"],1]);if(modo==="faltam")f.push(["!=",["get","a"],1]);
  if(busca)f.push(["in",busca,["downcase",["get","n"]]]);
  if(soCodigo)f.push(["==",["get","k"],1]);
+ if(colSel)f.push(["in",["get","id"],["literal",idsColSel()]]);
  // categorias "de perto" (muitos pins) só aparecem de perto, a não ser que sejam as únicas ligadas
  const ligadas=[...on].filter(id=>CAT[id]),soPerto=ligadas.length>0&&ligadas.every(id=>CAT[id].minzoom);
  const perto=soPerto?[]:Object.keys(CAT).filter(id=>CAT[id].minzoom);
@@ -288,6 +314,61 @@ function avisoZoom(){
 }
 
 /* ===== Painel ===== */
+/* ===== Coleções: progresso por coleção e por conjunto (cartas por time/série, tesouros por naufrágio) ===== */
+const COL_GRUPOS=["colecionaveis","misterios","atividades"];
+let verCol=false,colSel=null,colAberta=null;
+const semAcento=s=>String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/^the /,"").replace(/\s+/g," ").trim();
+function conjuntoDe(p){
+ if(p.c==="carta"){const m=p.n.match(/^Carta (.+?):/)||p.n.match(/^(.+?) card\b/i);return m?m[1].replace(/\s*\((Standard|Silver|Gold|Bronze|Red|Blue|Purple|Maroon|Pink|Padrão)\)/i,"").trim():"Outras cartas"}
+ if(p.c==="tesouro"){const m=(p.d||"").match(/naufrágio ([^:]+):/);return m?m[1]:"Outros tesouros"}
+ return null;
+}
+function colecoes(){
+ return GRUPOS.filter(g=>COL_GRUPOS.includes(g.id)).flatMap(g=>g.cats).map(c=>{
+  const itens=PONTOS.filter(p=>p.c===c.id);if(!itens.length)return null;
+  const mapa=new Map();
+  for(const p of itens){const s=conjuntoDe(p);if(s==null)continue;const k=semAcento(s);if(!mapa.has(k))mapa.set(k,{id:c.id+"|"+k,nome:s,itens:[]});mapa.get(k).itens.push(p)}
+  let subs=[...mapa.values()];
+  if(subs.length){const outros=c.id==="carta"?"Outras cartas":"Outros tesouros";const soltos=subs.filter(s=>s.itens.length<3);
+   if(soltos.length){subs=subs.filter(s=>s.itens.length>=3);let o=subs.find(s=>s.nome===outros);if(!o){o={id:c.id+"|outros",nome:outros,itens:[]};subs.push(o)}soltos.forEach(s=>{if(s!==o)o.itens.push(...s.itens)})}
+   subs.sort((a,b)=>(a.nome===outros)-(b.nome===outros)||b.itens.length-a.itens.length)}
+  return {c,itens,subs};
+ }).filter(Boolean);
+}
+const contaAch=l=>l.filter(p=>achados[p.id]).length;
+function idsColSel(){const col=colecoes().find(x=>x.c.id===colSel.cat);if(!col)return[];const l=colSel.sub?(col.subs.find(s=>s.id===colSel.sub)||{itens:[]}).itens:col.itens;return l.map(p=>p.id)}
+function barra(a,t){return '<div class="colbar'+(t&&a===t?" cheia":"")+'"><i style="width:'+(t?a/t*100:0)+'%"></i></div>'}
+function listaCol(l){return '<div class="colitens">'+l.slice().sort((a,b)=>(!!achados[a.id])-(!!achados[b.id])||a.n.localeCompare(b.n)).map(p=>'<label class="colitem'+(achados[p.id]?" ok":"")+'"><input type="checkbox" data-ach="'+esc(p.id)+'"'+(achados[p.id]?" checked":"")+' aria-label="Achado"><button data-ir="'+esc(p.id)+'">'+esc(p.n)+'</button></label>').join("")+'</div>'}
+function desenharColecoes(){
+ const cols=colecoes();const tA=cols.reduce((s,x)=>s+contaAch(x.itens),0),tT=cols.reduce((s,x)=>s+x.itens.length,0);
+ let h='<div class="colresumo">'+tA.toLocaleString("pt-BR")+' de '+tT.toLocaleString("pt-BR")+' achados nas coleções</div>'+barra(tA,tT);
+ for(const x of cols){
+  const a=contaAch(x.itens),t=x.itens.length,aberta=colAberta===x.c.id,ativa=colSel&&colSel.cat===x.c.id;
+  let corpo="";
+  if(aberta){
+   corpo='<div class="colcorpo"><div class="colacoes"><button class="btn'+(ativa&&!colSel.sub?" on":"")+'" data-vercol="'+esc(x.c.id)+'">🗺️ Ver no mapa</button><button class="btn'+(modo==="faltam"?" on":"")+'" data-faltam="1">Só o que falta</button>'+(colSel?'<button class="btn" data-limpacol="1">✕ Tirar filtro</button>':"")+'</div>';
+   if(x.subs.length)corpo+=x.subs.map(s=>{const sa=contaAch(s.itens),st=s.itens.length,sel=colSel&&colSel.sub===s.id;return '<button class="colsub'+(sel?" ativa":"")+'" data-sub="'+esc(s.id)+'" data-cat="'+esc(x.c.id)+'"><span>'+esc(s.nome)+'</span><small>'+sa+'/'+st+'</small>'+barra(sa,st)+'</button>'+(sel?listaCol(s.itens):"")}).join("");
+   else corpo+=listaCol(x.itens);
+   corpo+='</div>';
+  }
+  h+='<div class="col'+(ativa?" ativa":"")+'"><button class="colcab" data-abre="'+esc(x.c.id)+'" aria-expanded="'+aberta+'"><span class="ic" style="background:'+esc(x.c.cor||"#ff3d7f")+'">'+esc(x.c.icone||"•")+'</span><b>'+esc(x.c.nome)+'</b><small>'+a+'/'+t+'</small>'+barra(a,t)+'</button>'+corpo+'</div>';
+ }
+ $("#colecoes").innerHTML=h;
+}
+function escolherCol(cat,sub){colSel={cat,sub:sub||null};on.add(cat);filtrar();desenharPainel();desenharColecoes();
+ const ids=new Set(idsColSel()),pts=PONTOS.filter(p=>ids.has(p.id));if(pts.length){const b=new maplibregl.LngLatBounds();pts.forEach(p=>b.extend([p.lng,p.lat]));map.fitBounds(b,{padding:60,maxZoom:14,duration:700})}}
+$("#btnCol").onclick=()=>{verCol=!verCol;$("#btnCol").classList.toggle("on",verCol);$("#btnCol").setAttribute("aria-pressed",verCol);$("#grupos").hidden=verCol;$("#colecoes").hidden=!verCol;
+ if(verCol)desenharColecoes();else{colSel=null;filtrar()}};
+$("#colecoes").addEventListener("click",e=>{
+ const t=e.target;
+ const ach=t.closest("[data-ach]");if(ach){const id=ach.dataset.ach;achados[id]?delete achados[id]:achados[id]=Date.now();gravar(LS.achados,achados);atualizar();return}
+ const ir=t.closest("[data-ir]");if(ir){e.preventDefault();const p=PONTOS.find(x=>x.id===ir.dataset.ir);if(p&&!on.has(p.c)){on.add(p.c);filtrar()}abrir(ir.dataset.ir,true);fecharPainelCel();return}
+ const sub=t.closest("[data-sub]");if(sub){if(colSel&&colSel.sub===sub.dataset.sub){colSel={cat:sub.dataset.cat,sub:null};filtrar();desenharColecoes()}else escolherCol(sub.dataset.cat,sub.dataset.sub);return}
+ const ver=t.closest("[data-vercol]");if(ver){escolherCol(ver.dataset.vercol);fecharPainelCel();return}
+ if(t.closest("[data-faltam]")){modo=modo==="faltam"?"todos":"faltam";filtrar();desenharPainel();desenharColecoes();return}
+ if(t.closest("[data-limpacol]")){colSel=null;filtrar();desenharColecoes();return}
+ const ab=t.closest("[data-abre]");if(ab){colAberta=colAberta===ab.dataset.abre?null:ab.dataset.abre;desenharColecoes()}
+});
 function desenharPainel(){
  const cont={},ach={};PONTOS.forEach(p=>{cont[p.c]=(cont[p.c]||0)+1;if(achados[p.id])ach[p.c]=(ach[p.c]||0)+1});
  const nA=PONTOS.filter(p=>achados[p.id]).length;

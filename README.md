@@ -57,6 +57,9 @@ Coordenadas: o mundo do jogo (32.768 m, centro em 0,0) ocupa `lng -1.40625 → 0
 
 Quer usar outra imagem do mapa? `ferramentas/cortar-tiles.mjs` corta qualquer imagem grande no mesmo esquema.
 
+## Coleções
+No mapa, o botão **📋 Coleções** troca o painel pela lista de coleções (colecionáveis, mistérios e atividades) com o progresso de cada uma. Cartas aparecem separadas por time/série e tesouros por naufrágio. Clicar num conjunto mostra só os itens dele no mapa, com a lista para marcar o que já achou; "Só o que falta" esconde os achados.
+
 ## Adicionar pontos no mapa
 1. No mapa, clique em **✏️ Editor** e clique no lugar.
 2. Escolha **Ponto** (nome, categoria, descrição, fotos) ou **Nome: estado/condado/área/bairro/lugar** para os rótulos.
