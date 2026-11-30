@@ -88,6 +88,20 @@ const NOMES = [
 ];
 const ptNome = n => { for (const [re, t] of NOMES) if (re.test(n)) return n.replace(re, t).replace(/:\s*$/, ""); return n; };
 
+/* Códigos de acesso no texto em inglês: "Code: 1747", "safe code: 4242", "(code 23554)", "Code is 6961",
+   "Door code: 789987, safe code: 031462", "pin “0212”". */
+const ROTULO = { safe: "cofre", door: "porta", garage: "garagem", keypad: "teclado", computer: "computador" };
+function codigos(texto) {
+  const out = [], vistos = new Set();
+  const re = /\b(?:(safe|door|garage|keypad|computer)\s+)?(?:code|pin|password|combo)\b[\s:"“(]*(?:is\s+)?["“]?(\d{3,8})/gi;
+  for (const m of String(texto || "").matchAll(re)) {
+    if (vistos.has(m[2])) continue;
+    vistos.add(m[2]);
+    out.push({ num: m[2], rotulo: m[1] ? ROTULO[m[1].toLowerCase()] : "" });
+  }
+  return out;
+}
+
 const norm = s => String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
 
 async function main() {
@@ -102,13 +116,25 @@ async function main() {
   if (comFotos) { await fs.rm(dirFotos, { recursive: true, force: true }); await fs.mkdir(dirFotos, { recursive: true }); }
 
   const out = [], semCat = {};
-  let fotos = 0;
+  let fotos = 0, semCodigoCofre = 0;
   for (const p of locs) {
     if (removidos.has(p.id) || !isFinite(p.x) || !isFinite(p.y)) continue;
     let c = categoria(p);
     if (!validas.has(c)) { semCat[c] = (semCat[c] || 0) + 1; c = "outros-pontos"; }
     const { lat, lng } = unidade(p.x, p.y);
     const d = [];
+    // código de acesso (cofre, porta, garagem...) em destaque; nos cofres também vai no nome do pin
+    const cods = codigos(p.description), semCodigo = /\bno code needed\b/i.test(p.description || "");
+    let sufixo = "";
+    if (cods.length) {
+      d.push(`**🔑 Código:** ${cods.map(k => k.rotulo ? `${k.num} (${k.rotulo})` : k.num).join(" · ")}`);
+      sufixo = ` · 🔑 ${(cods.find(k => k.rotulo === "cofre") || cods[0]).num}`;
+    } else if (c === "cofre") {
+      d.push(semCodigo ? "**🔑 Código:** não precisa de código" : "**🔑 Código:** ainda não descoberto.");
+      if (semCodigo) sufixo = " · 🔑 sem código";
+      else semCodigoCofre++;
+    }
+    if (c !== "cofre") sufixo = "";
     if (p.type && norm(p.type) !== norm(p.name)) d.push(`**${ptTipo(p.type)}**`);
     if (p.area) d.push(`**Área:** ${p.area}`);
     if (p.description) d.push(ptDesc(p.description));
@@ -118,7 +144,7 @@ async function main() {
       if (existsSync(src)) { const nome = path.basename(p.screenshot); await fs.copyFile(src, path.join(dirFotos, nome)); f.push("mapa/fotos/ogm/" + nome); fotos++; }
     }
     const nomeEn = p.name || p.type || "Sem nome";
-    out.push({ id: "o-" + p.id, c, n: ptNome(nomeEn), en: nomeEn, lat, lng, d: d.join("\n\n"), f, fonte: "ogm" });
+    out.push({ id: "o-" + p.id, c, n: ptNome(nomeEn).replace(/\s*\(((code|pin)\s*\d+|no code)\)/i, "") + sufixo, en: nomeEn, lat, lng, d: d.join("\n\n"), f, fonte: "ogm" });
   }
   await fs.writeFile(path.join(RAIZ, "mapa/pontos-opengta6.json"), JSON.stringify(out.map(({ en, ...o }) => o)));
   const fPath = path.join(AQUI, "traducao/faltando-opengta6.txt");
@@ -159,6 +185,7 @@ async function main() {
   await fs.writeFile(rPath, JSON.stringify([...meus, ...reg], null, 1));
 
   const porCat = {}; out.forEach(p => porCat[p.c] = (porCat[p.c] || 0) + 1);
+  console.log(`Cofres: ${out.filter(p => p.c === "cofre").length}, sem código conhecido: ${semCodigoCofre}`);
   console.log(`Open GTA 6 Map: ${out.length} pontos, ${fotos} prints, ${reg.length} nomes de lugar`);
   console.log(Object.entries(porCat).sort((a, b) => b[1] - a[1]).map(e => e.join(":")).join("  "));
   if (Object.keys(semCat).length) console.log("Sem categoria no categorias.json (foram para outros-pontos):", semCat);

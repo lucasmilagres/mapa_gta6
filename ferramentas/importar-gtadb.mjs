@@ -131,7 +131,9 @@ const REGRAS_NOME = [
 async function pontos() {
   const bruto = JSON.parse(await fs.readFile(path.join(fonte, "map/data/6/landmarks.json"), "utf8"));
   const out = [];
-  let semPos = 0, descartados = 0;
+  let semPos = 0, descartados = 0, semEntrada = 0;
+  // casas e prédios sem outra utilidade só viram pin se der para entrar (etiqueta "enterable" do GTADB)
+  const PREDIO = new Set(["inspirados", "residencial", "industria", "outros"]);
   for (const [chave, v] of Object.entries(bruto)) {
     const [nome, pos, , real, , , tags = []] = v;
     if (!Array.isArray(pos) || !isFinite(pos[0]) || !isFinite(pos[1])) { semPos++; continue; }
@@ -154,6 +156,7 @@ async function pontos() {
       n = (curto ? `Inspirado em ${curto}` : "Prédio sem nome") + (bairro ? ` · ${bairro}` : "");
       if (!tags.some(t => t.startsWith("#") || t.startsWith("@"))) c = "inspirados";
     }
+    if (PREDIO.has(c)) { if (!tags.includes("enterable")) { semEntrada++; continue; } c = "entrar"; }
     const { lat, lng } = jogoParaLatLng(pos[0], pos[1]);
     const notas = [];
     if (pessoa) notas.push(`**Personagem:** ${pessoa.slice(1).replace(/^./, s => s.toUpperCase())}`);
@@ -164,7 +167,7 @@ async function pontos() {
   }
   await fs.writeFile(saidaPontos, JSON.stringify(out));
   const porCat = {}; out.forEach(p => porCat[p.c] = (porCat[p.c] || 0) + 1);
-  console.log(`Pontos: ${out.length} (sem posição: ${semPos}, descartados: ${descartados})`);
+  console.log(`Pontos: ${out.length} (sem posição: ${semPos}, descartados: ${descartados}, casas/prédios onde não dá para entrar: ${semEntrada})`);
   console.log(Object.entries(porCat).sort((a, b) => b[1] - a[1]).map(e => e.join(":")).join("  "));
 }
 

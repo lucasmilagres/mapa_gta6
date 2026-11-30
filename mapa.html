@@ -216,6 +216,7 @@ async function iniciar(){
  const guiaG={id:"guia",nome:"Do guia",cats:(window.GUIA_C||[]).map(c=>({id:"guia-"+c.id,nome:c.n,icone:(GUIA_IC[c.id]||["★"])[0],cor:(GUIA_IC[c.id]||[,"#ff3d7f"])[1]}))};
  GRUPOS=[guiaG,...cats];CAT={};GRUPOS.forEach(g=>g.cats.forEach(c=>CAT[c.id]={...c,grupo:g.id}));
  if(primeiraVez)on=new Set(Object.keys(CAT).filter(id=>!CAT[id].off));
+ {const vistas=new Set(ler("gta6mapaConhecidas",[]));for(const id in CAT)if(!vistas.has(id)&&!CAT[id].off)on.add(id);gravar("gta6mapaConhecidas",Object.keys(CAT))} // categoria nova aparece ligada
  montarPontos();
  if(!META&&location.protocol!=="file:")aviso(`Ainda não há imagem do mapa. Corte a sua com <code>node ferramentas/cortar-tiles.mjs sua-imagem.png</code> (ou <code>npm run tiles:teste</code> na pasta <code>ferramentas</code> para uma grade de teste).`);
 
@@ -283,7 +284,7 @@ document.querySelector(".seg").addEventListener("click",e=>{const b=e.target.clo
 $("#mostrar").onclick=()=>{on=new Set(Object.keys(CAT));filtrar();desenharPainel()};
 $("#ocultar").onclick=()=>{on=new Set();filtrar();desenharPainel()};
 $("#q").addEventListener("input",e=>{busca=e.target.value.trim().toLowerCase();filtrar();
- const L=busca?PONTOS.filter(p=>(p.n+" "+(p.d||"")).toLowerCase().includes(busca)).slice(0,25):[];
+ const L=busca?PONTOS.filter(p=>(p.n+" "+(p.d||"")).toLowerCase().includes(busca)).sort((a,b)=>b.n.toLowerCase().includes(busca)-a.n.toLowerCase().includes(busca)).slice(0,25):[];
  $("#res").innerHTML=L.map(p=>`<button data-id="${esc(p.id)}">${esc(p.n)}<small>${esc(CAT[p.c]?.nome||"")}</small></button>`).join("")+(busca&&!L.length?`<p class="vazio">Nada encontrado.</p>`:"")});
 $("#res").addEventListener("click",e=>{const b=e.target.closest("button");if(b){const p=PONTOS.find(x=>x.id===b.dataset.id);if(p&&!on.has(p.c)){on.add(p.c);filtrar();desenharPainel()}abrir(b.dataset.id,true);fecharPainelCel()}});
 $("#abrir").onclick=()=>$("#painel").classList.toggle("aberto");

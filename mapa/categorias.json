@@ -91,9 +91,6 @@
   {"id":"personagem","nome":"Lugares de personagens","icone":"👤","cor":"#ff7a59"},
   {"id":"outros-pontos","nome":"Outros pontos","icone":"✳️","cor":"#9aa5ad"},
   {"id":"natureza","nome":"Natureza","icone":"🌴","cor":"#27ae60","off":true},
-  {"id":"industria","nome":"Indústria e escritórios","icone":"🏭","cor":"#95a5a6","off":true},
-  {"id":"residencial","nome":"Residencial","icone":"🏘️","cor":"#a1887f","off":true},
-  {"id":"inspirados","nome":"Prédios sem nome (inspirados em lugares reais)","icone":"🏙️","cor":"#7a8ca0","off":true},
-  {"id":"outros","nome":"Outros lugares com nome (sem tipo)","icone":"🏷️","cor":"#8a96a3","off":true}
+  {"id":"entrar","nome":"Casas e prédios que dá para entrar","icone":"🚪","cor":"#8d5a3b"}
  ]}
 ]
