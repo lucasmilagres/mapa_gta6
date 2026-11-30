@@ -102,6 +102,32 @@ const REGRAS = [
 ];
 const DESCARTA = t => /^\/\/(doesnt|duplicate)/.test(t);
 
+// pelo nome do lugar real só valem categorias de comércio/serviço (endereços reais têm "Beach", "Tower" etc. demais)
+const FALLBACK_REAL = new Set(["hotel", "comida", "bar", "loja", "mercado", "roupa", "beleza", "banco", "hospital", "posto", "governo", "lazer", "marco", "oficina"]);
+/* Lugares com nome mas sem etiqueta de tipo: a categoria sai de palavras do nome (antes da 1ª vírgula).
+   A primeira regra que bater vence; o que não bater fica em "outros". */
+const REGRAS_NOME = [
+  ["posto", /\b(Gas|Fuel|Gasoline)\b/i], ["banco", /(\bBank\b|Lombank|Fleeca|Maze Bank|Bank of Liberty)/i],
+  ["roupa", /\b(Clothing|Clothes|Apparel|Fashion|Shoes?|Sneakers?|Boutique)\b/i],
+  ["hospital", /\b(Hospital|Medical|Clinic|Pharmacy|Health|Dental|Urgent Care)\b/i],
+  ["policia", /\b(Police|Sheriff|Jail|Prison|Detention)\b/i],
+  ["pnspray", /\b(Car ?Wash|Pay ?'?n'? ?Spray)\b/i], ["oficina", /(\bAuto|\bRepair|\b(Mechanic|Body Shop|Tires?|Tyres?|Customs)\b)/i],
+  ["aeroporto", /\b(Airport|Airfield|Airstrip|Hangar|Heliport|Helipad)\b/i],
+  ["beleza", /\b(Salon|Barber|Tattoo|Spa|Nails?|Hair)\b/i],
+  ["comida", /\b(Restaurant|Caf[eé]|Bakery|Diner|Grill|Pizza|Pizzeria|Burgers?|Tacos?|Deli|Kitchen|BBQ|Bistro|Eatery|Coffee|Juice|Ice Cream|Donuts?|Seafood|Steakhouse|Sushi|Waffles?|Foods?|Cuisine|Cantina|Taqueria)\b/i],
+  ["hotel", /\b(Hotel|Motel|Inn|Resort|Suites|Lodge|Hostel)\b/i],
+  ["bar", /\b(Bar|Pub|Saloon|Tavern|Lounge|Nightclub|Brewery|Club)\b/i],
+  ["marco", /\b(Museum|Gallery|Murals?|Sculpture|Statue|Monument|Memorial|Sign|Lighthouse|Landmark|Fountain|Oceanarium|Aquarium|Wheel)\b/i],
+  ["governo", /\b(City Hall|Hall|Library|School|College|University|Academy|Church|Chapel|Cathedral|Temple|Courthouse|Court|Post Office|Fire|Cemetery|Community Cent(er|re)|Civic|Government|Embassy|Military|Coast Guard|Consulate)\b/i],
+  ["lazer", /\b(Park|Golf|Country Club|Stadium|Arena|Gym|Fitness|Pool|Zoo|Theat(er|re)|Cinema|Raceway|Speedway|Bowling|Arcade|Playground|Field|Court|Marina)\b/i],
+  ["mercado", /\b(Market|Mart|Supermarket|Grocery|Liquor)\b/i],
+  ["loja", /\b(Shop|Store|Mall|Boutique|Outlet|Pawn|Supply|Supplies|Plaza|Cent(er|re)|Emporium)\b/i],
+  ["transporte", /\b(Bridge|Tunnel|Station|Terminal|Interchange|Overpass|Highway|Causeway|Rail(way)?|Depot|Port|Docks?|Pier|Ferry|Parking|Lot|Garage)\b/i],
+  ["natureza", /\b(River|Lake|Creek|Bay|Canal|Swamp|Island|Key|Beach|Point|Springs?|Falls|Waterfall|Forest|Woods|Hill|Mountain|Mount|Canyon|Reservoir|Lagoon|Marsh|Cave|Trail|Pond|Sound|Inlet|Cove|Bayou|Farm|Ranch|Grove|Preserve)\b/i],
+  ["residencial", /\b(Apartments?|Condominiums?|Condos?|Residences?|Towers?|House|Home|Estates?|Villas?|Mansion|Trailer|RV|Mobile Home|Cottage|Cabin)\b/i],
+  ["industria", /\b(Warehouse|Factory|Plant|Mill|Refinery|Mine|Quarry|Yard|Office|Offices|Building|Storage|Industrial|Works|Facility|Substation|Power|Silo|Landfill|Junkyard|Construction|Logistics|Shipping)\b/i],
+];
+
 async function pontos() {
   const bruto = JSON.parse(await fs.readFile(path.join(fonte, "map/data/6/landmarks.json"), "utf8"));
   const out = [];
@@ -113,6 +139,12 @@ async function pontos() {
     const pessoa = tags.find(t => t.startsWith("@"));
     let c = pessoa ? "personagem" : "outros";
     if (!pessoa) for (const [id, lista] of REGRAS) if (tags.some(t => lista.includes(t))) { c = id; break; }
+    // sem etiqueta: tenta pelo nome no jogo e, se não der, pelo nome do lugar real que inspirou
+    if (c === "outros") for (const texto of [String(nome).split(",")[0], real ? String(real).split(",")[0] : ""]) {
+      const doJogo = texto === String(nome).split(",")[0];
+      const r = texto && REGRAS_NOME.find(([id, re]) => (doJogo || FALLBACK_REAL.has(id)) && re.test(texto));
+      if (r) { c = r[0]; break; }
+    }
     // ~3 200 prédios não têm nome no jogo ("?, Bairro"): viram "Inspirado em X · Bairro" numa categoria própria
     let n = nome;
     const semNome = /^\?/.test(String(nome).trim());
