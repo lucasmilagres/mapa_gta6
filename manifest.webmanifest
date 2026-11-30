@@ -1,0 +1,22 @@
+{
+  "name": "Mapa de Leonida · GTA VI",
+  "short_name": "Mapa GTA VI",
+  "description": "Mapa interativo e guia de GTA VI em português: colecionáveis, cofres, códigos e prédios que dá para entrar.",
+  "id": "./mapa.html",
+  "start_url": "./mapa.html",
+  "scope": "./",
+  "lang": "pt-BR",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0f1a24",
+  "theme_color": "#ff3d7f",
+  "icons": [
+    {"src": "icone-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icone-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "Guia", "url": "./index.html", "icons": [{"src": "icone-192.png", "sizes": "192x192"}]},
+    {"name": "Códigos", "url": "./index.html#codigos", "icons": [{"src": "icone-192.png", "sizes": "192x192"}]}
+  ]
+}

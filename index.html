@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Guia Interativo GTA VI</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#ff3d7f">
+<link rel="icon" href="icone-192.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mapa GTA VI">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -130,7 +136,8 @@ if(e.target.closest("#back")){wrap.classList.remove("detail");cur=null;renderLis
 $("#zoom").addEventListener("click",()=>$("#zoom").classList.remove("show"));
 document.addEventListener("keydown",e=>{if(e.key==="Escape")$("#zoom").classList.remove("show");if(!cur||!cur.img.length||document.activeElement===$("#q"))return;const bs=[...main.querySelectorAll(".strip button")];if(!bs.length)return;const i=bs.findIndex(b=>b.getAttribute("aria-pressed")==="true");if(e.key==="ArrowRight"&&i<bs.length-1)bs[i+1].click();if(e.key==="ArrowLeft"&&i>0)bs[i-1].click()});
 window.addEventListener("hashchange",()=>{const id=location.hash.slice(1);if(id)open(id,false)});
-renderTabs();const h=location.hash.slice(1);if(h&&D.some(d=>d.id===h))open(h,false);else pickCat("misterios");
+renderTabs();const h=location.hash.slice(1);if(h&&D.some(d=>d.id===h))open(h,false);else pickCat(C.some(c=>c.id===h)?h:"misterios");
+if("serviceWorker" in navigator&&location.protocol!=="file:")navigator.serviceWorker.register("sw.js").catch(()=>{});
 }
 </script>
 </body>

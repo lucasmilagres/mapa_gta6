@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mapa interativo de Leonida · GTA VI</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#ff3d7f">
+<link rel="icon" href="icone-192.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mapa GTA VI">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
@@ -141,6 +147,8 @@ button,input,select,textarea{font:inherit;color:inherit}
    <button class="btn" id="btnCol" aria-pressed="false">📋 Coleções</button>
    <button class="btn" id="soCodigo" aria-pressed="false">🔑 Só com código</button>
    <button class="btn" id="btnEditor" aria-pressed="false">✏️ Editor</button>
+   <button class="btn" id="btnInstalar" hidden>📲 Instalar app</button>
+   <button class="btn" id="btnOffline">⬇ Usar sem internet</button>
   </div>
   <div class="prog" id="prog"></div>
   <div id="grupos"></div>
@@ -438,6 +446,31 @@ function baixar(nome,dados){const a=document.createElement("a");a.href=URL.creat
 $("#edExpP").onclick=()=>baixar("pontos.json",[...base.pontos,...novos]);
 $("#edExpR").onclick=()=>baixar("regioes.json",[...base.regioes,...novosReg]);
 $("#edLimpar").onclick=()=>{if(!novos.length&&!novosReg.length)return;if(!confirm(`Apagar ${novos.length} ponto(s) e ${novosReg.length} nome(s) que ainda não foram exportados?`))return;novos=[];novosReg=[];gravar(LS.novos,novos);gravar(LS.novosReg,novosReg);montarPontos();desenharRotulos();atualizar();contaNovos()};
+
+/* ===== App instalável e sem internet (sw.js) ===== */
+if("serviceWorker" in navigator&&location.protocol!=="file:")navigator.serviceWorker.register("sw.js").catch(()=>{});
+let pedidoInstalar=null;
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();pedidoInstalar=e;$("#btnInstalar").hidden=false});
+addEventListener("appinstalled",()=>{$("#btnInstalar").hidden=true;toast("App instalado")});
+$("#btnInstalar").onclick=async()=>{
+ if(pedidoInstalar){pedidoInstalar.prompt();await pedidoInstalar.userChoice;pedidoInstalar=null;$("#btnInstalar").hidden=true;return}
+ aviso("No iPhone: toque em <b>Compartilhar</b> e depois em <b>Adicionar à Tela de Início</b>. No Android: menu ⋮ do navegador → <b>Instalar app</b>.");
+};
+if(/iphone|ipad|ipod/i.test(navigator.userAgent)&&!navigator.standalone)$("#btnInstalar").hidden=false;
+if(matchMedia("(display-mode: standalone)").matches||navigator.standalone)$("#btnInstalar").hidden=true;
+if(localStorage.getItem("gta6mapaOffline"))$("#btnOffline").textContent="✓ Mapa salvo (atualizar)";
+$("#btnOffline").onclick=async()=>{
+ if(!("serviceWorker" in navigator)){toast("Este navegador não salva o mapa");return}
+ const reg=await navigator.serviceWorker.ready;
+ if(!reg.active){toast("Abra o site pela internet primeiro");return}
+ $("#btnOffline").disabled=true;$("#btnOffline").textContent="⬇ Baixando mapa… 0%";
+ reg.active.postMessage({tipo:"baixar-mapa",ate:13});
+};
+navigator.serviceWorker?.addEventListener("message",e=>{
+ const d=e.data;if(!d||d.tipo!=="progresso-mapa")return;
+ if(d.fim){$("#btnOffline").disabled=false;$("#btnOffline").textContent="✓ Mapa salvo para usar sem internet";localStorage.setItem("gta6mapaOffline","1");toast("Mapa salvo: funciona sem internet")}
+ else $("#btnOffline").textContent="⬇ Baixando mapa… "+Math.round(d.feitos/d.total*100)+"%";
+});
 
 iniciar();
 }

@@ -57,6 +57,9 @@ Coordenadas: o mundo do jogo (32.768 m, centro em 0,0) ocupa `lng -1.40625 → 0
 
 Quer usar outra imagem do mapa? `ferramentas/cortar-tiles.mjs` corta qualquer imagem grande no mesmo esquema.
 
+## App no celular
+O site é instalável (PWA): no Android/Chrome aparece o botão **📲 Instalar app** no painel do mapa; no iPhone, Compartilhar → Adicionar à Tela de Início. O **⬇ Usar sem internet** salva o mapa até o zoom 13 (cerca de 520 tiles) e os dados; o que você abrir mais de perto também fica salvo. Arquivos: `manifest.webmanifest`, `sw.js` (troque `VERSAO` quando quiser forçar todo mundo a baixar de novo) e os ícones gerados por `ferramentas/gerar-icones.mjs`.
+
 ## Coleções
 No mapa, o botão **📋 Coleções** troca o painel pela lista de coleções (colecionáveis, mistérios e atividades) com o progresso de cada uma. Cartas aparecem separadas por time/série e tesouros por naufrágio. Clicar num conjunto mostra só os itens dele no mapa, com a lista para marcar o que já achou; "Só o que falta" esconde os achados.
 
