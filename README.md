@@ -34,6 +34,7 @@ Tudo sob **CC BY 4.0**, com crédito obrigatório (já aparece no rodapé do map
 - `mapa/pontos.json` — os **seus** pontos (os do editor). Ficam separados para as atualizações não apagarem nada seu.
 - As descrições e os tipos do Open GTA 6 Map são traduzidos para o português pelo dicionário `ferramentas/traducao/opengta6-pt.json` (texto em inglês → português). Nomes genéricos ("Yellow Loot Box", "ATM", "Hoop 74"...) viram português pela lista `NOMES` do importador; nomes próprios ficam como no jogo.
 - Depois de atualizar a fonte, o importador lista o que ainda não tem tradução em `ferramentas/traducao/faltando-opengta6.txt`: traduza e acrescente no dicionário.
+- **Prédios que dá para entrar:** no mapa oficial, prédio azul-escuro dá para entrar e azul-claro não. `ferramentas/detectar-predios.mjs` acha os prédios azul-escuro nos tiles e põe um pin 🚪 em cada um (`mapa/pontos-entrar.json`), com o nome do lugar conhecido que fica dentro ou o bairro. Esses pins só aparecem do zoom 12 para perto.
 - Casas e prédios sem outra utilidade (residenciais, sem nome no jogo, escritórios) só entram no mapa se o GTADB marcar que dá para entrar: ficam na categoria "🚪 Casas e prédios que dá para entrar". Lugares com nome mas sem tipo ganham categoria pelas palavras do nome (lista `REGRAS_NOME` em `importar-gtadb.mjs`).
 - Códigos de acesso (cofre, porta, garagem) achados nas descrições aparecem em destaque na ficha ("🔑 Código") e, nos cofres, também no nome do pin. Cofre sem código conhecido mostra "ainda não descoberto". Códigos pesquisados em guias (cofres, portas, garagens, senhas) ficam em `ferramentas/codigos.json`: `pontos` liga o código a um ponto pelo id, `novos` cria pontos que não existiam e `sem_local` guarda códigos ainda sem lugar no mapa. O importador gera também `guia-codigos.js`, a aba "🔑 Códigos" do guia (não editar à mão). No mapa, o botão "🔑 Só com código" mostra só os pontos com código.
 
@@ -48,6 +49,7 @@ cd opengta6-fonte && git sparse-checkout set public/data public/screenshots && c
 cd mapa_gta6/ferramentas && npm install
 node importar-gtadb.mjs ../../gtadb-fonte              # tiles + pontos (~10 min; --so-pontos leva segundos)
 node importar-opengta6.mjs ../../opengta6-fonte        # sempre depois do GTADB: tira do GTADB o que se repete
+node detectar-predios.mjs                             # por último: pins nos prédios azul-escuro (dá para entrar)
 ```
 As categorias saem das listas `REGRAS` (GTADB) e `POR_KIND`/`POR_TIPO` (Open GTA 6 Map) nos importadores. Para conferir se os pinos caem no lugar: `node conferir-alinhamento.mjs o-gas-station-004 15 teste.jpg`.
 

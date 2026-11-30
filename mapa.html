@@ -149,12 +149,13 @@ button,input,select,textarea{font:inherit;color:inherit}
 const CFG={
  tiles:"mapa/tiles/{z}/{x}/{y}.webp",
  meta:"mapa/tiles/tiles.json",
- dados:{cats:"mapa/categorias.json",pontos:"mapa/pontos.json",gtadb:"mapa/pontos-gtadb.json",ogm:"mapa/pontos-opengta6.json",regioes:"mapa/regioes.json"},
+ dados:{cats:"mapa/categorias.json",pontos:"mapa/pontos.json",gtadb:"mapa/pontos-gtadb.json",ogm:"mapa/pontos-opengta6.json",entrar:"mapa/pontos-entrar.json",regioes:"mapa/regioes.json"},
  limites:[[-1.6,-0.15],[0.2,1.55]],
  centro:[-0.703,0.703],zoom:9,minZoom:8,maxZoom:17.5,
  mar:"#2f90b0"
 };
 const CREDITO='Mapa e pontos: <a href="https://map.gtadb.org" target="_blank" rel="noopener">GTADB</a> e <a href="https://github.com/fbritoferreira/gta6" target="_blank" rel="noopener">Open GTA 6 Map (fbritoferreira)</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>) · arte do mapa © Rockstar Games';
+const ZOOM_PERTO=12,CAMADAS=["pontos","pontos-perto"];
 const LS={on:"gta6mapaOn",achados:"gta6mapaAchados",novos:"gta6mapaNovos",novosReg:"gta6mapaNovosReg"};
 const GUIA_IC={misterios:["👁️","#7b2ff7"],carros:["🚗","#ff3d7f"],armas:["🔫","#c0392b"],cartas:["🃏","#e84393"],dinheiro:["💵","#2e9e5b"],tesouros:["⚓","#0b6e79"]};
 const ZOOM_REG={state:[8,9.2,40],county:[8.4,11.2,26],area:[9.4,13.8,20],district:[10.8,15.5,16],place:[11.6,18,13]};
@@ -177,11 +178,11 @@ async function json(url,padrao){try{const r=await fetch(url);if(!r.ok)throw 0;re
 let GRUPOS=[],CAT={},PONTOS=[],REG=[],META=null;
 let on=new Set(ler(LS.on,null)||[]),primeiraVez=!localStorage.getItem(LS.on);
 let achados=ler(LS.achados,{}),novos=ler(LS.novos,[]),novosReg=ler(LS.novosReg,[]);
-let soCodigo=false,modo="todos",busca="",editor=false,sel=null,pick=null,base={pontos:[],gtadb:[],ogm:[],regioes:[]};
+let soCodigo=false,modo="todos",busca="",editor=false,sel=null,pick=null,base={pontos:[],gtadb:[],ogm:[],entrar:[],regioes:[]};
 
 function montarPontos(){
  const guia=(window.GUIA_D||[]).filter(d=>Array.isArray(d.pos)).map(d=>({id:"guia-"+d.id,c:"guia-"+d.c,n:d.t,lat:d.pos[0],lng:d.pos[1],d:d.where+(d.rec?"\n\n**Recompensa:** "+d.rec:""),f:d.img.map(x=>"i/"+x[0]+".jpg"),guia:d.id}));
- PONTOS=[...base.ogm,...base.gtadb,...base.pontos,...novos.map(p=>({...p,novo:1})),...guia].filter(p=>CAT[p.c]);
+ PONTOS=[...base.entrar,...base.ogm,...base.gtadb,...base.pontos,...novos.map(p=>({...p,novo:1})),...guia].filter(p=>CAT[p.c]);
  REG=[...base.regioes,...novosReg];
 }
 function geo(){return{type:"FeatureCollection",features:PONTOS.map((p,i)=>({type:"Feature",id:i,geometry:{type:"Point",coordinates:[p.lng,p.lat]},properties:{id:p.id,c:p.c,n:p.n,a:achados[p.id]?1:0,k:/🔑/.test(p.n)||/🔑 Código:\*\* (?!ainda|não precisa)/.test(p.d||"")?1:0}}))}}
@@ -212,8 +213,8 @@ function rotulo(r){
 let map;
 async function iniciar(){
  if(location.protocol==="file:"){aviso(`Abra por um servidor local para o mapa carregar os dados: na pasta do projeto rode <code>npx serve .</code> e abra <code>http://localhost:3000/mapa.html</code>.`)}
- const [cats,pts,gtadb,ogm,reg,meta]=await Promise.all([json(CFG.dados.cats,[]),json(CFG.dados.pontos,[]),json(CFG.dados.gtadb,[]),json(CFG.dados.ogm,[]),json(CFG.dados.regioes,[]),json(CFG.meta,null)]);
- META=meta;base={pontos:pts,gtadb,ogm,regioes:reg};
+ const [cats,pts,gtadb,ogm,entrar,reg,meta]=await Promise.all([json(CFG.dados.cats,[]),json(CFG.dados.pontos,[]),json(CFG.dados.gtadb,[]),json(CFG.dados.ogm,[]),json(CFG.dados.entrar,[]),json(CFG.dados.regioes,[]),json(CFG.meta,null)]);
+ META=meta;base={pontos:pts,gtadb,ogm,entrar,regioes:reg};
  const guiaG={id:"guia",nome:"Do guia",cats:(window.GUIA_C||[]).map(c=>({id:"guia-"+c.id,nome:c.n,icone:(GUIA_IC[c.id]||["★"])[0],cor:(GUIA_IC[c.id]||[,"#ff3d7f"])[1]}))};
  GRUPOS=[guiaG,...cats];CAT={};GRUPOS.forEach(g=>g.cats.forEach(c=>CAT[c.id]={...c,grupo:g.id}));
  if(primeiraVez)on=new Set(Object.keys(CAT).filter(id=>!CAT[id].off));
@@ -243,11 +244,16 @@ async function iniciar(){
   for(const t of ["nature","area","county","state"].concat(["district","place"])){const z=ZOOM_REG[t]||[9.6,13.8];
    map.addLayer({id:"reg-"+t,type:"symbol",source:"regioes",filter:["==",["get","t"],t],minzoom:z[0],maxzoom:z[1],layout:{"icon-image":["get","i"],"icon-padding":3,"symbol-sort-key":["get","o"],"icon-size":["interpolate",["linear"],["zoom"],z[0],.55,z[1],1.05]},paint:{"icon-opacity":["interpolate",["linear"],["zoom"],z[0],0,z[0]+.4,.95,z[1]-.4,.95,z[1],0]}})}
   map.addLayer({id:"sel",type:"circle",source:"sel",paint:{"circle-radius":["interpolate",["linear"],["zoom"],8,14,14,22],"circle-color":"rgba(255,194,61,.35)","circle-stroke-color":"#ffc23d","circle-stroke-width":3}});
-  map.addLayer({id:"pontos",type:"symbol",source:"pontos",layout:{"icon-image":["concat","c-",["get","c"]],"icon-allow-overlap":true,"icon-ignore-placement":true,"icon-size":["interpolate",["linear"],["zoom"],8,.5,11,.72,14,1]},paint:{"icon-opacity":["case",["==",["get","a"],1],.35,1]}});
-  map.on("click","pontos",e=>{if(editor)return;abrir(e.features[0].properties.id)});
-  map.on("mouseenter","pontos",()=>map.getCanvas().style.cursor="pointer");
-  map.on("mouseleave","pontos",()=>map.getCanvas().style.cursor="");
-  map.on("click",e=>{if(editor){escolher(e.lngLat);return}if(!map.queryRenderedFeatures(e.point,{layers:["pontos"]}).length)fechar()});
+  // categorias com "minzoom" (ex.: prédios que dá para entrar, que são muitos) ficam numa camada que só aparece de perto
+  const estilo={type:"symbol",source:"pontos",layout:{"icon-image":["concat","c-",["get","c"]],"icon-allow-overlap":true,"icon-ignore-placement":true,"icon-size":["interpolate",["linear"],["zoom"],8,.5,11,.72,14,1]},paint:{"icon-opacity":["case",["==",["get","a"],1],.35,1]}};
+  map.addLayer({id:"pontos-perto",...estilo,minzoom:ZOOM_PERTO});
+  map.addLayer({id:"pontos",...estilo});
+  for(const l of CAMADAS){
+   map.on("click",l,e=>{if(editor)return;abrir(e.features[0].properties.id)});
+   map.on("mouseenter",l,()=>map.getCanvas().style.cursor="pointer");
+   map.on("mouseleave",l,()=>map.getCanvas().style.cursor="");
+  }
+  map.on("click",e=>{if(editor){escolher(e.lngLat);return}if(!map.queryRenderedFeatures(e.point,{layers:CAMADAS}).length)fechar()});
   map.on("mousemove",e=>{if(editor&&!pick)$("#edPos").textContent=`lat ${r6(e.lngLat.lat)} · lng ${r6(e.lngLat.lng)}`});
   filtrar();desenharPainel();
   const h=new URLSearchParams(location.hash.slice(1)).get("p");if(h)abrir(h,true);
@@ -260,7 +266,10 @@ function filtrar(){
  if(modo==="achados")f.push(["==",["get","a"],1]);if(modo==="faltam")f.push(["!=",["get","a"],1]);
  if(busca)f.push(["in",busca,["downcase",["get","n"]]]);
  if(soCodigo)f.push(["==",["get","k"],1]);
- map.setFilter("pontos",f);gravar(LS.on,[...on]);
+ const perto=Object.keys(CAT).filter(id=>CAT[id].minzoom);
+ map.setFilter("pontos",[...f,["!",["in",["get","c"],["literal",perto]]]]);
+ map.setFilter("pontos-perto",[...f,["in",["get","c"],["literal",perto]]]);
+ gravar(LS.on,[...on]);
 }
 function aviso(h){const a=$("#aviso");a.innerHTML=h;a.hidden=false}
 

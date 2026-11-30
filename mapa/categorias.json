@@ -92,6 +92,6 @@
   {"id":"personagem","nome":"Lugares de personagens","icone":"👤","cor":"#ff7a59"},
   {"id":"outros-pontos","nome":"Outros pontos","icone":"✳️","cor":"#9aa5ad"},
   {"id":"natureza","nome":"Natureza","icone":"🌴","cor":"#27ae60","off":true},
-  {"id":"entrar","nome":"Casas e prédios que dá para entrar","icone":"🚪","cor":"#8d5a3b"}
+  {"id":"entrar","nome":"Casas e prédios que dá para entrar","icone":"🚪","cor":"#8d5a3b","minzoom":12}
  ]}
 ]
