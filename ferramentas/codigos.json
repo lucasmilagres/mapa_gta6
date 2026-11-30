@@ -15,50 +15,721 @@
   "gamerant": "https://gamerant.com/gta-6-safe-codes-keypad-combinations-door-passwords-list/"
  },
  "pontos": {
-  "safe-004": {"codigos": [["6823", "cofre"]], "status": "confirmado", "onde": "no mapa da parede no andar de cima da Brooks Boatworks (o mesmo mapa traz os códigos do La Cascara Motel e do Kingpin Bowling)", "fontes": ["vice", "dexerto", "gta6heists", "gtaboss", "raiddex", "techwiser", "gamerant"]},
-  "safe-009": {"codigos": [["6969", "cofre"]], "status": "confirmado", "onde": "no mapa da parede da Brooks Boatworks; o cofre fica no quarto do tenente, no último andar", "fontes": ["vice", "dexerto", "gtaboss", "raiddex", "gamerant"]},
-  "safe-015": {"codigos": [["0300", "cofre"]], "status": "confirmado", "onde": "no mapa da parede da Brooks Boatworks (canto de baixo à direita); o bilhete do escritório só tem códigos riscados", "fontes": ["vice", "dexerto", "gtaboss", "raiddex", "outputlag", "gamerant"]},
-  "safe-036": {"codigos": [["7777", "cofre"]], "status": "confirmado", "onde": "escrito na parede de frente para o cofre", "fontes": ["vice", "dexerto", "gtaboss", "raiddex", "gamerant"]},
-  "safe-012": {"codigos": [["2121", "cofre"]], "status": "confirmado", "onde": "circulado no bloco de notas do laboratório; o cofre fica no escritório do andar de cima", "fontes": ["vice", "dexerto", "gtaboss", "raiddex", "gamerant"]},
-  "safe-027": {"codigos": [["1965", "cofre"]], "status": "confirmado", "onde": "o cofre fica na sala de munição", "fontes": ["vice", "dexerto", "gta6heists", "gtaboss", "gamerant"]},
-  "safe-029": {"codigos": [["8046", "cofre"]], "status": "confirmado", "onde": "num mapa dentro do escritório do pátio", "fontes": ["vice", "dexerto", "gtaboss", "raiddex", "gamerant"]},
-  "safe-026": {"codigos": [["1122", "cofre"]], "status": "confirmado", "nota": "se não abrir, tente 1965", "fontes": ["vice", "dexerto", "space4games", "techwiser", "gamerant", "raiddex"]},
-  "safe-039": {"codigos": [["6769", "cofre"]], "status": "confirmado", "onde": "num bilhete no barraco dos Kingfishers, a leste da rotatória", "fontes": ["vice", "dexerto", "gtaboss", "raiddex", "gamerant"]},
-  "safe-034": {"codigos": [["1819", "cofre"]], "status": "confirmado", "onde": "na última linha de um e-mail no computador da cozinha; o cofre fica embaixo do micro-ondas", "fontes": ["dexerto", "gta6heists", "gtaboss", "raiddex", "gamerant"]},
-  "safe-023": {"codigos": [["9256", "cofre"]], "status": "confirmado", "onde": "num e-mail no computador entre a sala do cofre e a garagem; dá para entrar pelo alçapão do telhado", "fontes": ["dexerto", "gta6heists", "gtaboss", "raiddex", "gamerant"]},
-  "safe-022": {"codigos": [["4444", "cofre"]], "status": "confirmado", "onde": "num post-it na geladeira do escritório", "fontes": ["dexerto", "gta6heists", "gtaboss", "raiddex", "gamerant"]},
-  "safe-028": {"codigos": [["5800", "cofre"]], "status": "confirmado", "onde": "num e-mail no notebook dentro de um container aberto no pátio", "fontes": ["dexerto", "gta6heists", "gtaboss", "raiddex", "space4games"]},
-  "safe-035": {"codigos": [["1886", "cofre"]], "status": "confirmado", "onde": "num bilhete no computador do térreo; o cofre fica no andar de cima", "nota": "um guia traz 1887", "fontes": ["dexerto", "gta6heists", "raiddex", "techwiser", "gamerant"]},
-  "safe-018": {"codigos": [["4124", "cofre"]], "status": "confirmado", "onde": "num bilhete dentro do cofre dos fundos da Drip Drops; o cofre com esse código fica no prédio do outro lado do beco, andar de cima, terceira porta à direita", "fontes": ["vice", "dexerto", "gtaboss", "raiddex", "space4games", "gamerant"]},
-  "safe-045": {"codigos": [["4242", "cofre"]], "status": "confirmado", "onde": "atrás do quadro", "fontes": ["dexerto", "gamerant"]},
-  "safe-052": {"codigos": [["62412", "cofre"]], "status": "confirmado", "onde": "embaixo da carta colecionável dentro da lavanderia; entre pelo telhado", "fontes": ["dexerto", "gtaboss", "raiddex", "gamerant"]},
-  "safe-011": {"codigos": [["1982", "cofre"]], "status": "confirmado", "onde": "o ano de fundação na bandeira preta da gangue, perto da porta dos fundos do The Thirsty Wolf", "fontes": ["dexerto", "gtaboss", "raiddex", "techwiser", "gamerant"]},
-  "safe-111": {"codigos": [["6815", "cofre"]], "status": "missao", "onde": "o código vem no card da missão do Yasmani; o cofre fica no canto nordeste da sala central", "nota": "muda se a loja for assaltada de novo", "fontes": ["gta6heists", "gtaboss", "raiddex", "gamerant"]},
-  "safe-001": {"codigos": [["8440 ou 1686", "cofre"]], "status": "varia", "onde": "num post-it verde na mesa do porão", "nota": "um guia traz 9842", "fontes": ["gta6heists", "techwiser"]},
-  "gang-operation-029": {"codigos": [["1426", "porta dos fundos"]], "status": "confirmado", "nota": "o código do cofre desta operação ainda não apareceu nos guias", "fontes": ["gtaboss", "gameboost", "culturedvultures", "techwiser"]},
-  "smash-n-grab-027": {"codigos": [["1680", "cofre"]], "status": "missao", "onde": "vem no card da missão do Yasmani (corrente de caveira de búfalo)", "nota": "muda se a loja for assaltada de novo", "fontes": ["gtaboss", "raiddex", "thebestmods", "gamerant"]},
-  "smash-n-grab-007": {"codigos": [["0104", "cofre"]], "status": "missao", "onde": "vem no card da missão do Yasmani (colar de ametista); o zero da frente conta", "nota": "fora da missão um guia traz 1822", "fontes": ["gtaboss", "raiddex", "techwiser", "gamerant"]},
-  "smash-n-grab-029": {"codigos": [["4207", "cofre"]], "status": "missao", "onde": "os funcionários dão o código durante a missão Mall Rats", "fontes": ["gta6heists", "gtaboss", "techwiser"]},
-  "smash-n-grab-010": {"codigos": [["4228, 3306, 6405 ou 9744", "cofre"]], "status": "varia", "onde": "num bilhete na bancada dos fundos", "fontes": ["gta6heists", "space4games", "techwiser"]},
-  "nightclub-002": {"codigos": [["2008", "cofre do escritório do Frankie"]], "status": "missao", "onde": "a Vicki manda o código por mensagem na missão Afternoon Delight", "fontes": ["gta6heists", "gtaboss", "raiddex", "gamerant"]},
-  "public-transport-018": {"codigos": [["3718", "cofre do hangar do Pete"]], "status": "confirmado", "onde": "na sala dos fundos do hangar, passando pela porta vermelha", "fontes": ["gta6heists", "gtaboss", "raiddex", "gamerant"]},
-  "easter-egg-010": {"codigos": [["955214", "cofre do térreo"]], "status": "confirmado", "onde": "circulado num bilhete velho no telhado do hotel", "fontes": ["dexerto", "gtaboss", "raiddex", "gamerant"]},
-  "fence-005": {"codigos": [["7700", "porta"]], "status": "confirmado", "onde": "o Brian passa o código por telefone na missão Lab Fees (Capítulo 1)", "fontes": ["gta6heists", "gtaboss", "raiddex", "gameboost", "gamerant"]},
-  "vehicle-request-001": {"codigos": [["2727", "garagem"]], "status": "confirmado", "onde": "nas placas com o número dentro do trailer ao lado; o teclado fica na porta lateral da garagem", "fontes": ["gta6heists", "gtaboss", "raiddex", "gameboost", "outputlag", "gamerant"]},
-  "safe-050": {"codigos": [["92665", "garagem"], ["MuffinsQueen15", "senha do notebook do Boobie"]], "status": "confirmado", "onde": "abra o notebook do apartamento do Capítulo 3 com a senha; a conversa no notebook dá o código da garagem, que vira sua junto com o Growler rosa da Vanessa", "fontes": ["gtaboss", "raiddex", "gameboost", "outputlag", "gamerant"]},
-  "standout-vehicle-107": {"codigos": [["092319", "garagem"]], "status": "confirmado", "onde": "a data num quadro dentro da casa; o zero da frente conta", "fontes": ["gtaboss", "raiddex", "gameboost", "gamerant"]},
-  "standout-vehicle-294": {"codigos": [["360782", "garagem"]], "status": "confirmado", "onde": "na capa de uma revista no sótão do celeiro grande; suba pelo trator azul", "fontes": ["gtaboss", "raiddex", "gameboost", "outputlag", "gamerant"]},
-  "standout-vehicle-028": {"codigos": [["120113", "porta do celeiro"]], "status": "confirmado", "onde": "celeiro em Frogswater, a oeste de Ambrosia", "fontes": ["gameboost", "culturedvultures"]},
-  "kitty-litter-lab-008": {"codigos": [["1999", "garagem"]], "status": "confirmado", "onde": "o número no outdoor à direita", "fontes": ["gtaboss", "gameboost", "gamerant"]}
+  "safe-004": {
+   "codigos": [
+    [
+     "6823",
+     "cofre"
+    ]
+   ],
+   "status": "confirmado",
+   "onde": "no mapa da parede no andar de cima da Brooks Boatworks (o mesmo mapa traz os códigos do La Cascara Motel e do Kingpin Bowling)",
+   "fontes": [
+    "vice",
+    "dexerto",
+    "gta6heists",
+    "gtaboss",
+    "raiddex",
+    "techwiser",
+    "gamerant"
+   ]
+  },
+  "safe-009": {
+   "codigos": [
+    [
+     "6969",
+     "cofre"
+    ]
+   ],
+   "status": "confirmado",
+   "onde": "no mapa da parede da Brooks Boatworks; o cofre fica no quarto do tenente, no último andar",
+   "fontes": [
+    "vice",
+    "dexerto",
+    "gtaboss",
+    "raiddex",
+    "gamerant"
+   ]
+  },
+  "safe-015": {
+   "codigos": [
+    [
+     "0300",
+     "cofre"
+    ]
+   ],
+   "status": "confirmado",
+   "onde": "no mapa da parede da Brooks Boatworks (canto de baixo à direita); o bilhete do escritório só tem códigos riscados",
+   "fontes": [
+    "vice",
+    "dexerto",
+    "gtaboss",
+    "raiddex",
+    "outputlag",
+    "gamerant"
+   ]
+  },
+  "safe-036": {
+   "codigos": [
+    [
+     "7777",
+     "cofre"
+    ]
+   ],
+   "status": "confirmado",
+   "onde": "escrito na parede de frente para o cofre",
+   "fontes": [
+    "vice",
+    "dexerto",
+    "gtaboss",
+    "raiddex",
+    "gamerant"
+   ]
+  },
+  "safe-012": {
+   "codigos": [
+    [
+     "2121",
+     "cofre"
+    ]
+   ],
+   "status": "confirmado",
+   "onde": "circulado no bloco de notas do laboratório; o cofre fica no escritório do andar de cima",
+   "fontes": [
+    "vice",
+    "dexerto",
+    "gtaboss",
+    "raiddex",
+    "gamerant"
+   ]
+  },
+  "safe-027": {
+   "codigos": [
+    [
+     "1965",
+     "cofre"
+    ]
+   ],
+   "status": "confirmado",
+   "onde": "o cofre fica na sala de munição",
+   "fontes": [
+    "vice",
+    "dexerto",
+    "gta6heists",
+    "gtaboss",
+    "gamerant"
+   ]
+  },
+  "safe-029": {
+   "codigos": [
+    [
+     "8046",
+     "cofre"
+    ]
+   ],
+   "status": "confirmado",
+   "onde": "num mapa dentro do escritório do pátio",
+   "fontes": [
+    "vice",
+    "dexerto",
+    "gtaboss",
+    "raiddex",
+    "gamerant"
+   ]
+  },
+  "safe-026": {
+   "codigos": [
+    [
+     "1122",
+     "cofre"
+    ]
+   ],
+   "status": "confirmado",
+   "nota": "se não abrir, tente 1965",
+   "fontes": [
+    "vice",
+    "dexerto",
+    "space4games",
+    "techwiser",
+    "gamerant",
+    "raiddex"
+   ]
+  },
+  "safe-039": {
+   "codigos": [
+    [
+     "6769",
+     "cofre"
+    ]
+   ],
+   "status": "confirmado",
+   "onde": "num bilhete no barraco dos Kingfishers, a leste da rotatória",
+   "fontes": [
+    "vice",
+    "dexerto",
+    "gtaboss",
+    "raiddex",
+    "gamerant"
+   ]
+  },
+  "safe-034": {
+   "codigos": [
+    [
+     "1819",
+     "cofre"
+    ]
+   ],
+   "status": "confirmado",
+   "onde": "na última linha de um e-mail no computador da cozinha; o cofre fica embaixo do micro-ondas",
+   "fontes": [
+    "dexerto",
+    "gta6heists",
+    "gtaboss",
+    "raiddex",
+    "gamerant"
+   ]
+  },
+  "safe-023": {
+   "codigos": [
+    [
+     "9256",
+     "cofre"
+    ]
+   ],
+   "status": "confirmado",
+   "onde": "num e-mail no computador entre a sala do cofre e a garagem; dá para entrar pelo alçapão do telhado",
+   "fontes": [
+    "dexerto",
+    "gta6heists",
+    "gtaboss",
+    "raiddex",
+    "gamerant"
+   ]
+  },
+  "safe-022": {
+   "codigos": [
+    [
+     "4444",
+     "cofre"
+    ]
+   ],
+   "status": "confirmado",
+   "onde": "num post-it na geladeira do escritório",
+   "fontes": [
+    "dexerto",
+    "gta6heists",
+    "gtaboss",
+    "raiddex",
+    "gamerant"
+   ]
+  },
+  "safe-028": {
+   "codigos": [
+    [
+     "5800",
+     "cofre"
+    ]
+   ],
+   "status": "confirmado",
+   "onde": "num e-mail no notebook dentro de um container aberto no pátio",
+   "fontes": [
+    "dexerto",
+    "gta6heists",
+    "gtaboss",
+    "raiddex",
+    "space4games"
+   ]
+  },
+  "safe-035": {
+   "codigos": [
+    [
+     "1886",
+     "cofre"
+    ]
+   ],
+   "status": "confirmado",
+   "onde": "num bilhete no computador do térreo; o cofre fica no andar de cima",
+   "nota": "um guia traz 1887",
+   "fontes": [
+    "dexerto",
+    "gta6heists",
+    "raiddex",
+    "techwiser",
+    "gamerant"
+   ]
+  },
+  "safe-018": {
+   "codigos": [
+    [
+     "4124",
+     "cofre"
+    ]
+   ],
+   "status": "confirmado",
+   "onde": "num bilhete dentro do cofre dos fundos da Drip Drops; o cofre com esse código fica no prédio do outro lado do beco, andar de cima, terceira porta à direita",
+   "fontes": [
+    "vice",
+    "dexerto",
+    "gtaboss",
+    "raiddex",
+    "space4games",
+    "gamerant"
+   ]
+  },
+  "safe-045": {
+   "codigos": [
+    [
+     "4242",
+     "cofre"
+    ]
+   ],
+   "status": "confirmado",
+   "onde": "atrás do quadro",
+   "fontes": [
+    "dexerto",
+    "gamerant"
+   ]
+  },
+  "safe-052": {
+   "codigos": [
+    [
+     "62412",
+     "cofre"
+    ]
+   ],
+   "status": "confirmado",
+   "onde": "embaixo da carta colecionável dentro da lavanderia; entre pelo telhado",
+   "fontes": [
+    "dexerto",
+    "gtaboss",
+    "raiddex",
+    "gamerant"
+   ]
+  },
+  "safe-011": {
+   "codigos": [
+    [
+     "1982",
+     "cofre"
+    ]
+   ],
+   "status": "confirmado",
+   "onde": "o ano de fundação na bandeira preta da gangue, perto da porta dos fundos do The Thirsty Wolf",
+   "fontes": [
+    "dexerto",
+    "gtaboss",
+    "raiddex",
+    "techwiser",
+    "gamerant"
+   ]
+  },
+  "safe-111": {
+   "codigos": [
+    [
+     "6815",
+     "cofre"
+    ]
+   ],
+   "status": "missao",
+   "onde": "o código vem no card da missão do Yasmani; o cofre fica no canto nordeste da sala central",
+   "nota": "muda se a loja for assaltada de novo",
+   "fontes": [
+    "gta6heists",
+    "gtaboss",
+    "raiddex",
+    "gamerant"
+   ]
+  },
+  "safe-001": {
+   "codigos": [
+    [
+     "8440 ou 1686",
+     "cofre"
+    ]
+   ],
+   "status": "varia",
+   "onde": "num post-it verde na mesa do porão",
+   "nota": "um guia traz 9842",
+   "fontes": [
+    "gta6heists",
+    "techwiser"
+   ]
+  },
+  "gang-operation-029": {
+   "codigos": [
+    [
+     "1426",
+     "porta dos fundos"
+    ]
+   ],
+   "status": "confirmado",
+   "nota": "o código do cofre desta operação ainda não apareceu nos guias",
+   "fontes": [
+    "gtaboss",
+    "gameboost",
+    "culturedvultures",
+    "techwiser"
+   ]
+  },
+  "smash-n-grab-027": {
+   "codigos": [
+    [
+     "1680",
+     "cofre"
+    ]
+   ],
+   "status": "missao",
+   "onde": "vem no card da missão do Yasmani (corrente de caveira de búfalo)",
+   "nota": "muda se a loja for assaltada de novo",
+   "fontes": [
+    "gtaboss",
+    "raiddex",
+    "thebestmods",
+    "gamerant"
+   ]
+  },
+  "smash-n-grab-007": {
+   "codigos": [
+    [
+     "0104",
+     "cofre"
+    ]
+   ],
+   "status": "missao",
+   "onde": "vem no card da missão do Yasmani (colar de ametista); o zero da frente conta",
+   "nota": "fora da missão um guia traz 1822",
+   "fontes": [
+    "gtaboss",
+    "raiddex",
+    "techwiser",
+    "gamerant"
+   ]
+  },
+  "smash-n-grab-029": {
+   "codigos": [
+    [
+     "4207",
+     "cofre"
+    ]
+   ],
+   "status": "missao",
+   "onde": "os funcionários dão o código durante a missão Mall Rats",
+   "fontes": [
+    "gta6heists",
+    "gtaboss",
+    "techwiser"
+   ]
+  },
+  "smash-n-grab-010": {
+   "codigos": [
+    [
+     "4228, 3306, 6405 ou 9744",
+     "cofre"
+    ]
+   ],
+   "status": "varia",
+   "onde": "num bilhete na bancada dos fundos",
+   "fontes": [
+    "gta6heists",
+    "space4games",
+    "techwiser"
+   ]
+  },
+  "nightclub-002": {
+   "codigos": [
+    [
+     "2008",
+     "cofre do escritório do Frankie"
+    ]
+   ],
+   "status": "missao",
+   "onde": "a Vicki manda o código por mensagem na missão Afternoon Delight",
+   "fontes": [
+    "gta6heists",
+    "gtaboss",
+    "raiddex",
+    "gamerant"
+   ]
+  },
+  "public-transport-018": {
+   "codigos": [
+    [
+     "3718",
+     "cofre do hangar do Pete"
+    ]
+   ],
+   "status": "confirmado",
+   "onde": "na sala dos fundos do hangar, passando pela porta vermelha",
+   "fontes": [
+    "gta6heists",
+    "gtaboss",
+    "raiddex",
+    "gamerant"
+   ]
+  },
+  "easter-egg-010": {
+   "codigos": [
+    [
+     "955214",
+     "cofre do térreo"
+    ]
+   ],
+   "status": "confirmado",
+   "onde": "circulado num bilhete velho no telhado do hotel",
+   "fontes": [
+    "dexerto",
+    "gtaboss",
+    "raiddex",
+    "gamerant"
+   ]
+  },
+  "fence-005": {
+   "codigos": [
+    [
+     "7700",
+     "porta"
+    ]
+   ],
+   "status": "confirmado",
+   "onde": "o Brian passa o código por telefone na missão Lab Fees (Capítulo 1)",
+   "fontes": [
+    "gta6heists",
+    "gtaboss",
+    "raiddex",
+    "gameboost",
+    "gamerant"
+   ]
+  },
+  "vehicle-request-001": {
+   "codigos": [
+    [
+     "2727",
+     "garagem"
+    ]
+   ],
+   "status": "confirmado",
+   "onde": "nas placas com o número dentro do trailer ao lado; o teclado fica na porta lateral da garagem",
+   "fontes": [
+    "gta6heists",
+    "gtaboss",
+    "raiddex",
+    "gameboost",
+    "outputlag",
+    "gamerant"
+   ]
+  },
+  "safe-050": {
+   "codigos": [
+    [
+     "92665",
+     "garagem"
+    ],
+    [
+     "MuffinsQueen15",
+     "senha do notebook do Boobie"
+    ]
+   ],
+   "status": "confirmado",
+   "onde": "abra o notebook do apartamento do Capítulo 3 com a senha; a conversa no notebook dá o código da garagem, que vira sua junto com o Growler rosa da Vanessa",
+   "fontes": [
+    "gtaboss",
+    "raiddex",
+    "gameboost",
+    "outputlag",
+    "gamerant"
+   ]
+  },
+  "standout-vehicle-107": {
+   "codigos": [
+    [
+     "092319",
+     "garagem"
+    ]
+   ],
+   "status": "confirmado",
+   "onde": "a data num quadro dentro da casa; o zero da frente conta",
+   "fontes": [
+    "gtaboss",
+    "raiddex",
+    "gameboost",
+    "gamerant"
+   ]
+  },
+  "standout-vehicle-294": {
+   "codigos": [
+    [
+     "360782",
+     "garagem"
+    ]
+   ],
+   "status": "confirmado",
+   "onde": "na capa de uma revista no sótão do celeiro grande; suba pelo trator azul",
+   "fontes": [
+    "gtaboss",
+    "raiddex",
+    "gameboost",
+    "outputlag",
+    "gamerant"
+   ]
+  },
+  "standout-vehicle-028": {
+   "codigos": [
+    [
+     "120113",
+     "porta do celeiro"
+    ]
+   ],
+   "status": "confirmado",
+   "onde": "celeiro em Frogswater, a oeste de Ambrosia",
+   "fontes": [
+    "gameboost",
+    "culturedvultures"
+   ]
+  },
+  "kitty-litter-lab-008": {
+   "codigos": [
+    [
+     "1999",
+     "garagem"
+    ]
+   ],
+   "status": "confirmado",
+   "onde": "o número no outdoor à direita",
+   "fontes": [
+    "gtaboss",
+    "gameboost",
+    "gamerant"
+   ]
+  },
+  "easter-egg-019": {
+   "codigos": [
+    [
+     "1, 2, 3 e 4 em ordem diferente (ex.: 2341 ou 2314)",
+     "porta"
+    ]
+   ],
+   "status": "varia",
+   "onde": "conte os grupos de riscos acima do teclado, da esquerda para a direita",
+   "fontes": [
+    "gameboost",
+    "raiddex",
+    "gamerant"
+   ]
+  }
  },
  "novos": [
-  {"id": "bunker-presidente", "n": "Bunker do Presidente Russo", "jogo": [131.8, 5297.05], "codigos": [["010317", "porta"], ["2975", "cofre da mesa"]], "status": "confirmado", "onde": "porta: o aniversário do presidente Russo (MMDDAA); cofre: reorganize o código de telefone 5297 seguindo o Protocolo 2 (da transmissão de rádio)", "fontes": ["gtaboss", "space4games", "techwiser", "gameboost"]}
+  {
+   "id": "bunker-presidente",
+   "n": "Bunker do Presidente Russo",
+   "jogo": [
+    131.8,
+    5297.05
+   ],
+   "codigos": [
+    [
+     "010317",
+     "porta"
+    ],
+    [
+     "2975",
+     "cofre da mesa"
+    ]
+   ],
+   "status": "confirmado",
+   "onde": "porta: o aniversário do presidente Russo (MMDDAA); cofre: reorganize o código de telefone 5297 seguindo o Protocolo 2 (da transmissão de rádio)",
+   "fontes": [
+    "gtaboss",
+    "space4games",
+    "techwiser",
+    "gameboost"
+   ]
+  },
+  {
+   "id": "moonstone",
+   "n": "Moonstone Boutique (laboratório de ácido)",
+   "jogo": [
+    -2918,
+    -6410
+   ],
+   "codigos": [
+    [
+     "0420",
+     "porta"
+    ]
+   ],
+   "status": "confirmado",
+   "onde": "o atendente dá o código na missão Lab Fees (Capítulo 1). A loja fica na vila de artistas de Key Lento, ao lado da loja The Wonder Whale (posição aproximada)",
+   "fontes": [
+    "gtaboss",
+    "raiddex",
+    "gameboost",
+    "gamerant"
+   ]
+  },
+  {
+   "id": "garagem-raul",
+   "n": "Garagem do Raul (Savannah, missão First Impressions)",
+   "jogo": [
+    490,
+    215
+   ],
+   "codigos": [
+    [
+     "2404",
+     "garagem"
+    ]
+   ],
+   "status": "missao",
+   "onde": "vem na mensagem do Raul e fica salvo nas notas do celular; em alguns teclados é 2404#. O acesso fica no depósito do The Savannah, em Waxman Island (posição aproximada)",
+   "fontes": [
+    "gtaboss",
+    "raiddex",
+    "gameboost",
+    "space4games",
+    "gamerant",
+    "space4games"
+   ]
+  }
  ],
  "sem_local": [
-  {"n": "Moonstone Boutique (laboratório de ácido)", "area": "Artist Village, Key Lento", "codigos": [["0420", "porta"]], "status": "confirmado", "onde": "o atendente dá o código na missão Lab Fees (Capítulo 1)", "fontes": ["gtaboss", "raiddex", "gameboost", "gamerant"]},
-  {"n": "Garagem do Raul (missão First Impressions)", "area": "Waxman Island", "codigos": [["2404", "garagem"]], "status": "missao", "onde": "vem na mensagem do Raul e fica salvo nas notas do celular; em alguns teclados é 2404#", "fontes": ["gtaboss", "raiddex", "gameboost", "space4games", "gamerant"]},
-  {"n": "Galpão da torre de vigia de incêndio", "area": "Mount Kalaga National Park", "codigos": [["69185", "porta do galpão"]], "status": "confirmado", "onde": "num post-it roxo no quadro da cabine da torre", "nota": "um guia traz 691865, provável erro de digitação", "fontes": ["gta6heists", "raiddex", "gameboost", "gamerant"]},
-  {"n": "IAA Black Site", "area": "Tola Bay, North Mariana County", "codigos": [["085355", "escotilha"], ["090607", "porta da recepção"]], "status": "confirmado", "onde": "a escotilha: OBSESS escrito numa calculadora (foto no cofre do presidente Russo)", "fontes": ["gtaboss", "gameboost"]},
-  {"n": "Laboratório alienígena (bunker do South Point Airfield)", "area": "South Point Airfield", "codigos": [["1, 2, 3 e 4 em ordem diferente (ex.: 2341 ou 2314)", "porta"]], "status": "varia", "onde": "conte os grupos de riscos acima do teclado, da esquerda para a direita", "fontes": ["gameboost", "raiddex", "gamerant"]}
+  {
+   "n": "Galpão da torre de vigia de incêndio",
+   "area": "Mount Kalaga National Park",
+   "codigos": [
+    [
+     "69185",
+     "porta do galpão"
+    ]
+   ],
+   "status": "confirmado",
+   "onde": "num post-it roxo no quadro da cabine da torre",
+   "nota": "um guia traz 691865, provável erro de digitação; os guias não dizem qual torre; o mistério das torres de vigia inclui a Moreau Watchtower",
+   "fontes": [
+    "gta6heists",
+    "raiddex",
+    "gameboost",
+    "gamerant"
+   ]
+  },
+  {
+   "n": "IAA Black Site",
+   "area": "Tola Bay, North Mariana County",
+   "codigos": [
+    [
+     "085355",
+     "escotilha"
+    ],
+    [
+     "090607",
+     "porta da recepção"
+    ]
+   ],
+   "status": "confirmado",
+   "onde": "a escotilha: OBSESS escrito numa calculadora (foto no cofre do presidente Russo)",
+   "fontes": [
+    "gtaboss",
+    "gameboost"
+   ]
+  }
  ]
 }

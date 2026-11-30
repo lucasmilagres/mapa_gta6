@@ -2,120 +2,509 @@
  "_sobre": "Listas especiais do mapa (painel Coleções) e abas do guia. Cada item aponta para um ponto do mapa pelo id (o-/g-/e-) ou fica sem local. 'categoria' puxa todos os pontos de uma categoria; 'ranking' é calculado pelo montar-listas.mjs. Pesquisado em guias em 30/11/2026; as fontes estão em cada lista.",
  "listas": [
   {
-   "id": "carros-gratis", "nome": "Carros grátis (melhores para o primeiro registro)", "icone": "🚗", "cor": "#ff3d7f", "guia": "Carros e garagens grátis",
+   "id": "carros-gratis",
+   "nome": "Carros grátis (melhores para o primeiro registro)",
+   "icone": "🚗",
+   "cor": "#ff3d7f",
+   "guia": "Carros e garagens grátis",
    "descricao": "Carros que dá para pegar e ficar sem pagar. Os primeiros da lista são os melhores para registrar com o Moses: sem rastreador e com registro barato.",
-   "fontes": [["TheBestMods", "https://thebestmods.com/gta-6/best-free-cars/"], ["GTA6-Help", "https://gta6-help.com/en/guides/gta-6-hidden-cars-locations/"]],
+   "fontes": [
+    [
+     "TheBestMods",
+     "https://thebestmods.com/gta-6/best-free-cars/"
+    ],
+    [
+     "GTA6-Help",
+     "https://gta6-help.com/en/guides/gta-6-hidden-cars-locations/"
+    ]
+   ],
    "itens": [
-    {"id": "o-standout-vehicle-036", "nota": "Garagem da Kolt & Associates, Port Gellhorn. Sem rastreador; registro $5.550."},
-    {"id": "o-standout-vehicle-029", "nota": "No La Cascara Motel, vigiado pelos Kolt. Sem rastreador; registre com o Moses. Desde o começo do Capítulo 2."},
-    {"id": "o-standout-vehicle-098", "nota": "Perto da casa do Jason, em Key Lento. Destrancado, sem alarme e sem rastreador; registro uns $6.000."},
-    {"id": "o-vehicle-spawn-089", "nota": "Sentinel '85: aparece pelo Southside a partir do Capítulo 3. Sem rastreador; registro $6.000."},
-    {"id": "o-standout-vehicle-041", "nota": "Na boca de fumo de La Perle. Destrancado e sem rastreador; registro barato."},
-    {"id": "o-standout-vehicle-156", "nota": "No galpão atrás da casa do Sid Thompson, em Grayson. Sem rastreador; quebre o vidro (não precisa do clonador). Repintura $100."},
-    {"id": "o-standout-vehicle-027", "nota": "Na garagem dos Hog Stars, em Ambrosia (vai ter briga). Sem rastreador; registro $8.500. Capítulo final."},
-    {"id": "o-standout-vehicle-292", "nota": "Num container amarelo atrás da obra em Capri: tire o banheiro químico e o caixote e abra com a Cut-Off Tool (Capítulo 3). Dá para registrar."},
-    {"id": "o-standout-vehicle-086", "nota": "Garagem de uma vila em Vespucci Island: pule a cerca viva, entre pela porta lateral e abra a garagem por dentro. Sem rastreador; alarme na parede esquerda."},
-    {"id": "o-standout-vehicle-044", "nota": "Garagem debaixo de um pátio coberto numa mansão perto de Vice Beach (suba pela cerca viva lateral). Destrancado, sem rastreador, com nitro; registro uns $30.000."},
-    {"id": "o-standout-vehicle-049", "nota": "Na mansão do Andrew Node, Starfish Island: vem pela missão dos No Flusher (escaneie 10 marcas com o WAiNK). Sem rastreador; registro $70.000."},
-    {"id": "o-standout-vehicle-248", "nota": "Na garagem da mansão do Dante Fresh, Starfish Island (arrombe)."},
-    {"id": "o-standout-vehicle-026", "nota": "Numa garagem em Ambrosia, vigiada; entre pelo telhado. Alarme padrão; pegar libera um vinil."}
+    {
+     "id": "o-standout-vehicle-036",
+     "nota": "Garagem da Kolt & Associates, Port Gellhorn. Sem rastreador; registro $5.550."
+    },
+    {
+     "id": "o-standout-vehicle-029",
+     "nota": "No La Cascara Motel, vigiado pelos Kolt. Sem rastreador; registre com o Moses. Desde o começo do Capítulo 2."
+    },
+    {
+     "id": "o-standout-vehicle-098",
+     "nota": "Perto da casa do Jason, em Key Lento. Destrancado, sem alarme e sem rastreador; registro uns $6.000."
+    },
+    {
+     "id": "o-vehicle-spawn-089",
+     "nota": "Sentinel '85: aparece pelo Southside a partir do Capítulo 3. Sem rastreador; registro $6.000."
+    },
+    {
+     "id": "o-standout-vehicle-041",
+     "nota": "Na boca de fumo de La Perle. Destrancado e sem rastreador; registro barato."
+    },
+    {
+     "id": "o-standout-vehicle-156",
+     "nota": "No galpão atrás da casa do Sid Thompson, em Grayson. Sem rastreador; quebre o vidro (não precisa do clonador). Repintura $100."
+    },
+    {
+     "id": "o-standout-vehicle-027",
+     "nota": "Na garagem dos Hog Stars, em Ambrosia (vai ter briga). Sem rastreador; registro $8.500. Capítulo final."
+    },
+    {
+     "id": "o-standout-vehicle-292",
+     "nota": "Num container amarelo atrás da obra em Capri: tire o banheiro químico e o caixote e abra com a Cut-Off Tool (Capítulo 3). Dá para registrar."
+    },
+    {
+     "id": "o-standout-vehicle-086",
+     "nota": "Garagem de uma vila em Vespucci Island: pule a cerca viva, entre pela porta lateral e abra a garagem por dentro. Sem rastreador; alarme na parede esquerda."
+    },
+    {
+     "id": "o-standout-vehicle-044",
+     "nota": "Garagem debaixo de um pátio coberto numa mansão perto de Vice Beach (suba pela cerca viva lateral). Destrancado, sem rastreador, com nitro; registro uns $30.000."
+    },
+    {
+     "id": "o-standout-vehicle-049",
+     "nota": "Na mansão do Andrew Node, Starfish Island: vem pela missão dos No Flusher (escaneie 10 marcas com o WAiNK). Sem rastreador; registro $70.000."
+    },
+    {
+     "id": "o-standout-vehicle-248",
+     "nota": "Na garagem da mansão do Dante Fresh, Starfish Island (arrombe)."
+    },
+    {
+     "id": "o-standout-vehicle-026",
+     "nota": "Numa garagem em Ambrosia, vigiada; entre pelo telhado. Alarme padrão; pegar libera um vinil."
+    }
    ]
   },
   {
-   "id": "garagens-gratis", "nome": "Garagens grátis", "icone": "🅿️", "cor": "#3b6fd8", "guia": "Carros e garagens grátis",
+   "id": "garagens-gratis",
+   "nome": "Garagens grátis",
+   "icone": "🅿️",
+   "cor": "#3b6fd8",
+   "guia": "Carros e garagens grátis",
    "descricao": "Garagens que você ganha sem comprar, pela história ou por desafios.",
-   "fontes": [["GTABase", "https://www.gtabase.com/gta-6/articles/how-to-unlock-garages-in-gta-6"], ["TheBestMods", "https://thebestmods.com/gta-6/best-free-cars/"]],
+   "fontes": [
+    [
+     "GTABase",
+     "https://www.gtabase.com/gta-6/articles/how-to-unlock-garages-in-gta-6"
+    ],
+    [
+     "TheBestMods",
+     "https://thebestmods.com/gta-6/best-free-cars/"
+    ]
+   ],
    "itens": [
-    {"id": "o-garage-010", "nota": "Presente do Moses na missão Daily Driver (Capítulo 2). 1 vaga."},
-    {"id": "o-garage-016", "nota": "Código 92665 (vem do notebook do Boobie, senha MuffinsQueen15). Vem com o Growler rosa da Vanessa. Capítulo 3, antes de The Cartel Heist."},
-    {"id": "o-garage-011", "nota": "Recompensa da missão Company Cars (Capítulo 4). 2 vagas."},
-    {"id": "o-garage-012", "nota": "Recompensa de Operation Savage Glory (Capítulo 5). 2 vagas."},
-    {"id": "o-garage-013", "nota": "Recompensa de Operation Savage Glory (Capítulo 5). 3 vagas: a maior garagem grátis."},
-    {"id": "o-garage-017", "nota": "Recompensa por achar os 5 Murais da 1010: vem com o Cheetah 1010 único. 1 vaga."},
-    {"id": "o-garage-018", "nota": "O Randy dá no fim da lista de desejos dele, junto com a Tempesta. 1 vaga."}
+    {
+     "id": "o-garage-010",
+     "nota": "Presente do Moses na missão Daily Driver (Capítulo 2). 1 vaga."
+    },
+    {
+     "id": "o-garage-016",
+     "nota": "Código 92665 (vem do notebook do Boobie, senha MuffinsQueen15). Vem com o Growler rosa da Vanessa. Capítulo 3, antes de The Cartel Heist."
+    },
+    {
+     "id": "o-garage-011",
+     "nota": "Recompensa da missão Company Cars (Capítulo 4). 2 vagas."
+    },
+    {
+     "id": "o-garage-012",
+     "nota": "Recompensa de Operation Savage Glory (Capítulo 5). 2 vagas."
+    },
+    {
+     "id": "o-garage-013",
+     "nota": "Recompensa de Operation Savage Glory (Capítulo 5). 3 vagas: a maior garagem grátis."
+    },
+    {
+     "id": "o-garage-017",
+     "nota": "Recompensa por achar os 5 Murais da 1010: vem com o Cheetah 1010 único. 1 vaga."
+    },
+    {
+     "id": "o-garage-018",
+     "nota": "O Randy dá no fim da lista de desejos dele, junto com a Tempesta. 1 vaga."
+    }
    ]
   },
   {
-   "id": "tyrone", "nome": "Laboratórios do Tyrone", "icone": "🧪", "cor": "#27ae60", "categoria": "laboratorio",
+   "id": "tyrone",
+   "nome": "Laboratórios do Tyrone",
+   "icone": "🧪",
+   "cor": "#27ae60",
+   "categoria": "laboratorio",
    "descricao": "Os 20 laboratórios de Kitty Litter da missão opcional Take Out Kitty Litter (Capítulo 3, só com o Jason). Destruir 15 libera a missão Spin on This (troféu Spin On This!). Cada laboratório paga uns $2.000 a $2.500 pelo BuckMe.",
-   "fontes": [["PC Gamer", "https://www.pcgamer.com/games/grand-theft-auto/gta-6-kitty-litter-lab-locations/"], ["GamesRadar", "https://www.gamesradar.com/games/grand-theft-auto/gta-6-kitty-litter-labs/"]]
-  },
-  {
-   "id": "meditacao", "nome": "Pontos de meditação", "icone": "🧘", "cor": "#4cc9f0", "categoria": "meditacao",
-   "descricao": "Medite uma vez com o Jason e uma vez com a Lucia em cada ponto: são 18 meditações para o troféu Positive Mental Attitude. A do círculo de pedras no topo do Mount Kalaga só aparece depois de todas as outras. A da varanda da casa do Jason só existe no Capítulo 1.",
-   "fontes": [["PowerPyx", "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap/"]]
-  },
-  {
-   "id": "roubos-top", "nome": "Onde mais paga (roubos)", "icone": "💰", "cor": "#d4a017", "ranking": {"quantos": 20},
-   "descricao": "Os 20 roubos com o maior valor máximo no mapa (bancos, operações de gangue, agiotas e joalherias). O valor real depende do assalto.",
-   "fontes": [["Open GTA 6 Map", "https://github.com/fbritoferreira/gta6"]]
-  },
-  {
-   "id": "trofeus", "nome": "Troféus no mapa", "icone": "🏆", "cor": "#8e44ad", "guia": "Troféus no mapa",
-   "descricao": "Troféus que você só pega indo a um lugar específico. Os outros troféus do jogo (capítulos, coleções, estatísticas) não têm lugar fixo.",
-   "fontes": [["PowerPyx", "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap/"], ["WastedMap", "https://wastedmap.com/en/trophies/"]],
-   "itens": [
-    {"id": "o-fishing-036", "t": "Baited My Tackle", "nota": "Faça o desafio de pesca do Cal (ele manda mensagem). Ponto de pesca roxo a oeste de Key Lento."},
-    {"id": "o-landmark-022", "t": "The Lone Rider", "nota": "Termine a última missão do Billy, no Thrillbilly Mud Club."},
-    {"id": "o-kitty-litter-lab-001", "t": "Spin On This!", "nota": "Destrua laboratórios de Kitty Litter suficientes e termine a missão do Tyrone (só Jason). Veja a lista Laboratórios do Tyrone."},
-    {"id": "o-fence-009", "t": "Supply & Demand", "nota": "Entregue os carros da lista de desejos do Randy e termine a última missão dele."},
-    {"id": "o-hunting-013", "t": "Fair Game", "nota": "Cace um animal único para o Bret (só Jason), começando pela missão dele em Lummox County."},
-    {"id": "o-gang-operation-014", "t": "Gunslinger", "nota": "5 abates num único uso do Combat Focus. A operação da Irons Building Supply é um bom lugar."},
-    {"id": "o-public-transport-005", "t": "Catch Me If You Can", "nota": "Roube um avião de passageiros parado numa ponte de embarque (terminais E3/E4) e voe uns 1 km para longe."},
-    {"id": "o-vehicle-spawn-044", "t": "Challenging Tank", "nota": "Roube um tanque na Mile Zero Air Station (ilha no sudoeste) e lute com ele."},
-    {"id": "o-smash-n-grab-011", "t": "Sneakthief", "nota": "Roube a joalheria Richardson Jewelry & Diamonds sem ser visto."},
-    {"id": "o-bar-057", "t": "In The Beginning…", "nota": "Tome um coquetel no Ocean View Rooftop Bar, em Ocean Beach (método não confirmado em todos os guias)."},
-    {"id": "o-gang-operation-004", "t": "Let's Go Bowling", "nota": "Roube 3 objetos de valor no Kingpin Bowling e fuja."},
-    {"id": "o-payday-loan-004", "t": "Bad Luck, I Guess", "nota": "Assalte de novo a Payday Loans de Little Cuba com a Lucia e fuja a pé (método não confirmado em todos os guias)."},
-    {"id": "o-random-event-233", "t": "The Truth Is Out There", "nota": "Evento do OVNI à noite (depois das 2h), sozinho, na estrada a noroeste do Starlet Motel."},
-    {"id": "o-fence-007", "t": "On the Spot", "nota": "Registre 10 veículos com o Moses (app Scooter Bros)."}
-   ],
-   "sem_local": [
-    {"t": "This Was No Boat Accident", "nota": "Termine a última missão do Kenton (os 7 tesouros dos naufrágios e depois Maritime Dispute). Loja do Kenton em Key Lento."},
-    {"t": "Road to Rehabilitation", "nota": "Termine as 5 missões do Andy (só Lucia), começando em Belville."},
-    {"t": "Hot Together", "nota": "Fuja de 4 estrelas com o parceiro. Dica dos guias: o túnel de trem ao norte de Ambrosia."},
-    {"t": "Retail Therapy", "nota": "Roube 3 lojas seguidas com o parceiro sem perder a procura. As 3 joalherias do norte de Vice City ficam perto uma da outra."},
-    {"t": "Capital Offense", "nota": "Com o clonador de chaves, atravesse a vitrine da concessionária no sul de Vice City com o Banshee azul (método não confirmado em todos os guias)."}
+   "fontes": [
+    [
+     "PC Gamer",
+     "https://www.pcgamer.com/games/grand-theft-auto/gta-6-kitty-litter-lab-locations/"
+    ],
+    [
+     "GamesRadar",
+     "https://www.gamesradar.com/games/grand-theft-auto/gta-6-kitty-litter-labs/"
+    ]
    ]
   },
   {
-   "id": "perdiveis", "nome": "Perdíveis", "icone": "⚠️", "cor": "#e74c3c", "guia": "Perdíveis",
-   "descricao": "Coisas que somem para sempre se você avançar a história. Pontos sem volta: Capítulo 1, ao começar Tourist Trap; Capítulo 2, ao começar Checking Out; Capítulo 3, antes de The Cartel Heist; Capítulo 4, ao começar Sunset; Capítulo 5, ao começar o final (o dinheiro da conta corrente se perde).",
-   "fontes": [["Gamertag Mythras", "https://gamertagmythras.com/blog/gta-6/gta-6-points-of-no-return-missables"], ["Game Checklists", "https://game-checklists.com/gta6/guides/missables/"], ["OutputLag", "https://outputlag.com/guides/gta-6-missables/"]],
+   "id": "meditacao",
+   "nome": "Pontos de meditação",
+   "icone": "🧘",
+   "cor": "#4cc9f0",
+   "categoria": "meditacao",
+   "descricao": "Medite uma vez com o Jason e uma vez com a Lucia em cada ponto: são 18 meditações para o troféu Positive Mental Attitude. A do círculo de pedras no topo do Mount Kalaga só aparece depois de todas as outras. A da varanda da casa do Jason só existe no Capítulo 1.",
+   "fontes": [
+    [
+     "PowerPyx",
+     "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap/"
+    ]
+   ]
+  },
+  {
+   "id": "roubos-top",
+   "nome": "Onde mais paga (roubos)",
+   "icone": "💰",
+   "cor": "#d4a017",
+   "ranking": {
+    "quantos": 20
+   },
+   "descricao": "Os 20 roubos com o maior valor máximo no mapa (bancos, operações de gangue, agiotas e joalherias). O valor real depende do assalto.",
+   "fontes": [
+    [
+     "Open GTA 6 Map",
+     "https://github.com/fbritoferreira/gta6"
+    ]
+   ]
+  },
+  {
+   "id": "trofeus",
+   "nome": "Troféus no mapa",
+   "icone": "🏆",
+   "cor": "#8e44ad",
+   "guia": "Troféus no mapa",
+   "descricao": "Troféus que você só pega indo a um lugar específico. Os outros troféus do jogo (capítulos, coleções, estatísticas) não têm lugar fixo.",
+   "fontes": [
+    [
+     "PowerPyx",
+     "https://www.powerpyx.com/gta-6-grand-theft-auto-vi-trophy-guide-roadmap/"
+    ],
+    [
+     "WastedMap",
+     "https://wastedmap.com/en/trophies/"
+    ]
+   ],
    "itens": [
-    {"id": "o-unique-weapon-039", "cap": "Capítulo 1", "prazo": "fim da missão Don Gone", "nota": "Revólver H&L .38 do Donnie: no porta-malas do carro dele. Pegue antes de queimar ou afundar o carro."},
-    {"id": "o-clothing-077", "cap": "Capítulo 1", "prazo": "fim da missão Don Gone", "nota": "Óculos aviador do Donnie, ao lado da pia no trailer dele."},
-    {"id": "o-meditation-002", "cap": "Capítulo 1", "prazo": "fim do Capítulo 1", "nota": "Meditação da varanda da casa do Jason (depois de Down to Earth). Os guias dizem que não conta para o troféu."},
-    {"id": "o-magazine-041", "cap": "Capítulo 1", "prazo": "fim do Capítulo 1", "nota": "Revistas Lethal by Design e Body Copy na casa do Jason."},
-    {"id": "o-magazine-040", "cap": "Capítulo 1", "prazo": "fim do Capítulo 1", "nota": "Revista Ashes of Glory no quarto da casa do Jason."},
-    {"id": "o-magazine-058", "cap": "Capítulo 1", "prazo": "fuga da casa do Jason", "nota": "Passion B.C. na ponta do balcão do bar, durante a fuga."},
-    {"id": "o-vehicle-spawn-068", "cap": "Capítulo 1", "prazo": "fim do Capítulo 1", "nota": "Dinka Enduro (Ultimate Edition) debaixo da casa do Jason."},
-    {"id": "o-vehicle-spawn-070", "cap": "Capítulo 1", "prazo": "fim do Capítulo 1", "nota": "Caiaque Crest (Ultimate Edition) na água ao lado da casa do Jason."},
-    {"id": "o-random-event-088", "cap": "Capítulo 1", "prazo": "fim do Capítulo 1", "nota": "Bazar de garagem de Key Lento (camiseta, óculos roxos e tênis). Os guias discordam se as roupas continuam depois."},
-    {"id": "o-card-delights-002", "cap": "Capítulo 2", "prazo": "começar Checking Out", "nota": "Carta Vicki (Delights) no escritório do Starlet Motel."},
-    {"id": "o-safehouse-003", "cap": "Capítulo 2", "prazo": "começar Checking Out", "nota": "Starlet Motel: o Dominator do Wyman no estacionamento, as revistas Help Me Help You e Wizard Wang (recepção e refeitório), a escopeta na cama do quarto e o aluguel atrasado da Linda, que devolve o colar da Lucia."},
-    {"id": "o-unique-weapon-072", "cap": "Capítulo 2", "prazo": "sair da Hyde Island", "nota": "Rifle FF-50 do caçador da Hyde Island: pegue do corpo antes de fugir pela casa de barcos."},
-    {"id": "o-nightclub-002", "cap": "Capítulo 2", "prazo": "começar Checking Out", "nota": "Delights: a dança particular da Vicki (logo depois de Girl's Trip) e o jogador de sinuca. O clube fecha depois."},
-    {"id": "o-garage-001", "cap": "Capítulo 2", "prazo": "começar Checking Out", "nota": "Dominator Buggy '67 (tarefa do Mud Club do Wyman, Ultimate Edition), na Paradise Garage."},
-    {"id": "o-garage-016", "cap": "Capítulo 3", "prazo": "começar The Cartel Heist", "nota": "Garagem da Del Rio Blvd e o Growler rosa da Vanessa (código 92665, senha do notebook MuffinsQueen15)."},
-    {"id": "o-safehouse-002", "cap": "Capítulo 3", "prazo": "começar The Cartel Heist", "nota": "Apartamento 201 de Bayside: o notebook com a senha, a bolsa vermelha de droga ($3.500) na missão Bricked Up e o livro Passion B.C. ao lado da banheira."},
-    {"id": "o-magazine-057", "cap": "Capítulo 3", "prazo": "fim do Capítulo 3", "nota": "Livro Two Pricks in the Bush no apartamento de Bayside."},
-    {"id": "o-marina-002", "cap": "Capítulo 4", "prazo": "fim do Capítulo 4", "nota": "Shitzu Typhoon Squalo (Ultimate Edition) atracado em Washington Beach, com um caixote de armas explosivas a bordo."}
+    {
+     "id": "o-fishing-036",
+     "t": "Baited My Tackle",
+     "nota": "Faça o desafio de pesca do Cal (ele manda mensagem). Ponto de pesca roxo a oeste de Key Lento."
+    },
+    {
+     "id": "o-landmark-022",
+     "t": "The Lone Rider",
+     "nota": "Termine a última missão do Billy, no Thrillbilly Mud Club."
+    },
+    {
+     "id": "o-kitty-litter-lab-001",
+     "t": "Spin On This!",
+     "nota": "Destrua laboratórios de Kitty Litter suficientes e termine a missão do Tyrone (só Jason). Veja a lista Laboratórios do Tyrone."
+    },
+    {
+     "id": "o-fence-009",
+     "t": "Supply & Demand",
+     "nota": "Entregue os carros da lista de desejos do Randy e termine a última missão dele."
+    },
+    {
+     "id": "o-hunting-013",
+     "t": "Fair Game",
+     "nota": "Cace um animal único para o Bret (só Jason), começando pela missão dele em Lummox County."
+    },
+    {
+     "id": "o-gang-operation-014",
+     "t": "Gunslinger",
+     "nota": "5 abates num único uso do Combat Focus. A operação da Irons Building Supply é um bom lugar."
+    },
+    {
+     "id": "o-public-transport-005",
+     "t": "Catch Me If You Can",
+     "nota": "Roube um avião de passageiros parado numa ponte de embarque (terminais E3/E4) e voe uns 1 km para longe."
+    },
+    {
+     "id": "o-vehicle-spawn-044",
+     "t": "Challenging Tank",
+     "nota": "Roube um tanque na Mile Zero Air Station (ilha no sudoeste) e lute com ele."
+    },
+    {
+     "id": "o-smash-n-grab-011",
+     "t": "Sneakthief",
+     "nota": "Roube a joalheria Richardson Jewelry & Diamonds sem ser visto."
+    },
+    {
+     "id": "o-bar-057",
+     "t": "In The Beginning…",
+     "nota": "Tome um coquetel no Ocean View Rooftop Bar, em Ocean Beach (método não confirmado em todos os guias)."
+    },
+    {
+     "id": "o-gang-operation-004",
+     "t": "Let's Go Bowling",
+     "nota": "Roube 3 objetos de valor no Kingpin Bowling e fuja."
+    },
+    {
+     "id": "o-payday-loan-004",
+     "t": "Bad Luck, I Guess",
+     "nota": "Assalte de novo a Payday Loans de Little Cuba com a Lucia e fuja a pé (método não confirmado em todos os guias)."
+    },
+    {
+     "id": "o-random-event-233",
+     "t": "The Truth Is Out There",
+     "nota": "Evento do OVNI à noite (depois das 2h), sozinho, na estrada a noroeste do Starlet Motel."
+    },
+    {
+     "id": "o-fence-007",
+     "t": "On the Spot",
+     "nota": "Registre 10 veículos com o Moses (app Scooter Bros)."
+    },
+    {
+     "id": "o-fence-014",
+     "t": "This Was No Boat Accident",
+     "nota": "Termine a última missão do Kenton (os 7 tesouros dos naufrágios e depois Maritime Dispute). Loja do Kenton em Key Lento."
+    },
+    {
+     "id": "o-magazine-072",
+     "t": "Road to Rehabilitation",
+     "nota": "Termine as 5 missões do Andy (só Lucia), começando em Belville. Este ponto é a garagem do Andy."
+    },
+    {
+     "id": "g-L2187",
+     "t": "Hot Together",
+     "nota": "Fuja de 4 estrelas com o parceiro. Dica dos guias: o túnel de trem ao norte de Ambrosia. Este é o túnel de trem de Kelly County mais perto de Ambrosia; o guia não diz exatamente qual."
+    },
+    {
+     "id": "o-smash-n-grab-024",
+     "t": "Retail Therapy (loja 1 de 3)",
+     "nota": "Roube as 3 joalherias seguidas com o parceiro sem perder a procura: Covgari, Blanc & Giroux e Roval Jewelry, no Decor District."
+    },
+    {
+     "id": "o-smash-n-grab-022",
+     "t": "Retail Therapy (loja 2 de 3)",
+     "nota": "Roube as 3 joalherias seguidas com o parceiro sem perder a procura: Covgari, Blanc & Giroux e Roval Jewelry, no Decor District."
+    },
+    {
+     "id": "o-smash-n-grab-023",
+     "t": "Retail Therapy (loja 3 de 3)",
+     "nota": "Roube as 3 joalherias seguidas com o parceiro sem perder a procura: Covgari, Blanc & Giroux e Roval Jewelry, no Decor District."
+    }
    ],
    "sem_local": [
-    {"t": "Missões da Shirley (Get Shirley's Rum e Steal the Scooter)", "cap": "Capítulo 1", "prazo": "começar Tourist Trap", "nota": "Em Key Lento. A recompensa é o Penumbra da Shirley: leve para uma garagem."},
-    {"t": "Ring the Bell!", "cap": "Capítulo 1", "prazo": "começar Tourist Trap", "nota": "Com o Cal, no Rusty Anchor, em Key Lento."},
-    {"t": "Find the Lost Drugs", "cap": "Capítulo 1", "prazo": "terminar Clear Skies", "nota": "Quatro áreas no pântano."},
-    {"t": "Colar da Lucia", "cap": "Capítulo 1", "prazo": "começar Tourist Trap", "nota": "Na joalheria, por $475, depois de Feng Shui."},
-    {"t": "Dinheiro, saldo e esconderijo do Jason", "cap": "Capítulo 1", "prazo": "começar Tourist Trap", "nota": "Carteira, banco e o esconderijo no assoalho são zerados. A poupança da família fica."},
-    {"t": "Ganado do Jason e as melhorias", "cap": "Capítulo 1", "prazo": "fim do Capítulo 1", "nota": "O carro e o Retro Build grátis (Ultimate Edition) se perdem."},
-    {"t": "Caso dos desaparecidos de Kelly County", "cap": "Capítulo 2", "prazo": "começar Checking Out", "nota": "Comece pelos cartazes de desaparecido. Veja o item Corpos desaparecidos do guia."},
-    {"t": "Race Against Yago", "cap": "Capítulo 3", "prazo": "logo que aparece a ampulheta", "nota": "Missão com tempo."},
-    {"t": "Dubious Provenance (Halifax)", "cap": "Capítulo 3", "prazo": "fim do Capítulo 3", "nota": "Se recusar a estátua, ligue de volta."},
-    {"t": "Pistola 1992 do Monty", "cap": "Capítulo 3", "prazo": "terminar The Missing Link", "nota": "No chão da sala das fotos."},
-    {"t": "Bad Driver! (Find Felipe)", "cap": "Capítulo 4", "prazo": "começar Power Play", "nota": "Trabalho da Andrea depois de Party Hard, em Millport."},
-    {"t": "This Is a Free Call From... (buscar a Shayna)", "cap": "Capítulo 4", "prazo": "logo depois da ligação", "nota": "Missão com ampulheta."},
-    {"t": "Dinheiro da conta corrente", "cap": "Capítulo 5", "prazo": "começar a missão final", "nota": "Passe para a poupança antes."}
+    {
+     "t": "Capital Offense",
+     "nota": "Com o clonador de chaves, atravesse a vitrine da concessionária no sul de Vice City com o Banshee azul (método não confirmado em todos os guias)."
+    }
+   ]
+  },
+  {
+   "id": "perdiveis",
+   "nome": "Perdíveis",
+   "icone": "⚠️",
+   "cor": "#e74c3c",
+   "guia": "Perdíveis",
+   "descricao": "Coisas que somem para sempre se você avançar a história. Pontos sem volta: Capítulo 1, ao começar Tourist Trap; Capítulo 2, ao começar Checking Out; Capítulo 3, antes de The Cartel Heist; Capítulo 4, ao começar Sunset; Capítulo 5, ao começar o final (o dinheiro da conta corrente se perde).",
+   "fontes": [
+    [
+     "Gamertag Mythras",
+     "https://gamertagmythras.com/blog/gta-6/gta-6-points-of-no-return-missables"
+    ],
+    [
+     "Game Checklists",
+     "https://game-checklists.com/gta6/guides/missables/"
+    ],
+    [
+     "OutputLag",
+     "https://outputlag.com/guides/gta-6-missables/"
+    ]
+   ],
+   "itens": [
+    {
+     "id": "o-unique-weapon-039",
+     "cap": "Capítulo 1",
+     "prazo": "fim da missão Don Gone",
+     "nota": "Revólver H&L .38 do Donnie: no porta-malas do carro dele. Pegue antes de queimar ou afundar o carro."
+    },
+    {
+     "id": "o-clothing-077",
+     "cap": "Capítulo 1",
+     "prazo": "fim da missão Don Gone",
+     "nota": "Óculos aviador do Donnie, ao lado da pia no trailer dele."
+    },
+    {
+     "id": "o-meditation-002",
+     "cap": "Capítulo 1",
+     "prazo": "fim do Capítulo 1",
+     "nota": "Meditação da varanda da casa do Jason (depois de Down to Earth). Os guias dizem que não conta para o troféu."
+    },
+    {
+     "id": "o-magazine-041",
+     "cap": "Capítulo 1",
+     "prazo": "fim do Capítulo 1",
+     "nota": "Revistas Lethal by Design e Body Copy na casa do Jason."
+    },
+    {
+     "id": "o-magazine-040",
+     "cap": "Capítulo 1",
+     "prazo": "fim do Capítulo 1",
+     "nota": "Revista Ashes of Glory no quarto da casa do Jason."
+    },
+    {
+     "id": "o-magazine-058",
+     "cap": "Capítulo 1",
+     "prazo": "fuga da casa do Jason",
+     "nota": "Passion B.C. na ponta do balcão do bar, durante a fuga."
+    },
+    {
+     "id": "o-vehicle-spawn-068",
+     "cap": "Capítulo 1",
+     "prazo": "fim do Capítulo 1",
+     "nota": "Dinka Enduro (Ultimate Edition) debaixo da casa do Jason."
+    },
+    {
+     "id": "o-vehicle-spawn-070",
+     "cap": "Capítulo 1",
+     "prazo": "fim do Capítulo 1",
+     "nota": "Caiaque Crest (Ultimate Edition) na água ao lado da casa do Jason."
+    },
+    {
+     "id": "o-random-event-088",
+     "cap": "Capítulo 1",
+     "prazo": "fim do Capítulo 1",
+     "nota": "Bazar de garagem de Key Lento (camiseta, óculos roxos e tênis). Os guias discordam se as roupas continuam depois."
+    },
+    {
+     "id": "o-card-delights-002",
+     "cap": "Capítulo 2",
+     "prazo": "começar Checking Out",
+     "nota": "Carta Vicki (Delights) no escritório do Starlet Motel."
+    },
+    {
+     "id": "o-safehouse-003",
+     "cap": "Capítulo 2",
+     "prazo": "começar Checking Out",
+     "nota": "Starlet Motel: o Dominator do Wyman no estacionamento, as revistas Help Me Help You e Wizard Wang (recepção e refeitório), a escopeta na cama do quarto e o aluguel atrasado da Linda, que devolve o colar da Lucia."
+    },
+    {
+     "id": "o-unique-weapon-072",
+     "cap": "Capítulo 2",
+     "prazo": "sair da Hyde Island",
+     "nota": "Rifle FF-50 do caçador da Hyde Island: pegue do corpo antes de fugir pela casa de barcos."
+    },
+    {
+     "id": "o-nightclub-002",
+     "cap": "Capítulo 2",
+     "prazo": "começar Checking Out",
+     "nota": "Delights: a dança particular da Vicki (logo depois de Girl's Trip) e o jogador de sinuca. O clube fecha depois."
+    },
+    {
+     "id": "o-garage-001",
+     "cap": "Capítulo 2",
+     "prazo": "começar Checking Out",
+     "nota": "Dominator Buggy '67 (tarefa do Mud Club do Wyman, Ultimate Edition), na Paradise Garage."
+    },
+    {
+     "id": "o-garage-016",
+     "cap": "Capítulo 3",
+     "prazo": "começar The Cartel Heist",
+     "nota": "Garagem da Del Rio Blvd e o Growler rosa da Vanessa (código 92665, senha do notebook MuffinsQueen15)."
+    },
+    {
+     "id": "o-safehouse-002",
+     "cap": "Capítulo 3",
+     "prazo": "começar The Cartel Heist",
+     "nota": "Apartamento 201 de Bayside: o notebook com a senha, a bolsa vermelha de droga ($3.500) na missão Bricked Up e o livro Passion B.C. ao lado da banheira."
+    },
+    {
+     "id": "o-magazine-057",
+     "cap": "Capítulo 3",
+     "prazo": "fim do Capítulo 3",
+     "nota": "Livro Two Pricks in the Bush no apartamento de Bayside."
+    },
+    {
+     "id": "o-marina-002",
+     "cap": "Capítulo 4",
+     "prazo": "fim do Capítulo 4",
+     "nota": "Shitzu Typhoon Squalo (Ultimate Edition) atracado em Washington Beach, com um caixote de armas explosivas a bordo."
+    }
+   ],
+   "sem_local": [
+    {
+     "t": "Missões da Shirley (Get Shirley's Rum e Steal the Scooter)",
+     "cap": "Capítulo 1",
+     "prazo": "começar Tourist Trap",
+     "nota": "Em Key Lento. A recompensa é o Penumbra da Shirley: leve para uma garagem."
+    },
+    {
+     "t": "Ring the Bell!",
+     "cap": "Capítulo 1",
+     "prazo": "começar Tourist Trap",
+     "nota": "Com o Cal, no Rusty Anchor, em Key Lento."
+    },
+    {
+     "t": "Find the Lost Drugs",
+     "cap": "Capítulo 1",
+     "prazo": "terminar Clear Skies",
+     "nota": "Quatro áreas no pântano."
+    },
+    {
+     "t": "Colar da Lucia",
+     "cap": "Capítulo 1",
+     "prazo": "começar Tourist Trap",
+     "nota": "Na joalheria, por $475, depois de Feng Shui."
+    },
+    {
+     "t": "Dinheiro, saldo e esconderijo do Jason",
+     "cap": "Capítulo 1",
+     "prazo": "começar Tourist Trap",
+     "nota": "Carteira, banco e o esconderijo no assoalho são zerados. A poupança da família fica."
+    },
+    {
+     "t": "Ganado do Jason e as melhorias",
+     "cap": "Capítulo 1",
+     "prazo": "fim do Capítulo 1",
+     "nota": "O carro e o Retro Build grátis (Ultimate Edition) se perdem."
+    },
+    {
+     "t": "Caso dos desaparecidos de Kelly County",
+     "cap": "Capítulo 2",
+     "prazo": "começar Checking Out",
+     "nota": "Comece pelos cartazes de desaparecido. Veja o item Corpos desaparecidos do guia."
+    },
+    {
+     "t": "Race Against Yago",
+     "cap": "Capítulo 3",
+     "prazo": "logo que aparece a ampulheta",
+     "nota": "Missão com tempo."
+    },
+    {
+     "t": "Dubious Provenance (Halifax)",
+     "cap": "Capítulo 3",
+     "prazo": "fim do Capítulo 3",
+     "nota": "Se recusar a estátua, ligue de volta."
+    },
+    {
+     "t": "Pistola 1992 do Monty",
+     "cap": "Capítulo 3",
+     "prazo": "terminar The Missing Link",
+     "nota": "No chão da sala das fotos."
+    },
+    {
+     "t": "Bad Driver! (Find Felipe)",
+     "cap": "Capítulo 4",
+     "prazo": "começar Power Play",
+     "nota": "Trabalho da Andrea depois de Party Hard, em Millport."
+    },
+    {
+     "t": "This Is a Free Call From... (buscar a Shayna)",
+     "cap": "Capítulo 4",
+     "prazo": "logo depois da ligação",
+     "nota": "Missão com ampulheta."
+    },
+    {
+     "t": "Dinheiro da conta corrente",
+     "cap": "Capítulo 5",
+     "prazo": "começar a missão final",
+     "nota": "Passe para a poupança antes."
+    }
    ]
   }
  ]
