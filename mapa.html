@@ -74,6 +74,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 .editor textarea{min-height:64px;resize:vertical}
 .editor .dica{font-size:12px;color:var(--mute);margin:0}
 .aviso{position:fixed;left:calc(var(--w) + 16px);top:16px;max-width:520px;background:var(--panel);border-left:5px solid var(--sun);border-radius:12px;padding:12px 16px;z-index:2;font-size:14px;box-shadow:0 6px 20px rgba(0,0,0,.2)}
+.cat .perto{display:block;font-size:11px;color:var(--mute);font-weight:400}
+.zoomav{top:auto;bottom:16px;border-left-color:#8d5a3b}
 .aviso code{font-size:13px;background:var(--bg);padding:1px 5px;border-radius:5px}
 .zoomimg{position:fixed;inset:0;background:rgba(5,10,15,.92);display:none;place-items:center;z-index:9;cursor:zoom-out;padding:20px}
 .zoomimg.show{display:grid}
@@ -121,6 +123,7 @@ button,input,select,textarea{font:inherit;color:inherit}
  </div>
 </aside>
 <div class="aviso" id="aviso" hidden></div>
+<div class="aviso zoomav" id="avisoZoom" hidden>🚪 Os prédios que dá para entrar aparecem quando você chega mais perto (zoom 12+).</div>
 <section class="ficha" id="ficha" hidden aria-live="polite"></section>
 <section class="editor" id="editor" hidden>
  <h3>✏️ Modo editor</h3>
@@ -254,6 +257,7 @@ async function iniciar(){
    map.on("mouseleave",l,()=>map.getCanvas().style.cursor="");
   }
   map.on("click",e=>{if(editor){escolher(e.lngLat);return}if(!map.queryRenderedFeatures(e.point,{layers:CAMADAS}).length)fechar()});
+  map.on("zoomend",avisoZoom);
   map.on("mousemove",e=>{if(editor&&!pick)$("#edPos").textContent=`lat ${r6(e.lngLat.lat)} · lng ${r6(e.lngLat.lng)}`});
   filtrar();desenharPainel();
   const h=new URLSearchParams(location.hash.slice(1)).get("p");if(h)abrir(h,true);
@@ -266,12 +270,22 @@ function filtrar(){
  if(modo==="achados")f.push(["==",["get","a"],1]);if(modo==="faltam")f.push(["!=",["get","a"],1]);
  if(busca)f.push(["in",busca,["downcase",["get","n"]]]);
  if(soCodigo)f.push(["==",["get","k"],1]);
- const perto=Object.keys(CAT).filter(id=>CAT[id].minzoom);
+ // categorias "de perto" (muitos pins) só aparecem de perto, a não ser que sejam as únicas ligadas
+ const ligadas=[...on].filter(id=>CAT[id]),soPerto=ligadas.length>0&&ligadas.every(id=>CAT[id].minzoom);
+ const perto=soPerto?[]:Object.keys(CAT).filter(id=>CAT[id].minzoom);
+ avisoZoom();
  map.setFilter("pontos",[...f,["!",["in",["get","c"],["literal",perto]]]]);
  map.setFilter("pontos-perto",[...f,["in",["get","c"],["literal",perto]]]);
  gravar(LS.on,[...on]);
 }
 function aviso(h){const a=$("#aviso");a.innerHTML=h;a.hidden=false}
+// aviso quando tem categoria "de perto" ligada e o mapa está longe (e nada mais aparece)
+function avisoZoom(){
+ const z=map&&map.getZoom(),ligadas=[...on].filter(id=>CAT[id]);
+ const temPerto=ligadas.some(id=>CAT[id].minzoom),soPerto=ligadas.length&&ligadas.every(id=>CAT[id].minzoom);
+ const e=$("#avisoZoom");if(!e)return;
+ e.hidden=!(temPerto&&!soPerto&&z<ZOOM_PERTO);
+}
 
 /* ===== Painel ===== */
 function desenharPainel(){
@@ -282,7 +296,7 @@ function desenharPainel(){
  const fechados=ler("gta6mapaFechados",{});
  $("#grupos").innerHTML=GRUPOS.map(g=>{const t=g.cats.reduce((s,c)=>s+(cont[c.id]||0),0);
   return `<div class="grupo${fechados[g.id]?" fechado":""}" data-g="${esc(g.id)}"><button class="gcab" aria-expanded="${!fechados[g.id]}"><span>${esc(g.nome)}</span><small>${t}</small><small>${fechados[g.id]?"▸":"▾"}</small></button><div class="cats">${
-   g.cats.map(c=>`<button class="cat${on.has(c.id)?"":" off"}" data-c="${esc(c.id)}" aria-pressed="${on.has(c.id)}"><span class="ic" style="background:${esc(c.cor||"#ff3d7f")}">${esc(c.icone||"•")}</span><span class="n">${esc(c.nome)}</span><span class="ct">${ach[c.id]?ach[c.id]+"/":""}${cont[c.id]||0}</span><span class="so" data-so="${esc(c.id)}" role="button" title="Mostrar só esta">só</span></button>`).join("")
+   g.cats.map(c=>`<button class="cat${on.has(c.id)?"":" off"}" data-c="${esc(c.id)}" aria-pressed="${on.has(c.id)}"><span class="ic" style="background:${esc(c.cor||"#ff3d7f")}">${esc(c.icone||"•")}</span><span class="n">${esc(c.nome)}${c.minzoom?`<small class="perto"> · aparece de perto</small>`:""}</span><span class="ct">${ach[c.id]?ach[c.id]+"/":""}${cont[c.id]||0}</span><span class="so" data-so="${esc(c.id)}" role="button" title="Mostrar só esta">só</span></button>`).join("")
   }${g.id==="guia"&&!t?`<p class="vazio">Nenhum item do guia tem posição ainda. Use o ✏️ Editor para pegar a posição e cole <code>pos:[lat,lng]</code> no item em <code>guia-dados.js</code>.</p>`:""}</div></div>`}).join("");
  document.querySelectorAll(".seg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===modo));
 }
