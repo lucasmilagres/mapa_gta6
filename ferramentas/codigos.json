@@ -12,7 +12,9 @@
   "thebestmods": "https://thebestmods.com/gta-6/safe-codes/",
   "gameboost": "https://gameboost.com/blog/gta-6-garage-codes",
   "outputlag": "https://outputlag.com/guides/gta-6-safe-garage-codes/",
-  "gamerant": "https://gamerant.com/gta-6-safe-codes-keypad-combinations-door-passwords-list/"
+  "gamerant": "https://gamerant.com/gta-6-safe-codes-keypad-combinations-door-passwords-list/",
+  "rarethief": "https://rarethief.com/gta-vi-1010-murals-and-free-grotti-cheetah-guide/",
+  "outputlag1010": "https://outputlag.com/guides/gta-6-1010-murals-locations/"
  },
  "pontos": {
   "safe-004": {
@@ -614,6 +616,20 @@
     "gameboost",
     "raiddex",
     "gamerant"
+   ]
+  },
+  "garage-017": {
+   "codigos": [
+    [
+     "1010",
+     "porta"
+    ]
+   ],
+   "status": "confirmado",
+   "onde": "é o nome da artista; a marca da 1010 fica na frente do teclado, à direita da porta de enrolar. Só abre depois de fotografar os 5 murais",
+   "fontes": [
+    "gamerant",
+    "rarethief"
    ]
   }
  },

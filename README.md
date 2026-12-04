@@ -27,7 +27,7 @@ Tudo sob **CC BY 4.0**, com crédito obrigatório (já aparece no rodapé do map
 | Fonte | O que vem dela | Arquivos |
 |---|---|---|
 | [GTADB](https://map.gtadb.org) | Imagem do mapa (arte oficial da Rockstar em tiles, zoom 7 a 15) e 4.890 prédios e lugares | `mapa/tiles/`, `mapa/pontos-gtadb.json` |
-| [Open GTA 6 Map (fbritoferreira)](https://github.com/fbritoferreira/gta6) | 5.838 colecionáveis, atividades, crimes e serviços, 1.470 prints, nomes de cidades, bairros e condados | `mapa/pontos-opengta6.json`, `mapa/fotos/ogm/`, `mapa/regioes.json` |
+| [Open GTA 6 Map (fbritoferreira)](https://github.com/fbritoferreira/gta6) | 7.212 colecionáveis, atividades, crimes e serviços, 2.590 prints, nomes de cidades, bairros e condados | `mapa/pontos-opengta6.json`, `mapa/fotos/ogm/`, `mapa/regioes.json` |
 
 > GTA VI Map Tiles e Landmarks Data (CC BY 4.0) — https://map.gtadb.org · Map data from Open GTA 6 Map (fbritoferreira), CC BY 4.0 · arte do mapa © Rockstar Games
 

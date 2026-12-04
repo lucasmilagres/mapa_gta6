@@ -122,6 +122,53 @@
    ]
   },
   {
+   "id": "murais-1010",
+   "nome": "Murais da 1010 (Grotti Cheetah grátis)",
+   "icone": "📸",
+   "cor": "#b54dff",
+   "fontes": [
+    [
+     "Rare Thief",
+     "https://rarethief.com/gta-vi-1010-murals-and-free-grotti-cheetah-guide/"
+    ],
+    [
+     "Game Rant",
+     "https://gamerant.com/gta-6-safe-codes-keypad-combinations-door-passwords-list/"
+    ],
+    [
+     "OutputLag",
+     "https://outputlag.com/guides/gta-6-1010-murals-locations/"
+    ]
+   ],
+   "descricao": "Fotografe os 5 murais coloridos com a câmera do celular, em pé na marca preta e branca da 1010, e ganhe a garagem Southside Storage com o Grotti 1010 Cheetah. Só no Capítulo 3: comece depois de Dealer's Choice e termine antes de Hidden Charges.",
+   "itens": [
+    {
+     "id": "o-mural-003",
+     "nota": "Loophole Architecture (Rockridge): elevador do Parlor Apartments até o telhado; a marca fica na beira, perto de um balde de tinta vermelha. Fotografe o prédio redondo com listras de arco-íris do outro lado da rua."
+    },
+    {
+     "id": "o-mural-005",
+     "nota": "Compliance Theater (Downtown): os guias trocam este com o Extraction Service. É um dos dois telhados altos do centro (New Quay Plaza ou Piker Financial Center): marca na beira do telhado, olhando para baixo."
+    },
+    {
+     "id": "o-mural-004",
+     "nota": "Extraction Service (Downtown): no Piker Financial Center, elevador até o telhado, escada vermelha e depois a escada da antena até a plataforma redonda. A marca está numa tábua no guarda-corpo; fotografe direto para baixo. Os funcionários chamam a polícia: derrube-os. Tem paraquedas lá em cima."
+    },
+    {
+     "id": "o-mural-001",
+     "nota": "Privatized Pains Socialized Gains (Vice Beach, lado da baía, em frente à Casanova Island): a marca fica na calçada rosa, perto de uma placa amarela de travessia. Fotografe o estacionamento para cima. Não precisa subir em nada."
+    },
+    {
+     "id": "o-mural-002",
+     "nota": "You Signed the Terms & Conditions (Crosstown, calçada da NE 2nd Ave): fotografe a estação elevada só quando o trem pintado estiver parado na plataforma. Pode levar uns 5 minutos."
+    },
+    {
+     "id": "o-garage-017",
+     "nota": "Recompensa: Southside Storage, SW 6th St, em Salton (a leste do VCIA). Código 1010 no teclado. Dentro está o Grotti 1010 Cheetah roxo e rosa, destrancado mas sem registro; a pintura fica liberada na Vice Vinyl."
+    }
+   ]
+  },
+  {
    "id": "tyrone",
    "nome": "Laboratórios do Tyrone",
    "icone": "🧪",
@@ -424,6 +471,12 @@
      "cap": "Capítulo 4",
      "prazo": "fim do Capítulo 4",
      "nota": "Shitzu Typhoon Squalo (Ultimate Edition) atracado em Washington Beach, com um caixote de armas explosivas a bordo."
+    },
+    {
+     "id": "o-garage-017",
+     "cap": "Capítulo 3",
+     "prazo": "começar Hidden Charges",
+     "nota": "Murais da 1010 e o Grotti Cheetah grátis: o post da 1010 no Snapmatic some no meio do Capítulo 3 (um guia diz por volta de 50% da história). Se perdeu, só carregando um save antigo do Capítulo 3."
     }
    ],
    "sem_local": [
