@@ -2,7 +2,7 @@
    - Páginas e dados (HTML, JS, JSON): rede primeiro, cache se estiver sem internet (assim as atualizações chegam).
    - Tiles do mapa, fotos, ícones e bibliotecas: cache primeiro (não mudam), guardados conforme você navega.
    - Mensagem {tipo:"baixar-mapa", ate: 13} baixa de uma vez os tiles até esse zoom para usar offline. */
-const VERSAO = "v2";
+const VERSAO = "v3";
 // tiles e mídia têm nome fixo: trocar a VERSAO atualiza as páginas sem apagar o mapa salvo
 const CACHE_APP = "app-" + VERSAO, CACHE_TILES = "tiles-v1", CACHE_MIDIA = "midia-v1";
 

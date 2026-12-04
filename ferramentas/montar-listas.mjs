@@ -43,8 +43,34 @@ for (const L of listas) {
       cap: tag(s), rec: L.icone + " " + L.nome, where: s.nota, steps: [], warn: "", img: [], src });
   }
 }
+// ---- guia de missões (ferramentas/missoes.json): aba 🎯 Missões no guia + lista no mapa
+const M = JSON.parse(await fs.readFile(path.join(AQUI, "missoes.json"), "utf8"));
+const srcM = [M.fontes.map(f => f[0]).join(", "), M.fontes[0][1]];
+const nM = n => n === 1 ? "1 missão" : `${n} missões`;
+M.principais.forEach((c, i) => guia.push({ c: "missoes", id: `missao-historia-${i + 1}`, t: c.titulo, reg: "História principal", cap: c.cap,
+  rec: `🎯 ${nM(c.missoes.length)}`, h1: "Resumo", where: c.resumo, h2: "Missões em ordem", steps: c.missoes, warn: c.aviso || "", img: [], src: srcM }));
+const listaM = [];
+for (const s of M.secundarias) {
+  const temPonto = s.mapa && porId.has(s.mapa);
+  if (s.mapa && !temPonto) faltam.push(`missoes: ${s.mapa}`);
+  const extra = [s.recompensa && `Recompensa: ${s.recompensa}.`, s.trofeu && `Troféu: ${s.trofeu}.`].filter(Boolean).join(" ");
+  const warn = [s.perdivel && `Perdível: faça antes de ${s.perdivel}.`, s.prazo && `${s.prazo}.`].filter(Boolean).join(" ");
+  guia.push({ c: "missoes", id: `missao-${s.id}`, t: s.quem, reg: s.area, cap: `${s.cap}${s.personagem ? " · " + s.personagem : ""}`,
+    rec: `🎯 ${nM(s.missoes.length)}${s.trofeu ? " · 🏆" : ""}`, h1: "Onde começa", where: [s.como, extra].filter(Boolean).join(" "),
+    h2: "Missões em ordem", steps: s.missoes, warn, img: [], src: srcM, ...(temPonto ? { mapa: s.mapa } : {}) });
+  if (temPonto) listaM.push({ id: s.mapa, nota: [s.quem, s.cap, s.missoes.join(", "), s.trofeu && `troféu ${s.trofeu}`, warn].filter(Boolean).join(" — ") });
+}
+const O = M.opcionais;
+guia.push({ c: "missoes", id: "missao-opcionais", t: O.titulo, reg: "História principal", cap: "Vários capítulos", rec: `🎯 ${nM(O.missoes.length)}`,
+  h1: "Resumo", where: O.resumo, h2: "Missões", steps: O.missoes, warn: O.aviso, img: [], src: srcM });
+saida.push({ id: "missoes", nome: "Missões secundárias (onde começam)", icone: "🎯", cor: "#e4572e",
+  descricao: "Onde começa cada linha de missões secundárias. A lista completa, com a história principal, está na aba Missões do guia.",
+  fontes: M.fontes, itens: listaM,
+  sem_local: M.secundarias.filter(s => !(s.mapa && porId.has(s.mapa))).map(s => ({ t: s.quem, nota: [s.cap, s.area, s.missoes.join(", ")].join(" — ") })) });
+
 await fs.writeFile(path.join(RAIZ, "mapa/listas.json"), JSON.stringify(saida));
 const abas = [...new Set(listas.filter(l => l.guia).map(l => l.guia))].map(n => ({ id: n === "Perdíveis" ? "perdiveis" : n === "Troféus no mapa" ? "trofeus" : "gratis", n: { "Perdíveis": "⚠️ Perdíveis", "Troféus no mapa": "🏆 Troféus no mapa" }[n] || "🎁 Carros e garagens grátis" }));
+abas.unshift({ id: "missoes", n: "🎯 Missões" });
 await fs.writeFile(path.join(RAIZ, "guia-listas.js"), "/* Gerado por ferramentas/montar-listas.mjs a partir de listas.json. Não editar à mão. */\nwindow.GUIA_LISTAS_C=" + JSON.stringify(abas) + ";\nwindow.GUIA_LISTAS=" + JSON.stringify(guia).replace(/\},\{/g, "},\n{") + ";\n");
 console.log(saida.map(l => `${l.icone} ${l.nome}: ${l.itens.length} no mapa${l.sem_local.length ? `, ${l.sem_local.length} sem local` : ""}`).join("\n"));
 console.log(`Guia: ${guia.length} itens em ${abas.length} abas`);

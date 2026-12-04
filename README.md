@@ -61,6 +61,10 @@ Quer usar outra imagem do mapa? `ferramentas/cortar-tiles.mjs` corta qualquer im
 ## Listas especiais
 No painel **📋 Coleções** do mapa, no topo: carros grátis (melhores para o primeiro registro), garagens grátis, laboratórios do Tyrone, pontos de meditação, onde mais paga (roubos), troféus no mapa e perdíveis (com capítulo e prazo). O guia ganha as abas 🎁 Carros e garagens grátis, 🏆 Troféus no mapa e ⚠️ Perdíveis, com os itens que não têm lugar fixo. Os dados ficam em `ferramentas/listas.json` (itens ligados aos pontos pelo id); rode `node ferramentas/montar-listas.mjs` por último para gerar `mapa/listas.json` e `guia-listas.js`.
 
+### Guia de missões
+
+A aba **🎯 Missões** do guia traz a história principal capítulo por capítulo (missões em ordem e o que se perde ao avançar), as 24 linhas de missões secundárias (quem passa, capítulo, personagem, onde começa, recompensa, troféu, prazo e se é perdível) e as missões opcionais da história. No mapa, a lista **🎯 Missões secundárias (onde começam)** do painel 📋 Coleções marca o ponto de partida de cada linha que tem lugar no mapa. Os dados ficam em `ferramentas/missoes.json` (nomes das missões como no jogo, em inglês); `montar-listas.mjs` gera tudo junto com as outras listas.
+
 ## App no celular
 O site é instalável (PWA): no Android/Chrome aparece o botão **📲 Instalar app** no painel do mapa; no iPhone, Compartilhar → Adicionar à Tela de Início. O **⬇ Usar sem internet** salva o mapa até o zoom 13 (cerca de 520 tiles) e os dados; o que você abrir mais de perto também fica salvo. Arquivos: `manifest.webmanifest`, `sw.js` (troque `VERSAO` quando quiser forçar todo mundo a baixar de novo) e os ícones gerados por `ferramentas/gerar-icones.mjs`.
 

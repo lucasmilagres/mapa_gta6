@@ -1,0 +1,519 @@
+{
+ "_leia": "Guia de missões. Os nomes das missões ficam como aparecem no jogo (em inglês); todo o resto é texto nosso. 'mapa' é o id do ponto onde a linha de missões começa (ou do personagem). Rode montar-listas.mjs depois de editar.",
+ "fontes": [
+  [
+   "PowerPyx",
+   "https://www.powerpyx.com/gta-6-all-strangers-freaks-side-missions/"
+  ],
+  [
+   "Welcome to Leonida",
+   "https://welcometoleonida.net/side-missions/strangers-and-freaks-list/"
+  ],
+  [
+   "gta6.study",
+   "https://gta6.study/strangers-and-freaks/"
+  ],
+  [
+   "Dexerto",
+   "https://www.dexerto.com/wikis/gta-6/mission-list/"
+  ],
+  [
+   "Technerdiness",
+   "https://www.technerdiness.com/gta/gta-6-chapters-missions-list/"
+  ]
+ ],
+ "principais": [
+  {
+   "cap": "Capítulo 1",
+   "titulo": "Prólogo e Capítulo 1 — Just Like Paradise",
+   "resumo": "Jason e Lucia em Key Lento e no pântano. O capítulo fecha com a fuga da casa do Jason: muita coisa da casa e da Shirley se perde (veja a aba Perdíveis).",
+   "missoes": [
+    "Prologue",
+    "Gone Fishing",
+    "Gear Up",
+    "Lab Fees",
+    "Just a Scratch",
+    "Unwanted Attention",
+    "Pipework",
+    "Hey Arnold!",
+    "Island Dreams",
+    "Feng Shui",
+    "Coming Home",
+    "Clean Up After Donnie",
+    "Buck Me",
+    "Down to Earth",
+    "Day Release",
+    "Clear Skies",
+    "Swamped",
+    "Don Gone",
+    "Recalibration",
+    "Tourist Trap",
+    "Home Sweet Home",
+    "Discharge Time"
+   ],
+   "aviso": "Tourist Trap é o ponto sem volta do capítulo: antes dela, termine as missões da Shirley e do Cal, compre o colar da Lucia e guarde o dinheiro do Jason."
+  },
+  {
+   "cap": "Capítulo 2",
+   "titulo": "Capítulo 2 — Paradise Lost",
+   "resumo": "A dupla se esconde no Starlet Motel, em Port Gellhorn (Kelly County).",
+   "missoes": [
+    "What's in the Bag?",
+    "Just Moved In",
+    "Girls' Trip",
+    "Moses",
+    "Ambulance Chaser",
+    "Slam Dunk",
+    "Daily Driver",
+    "Breakfast Run",
+    "Coffee Break",
+    "Afternoon Delight",
+    "Checking Out"
+   ],
+   "aviso": "Checking Out fecha o capítulo: o Starlet Motel, o clube Delights e o caso dos desaparecidos de Kelly County ficam para trás."
+  },
+  {
+   "cap": "Capítulo 3",
+   "titulo": "Capítulo 3 — Tits Ass Drug Money",
+   "resumo": "Chegada a Vice City, os trabalhos com os Heder, os laboratórios do Tyrone e os primeiros grandes roubos. (J) = só Jason, (L) = só Lucia.",
+   "missoes": [
+    "Welcome to Vice City",
+    "Dealer's Choice (J)",
+    "Dubious Provenance",
+    "Mami Knows Best (L)",
+    "Here Kitty Kitty (J)",
+    "Encrypted Hard Drive",
+    "Boobie Time (J)",
+    "Meet the Heders",
+    "Yasmani's Jewelry Jobs",
+    "Car Service (L)",
+    "Top Billing",
+    "First Impressions",
+    "Crosstown Traffic (L)",
+    "Meet Karim (J)",
+    "Credit Check",
+    "Clonin' Keys Makin' Gs",
+    "Ride or Die (J)",
+    "Sinfrontera National Bank",
+    "Security Expert",
+    "Caught Slipping",
+    "Company Property",
+    "Safe Word",
+    "The Missing Link (L)",
+    "Cooties",
+    "Hidden Charges",
+    "Bricked Up",
+    "South Leonida Real Estate (L)",
+    "The Cartel Heist",
+    "Tyrone"
+   ],
+   "aviso": "Começar The Cartel Heist fecha a garagem da Del Rio Blvd e o apartamento de Bayside. Pegue a pistola do Monty antes de terminar The Missing Link."
+  },
+  {
+   "cap": "Capítulo 4",
+   "titulo": "Capítulo 4 — Vice City, Baby",
+   "resumo": "Vida nova em Ocean Beach, a operação com o VCIA e muitas missões separadas para Jason e Lucia.",
+   "missoes": [
+    "Ocean Beach",
+    "Another Life",
+    "Pool Day",
+    "Company Cars",
+    "Lawyer Up",
+    "It's a Date!",
+    "Party Hard",
+    "Photo/Shoot",
+    "Making Gainz (L)",
+    "Blood Sweat and Gear (L)",
+    "Too Much Baggage (J)",
+    "Watch It (J)",
+    "Amateur Hour (L)",
+    "Cash Injections (L)",
+    "Dirty Work",
+    "Adventures in Babysitting (J)",
+    "Fresh Evidence (J)",
+    "Child's Play",
+    "Power Play (L)",
+    "Close Surveillance (J)",
+    "Delivery Method (J)",
+    "Team Building (L)",
+    "Fully Catered",
+    "Headliners",
+    "VCIA Takedown",
+    "Tie Up Loose Ends",
+    "Sunset",
+    "Starting From Zero",
+    "Heavy Lifting"
+   ],
+   "aviso": "Faça Bad Driver! (achar o Felipe) antes de começar Power Play, e atenda a ligação da Shayna assim que ela chegar."
+  },
+  {
+   "cap": "Capítulo 5",
+   "titulo": "Capítulo 5 — Top of the World, Ma",
+   "resumo": "A reta final. Depois da última missão o mapa continua aberto para terminar o resto.",
+   "missoes": [
+    "Bird in the Hand",
+    "Taking Liberties",
+    "Doggie Bag",
+    "VC Baby",
+    "Operation Savage Glory",
+    "Honest Abe",
+    "Unfinished Business",
+    "Protective Custody",
+    "The End of the Road"
+   ],
+   "aviso": "Passe o dinheiro da conta corrente para a poupança antes da missão final."
+  }
+ ],
+ "secundarias": [
+  {
+   "id": "merle",
+   "quem": "Dr. Merle (Non-Flusher Movement)",
+   "cap": "Qualquer capítulo",
+   "area": "Tequesta, Vice-Dale County",
+   "mapa": "o-random-event-137",
+   "missoes": [
+    "The Final Flush"
+   ],
+   "como": "Escaneie o QR code do Non-Flusher Movement com o WAiNK e responda a mensagem: ela manda encontrar um contato no Frank's Waffles, em Tequesta."
+  },
+  {
+   "id": "freddie",
+   "quem": "Freddie",
+   "cap": "Qualquer capítulo",
+   "area": "Leonard County",
+   "missoes": [
+    "Retest Freddie's Defenses"
+   ],
+   "como": "O Freddie é um sobrevivencialista com bunker em Leonard County. Terminar a missão libera os furacões no jogo."
+  },
+  {
+   "id": "dodos",
+   "quem": "Dodos Rising (ativistas)",
+   "cap": "Qualquer capítulo",
+   "area": "Vários lugares",
+   "mapa": "o-random-event-166",
+   "missoes": [
+    "Bring Out the Chimp",
+    "Sisters of the Sea",
+    "Twin Flames",
+    "Dodo Rise"
+   ],
+   "como": "Começa num protesto contra maus-tratos a animais (um urso-polar preso). Cada missão seguinte chega por mensagem."
+  },
+  {
+   "id": "scarlet",
+   "quem": "Scarlet Sun (vidente)",
+   "cap": "Qualquer capítulo",
+   "area": "Veja o ponto no mapa",
+   "mapa": "o-random-event-315",
+   "missoes": [
+    "Scarlet Sun"
+   ],
+   "como": "Encontre a vidente no ponto marcado."
+  },
+  {
+   "id": "shirley",
+   "quem": "Shirley, a vizinha",
+   "cap": "Capítulo 1",
+   "area": "Key Lento",
+   "mapa": "o-random-event-075",
+   "missoes": [
+    "Get Shirley's Rum",
+    "Steal the Scooter"
+   ],
+   "recompensa": "O Penumbra da Shirley (leve para uma garagem para ficar com ele)",
+   "perdivel": "começar Tourist Trap",
+   "como": "A vizinha do Jason pede uma garrafa de rum e depois uma scooter."
+  },
+  {
+   "id": "kenton",
+   "quem": "Kenton",
+   "cap": "Capítulo 1",
+   "area": "Key Lento",
+   "mapa": "o-fence-014",
+   "missoes": [
+    "Search the Dive Sites",
+    "Check in with Kenton",
+    "Maritime Dispute"
+   ],
+   "trofeu": "This Was No Boat Accident",
+   "como": "Receptador de Key Lento. As missões envolvem mergulho nos naufrágios."
+  },
+  {
+   "id": "cal",
+   "quem": "Cal",
+   "cap": "Capítulo 1",
+   "area": "Key Lento",
+   "mapa": "o-food-and-drink-002",
+   "missoes": [
+    "Catch a Bigger Fish",
+    "Ring the Bell!"
+   ],
+   "perdivel": "começar Tourist Trap",
+   "como": "Amigo de pescaria do Jason, no bar The Rusty Anchor. Um dos pontos da pesca é o o-fishing-036."
+  },
+  {
+   "id": "kirk",
+   "quem": "Kirk (caçador do Skunk Ape)",
+   "cap": "Capítulo 1",
+   "area": "Mariana (pântano)",
+   "mapa": "o-random-event-017",
+   "missoes": [
+    "Search for the Skunk Ape",
+    "Search for Tree Effigies",
+    "Help Kirk Find Mr. Mangrove"
+   ],
+   "como": "O estranho que pilota drones no pântano. Duas das missões só funcionam à noite; a última é com a Lucia."
+  },
+  {
+   "id": "kyle",
+   "quem": "Kyle McKittrick",
+   "cap": "Capítulo 2",
+   "area": "Kelly County",
+   "mapa": "o-random-event-105",
+   "missoes": [
+    "Check Out McKittrick Farm",
+    "Collect Chemicals",
+    "Buddy?"
+   ],
+   "recompensa": "O Mallard que ele usa na pulverização fica na fazenda, em Frogswater (veículo raro do conjunto Retro)",
+   "como": "O anúncio de emprego no Starlet Motel manda ligar para o Kyle, na McKittrick Farm (pulverizar a plantação)."
+  },
+  {
+   "id": "alvan",
+   "quem": "Alvan West (desaparecidos de Kelly County)",
+   "cap": "Capítulo 2",
+   "area": "Port Gellhorn",
+   "mapa": "o-random-event-035",
+   "missoes": [
+    "Gellhorn's Missing Tourists",
+    "Missing Person"
+   ],
+   "perdivel": "começar Checking Out",
+   "como": "Comece pelos cartazes de desaparecido de Port Gellhorn e investigue as fotos."
+  },
+  {
+   "id": "moses",
+   "quem": "Moses",
+   "cap": "Capítulo 2",
+   "area": "Port Gellhorn",
+   "mapa": "o-fence-007",
+   "missoes": [
+    "Steal Vehicles for Moses",
+    "Collect Moses' Gift"
+   ],
+   "como": "Receptador: compra veículos discretos sem rastreador na oficina dele."
+  },
+  {
+   "id": "bret",
+   "quem": "Bret Vogel (caçador)",
+   "cap": "Capítulo 2",
+   "area": "Lummox County",
+   "mapa": "o-hunting-013",
+   "personagem": "Jason",
+   "missoes": [
+    "Veteran Hunted",
+    "Bret's Target Decks"
+   ],
+   "trofeu": "Fair Game",
+   "como": "Compra os animais que você caça. O crocodilo único dá uma conquista."
+  },
+  {
+   "id": "billy",
+   "quem": "Billy (Thrillbilly Mud Club)",
+   "cap": "Capítulo 2",
+   "area": "Kelly County",
+   "mapa": "o-landmark-022",
+   "missoes": [
+    "Thrillbillies",
+    "Twist Wrist Smash Grab",
+    "Mall Rats",
+    "The Impaler",
+    "Hometown Heroes"
+   ],
+   "trofeu": "The Lone Rider",
+   "como": "Começa no parque de lama Thrillbilly Mud Club."
+  },
+  {
+   "id": "wyman",
+   "quem": "Wyman",
+   "cap": "Capítulo 2",
+   "area": "Kelly County",
+   "mapa": "o-vehicle-spawn-036",
+   "missoes": [
+    "Find Cars for Wyman"
+   ],
+   "recompensa": "Dominator Buggy '67 na Paradise Garage",
+   "perdivel": "começar Checking Out",
+   "como": "Só na Ultimate Edition. O Wyman pede carros antigos (este ponto é um deles, o Riata '70)."
+  },
+  {
+   "id": "yago",
+   "quem": "Yago (rachas)",
+   "cap": "Capítulo 3",
+   "area": "Little Cuba, Vice City",
+   "mapa": "g-L2824",
+   "missoes": [
+    "Join a Street Race",
+    "Bumper to Bumper (J)",
+    "Race Against Yago",
+    "Brother to Brother (J)"
+   ],
+   "prazo": "Race Against Yago tem ampulheta: faça logo que aparecer",
+   "como": "No El Rincón Notorio. Algumas são só do Jason."
+  },
+  {
+   "id": "andy",
+   "quem": "Andy (Cellerichain)",
+   "cap": "Capítulo 3",
+   "area": "Leonard County",
+   "mapa": "o-magazine-072",
+   "personagem": "Lucia",
+   "missoes": [
+    "Climbing the Cellerichain 1",
+    "Climbing the Cellerichain 2",
+    "Climbing the Cellerichain 3",
+    "Pay the Cellerica Fee",
+    "Peach!",
+    "Read the Label",
+    "Puff Puff Pass"
+   ],
+   "trofeu": "Road to Rehabilitation",
+   "como": "Um esquema de pirâmide de suplementos. O ponto é a garagem do Andy."
+  },
+  {
+   "id": "yasmani",
+   "quem": "Yasmani",
+   "cap": "Capítulo 3",
+   "area": "Vice City",
+   "mapa": "o-fence-013",
+   "missoes": [
+    "Jewelry Jobs",
+    "ATM Jobs",
+    "Payday Loan Jobs",
+    "Steal the Gold Blammer",
+    "Bank Jobs",
+    "That's Where the Money Is...",
+    "Tail the Security Van"
+   ],
+   "como": "Receptador de Vice City. Passa os roubos de joalheria, caixa eletrônico, agiota e banco. Os valores de cada roubo estão no mapa (lista Roubos que mais pagam)."
+  },
+  {
+   "id": "randy",
+   "quem": "Randy",
+   "cap": "Capítulo 3",
+   "area": "Vice City",
+   "mapa": "o-fence-009",
+   "missoes": [
+    "Wish List",
+    "Steal the Coquette D10",
+    "Dale Mamba",
+    "Mansion Thrax",
+    "Delivery Day",
+    "Collect the Tempesta"
+   ],
+   "trofeu": "Supply & Demand",
+   "recompensa": "cada entrega paga a partir de $30.000",
+   "como": "Receptador de carros de luxo. O Coquette tem código de garagem 092319 (veja a aba Códigos)."
+  },
+  {
+   "id": "tyrone",
+   "quem": "Tyrone (Kitty Litter)",
+   "cap": "Capítulo 3",
+   "area": "Vice City",
+   "mapa": "o-kitty-litter-lab-001",
+   "personagem": "Jason",
+   "missoes": [
+    "Take Out Kitty Litter",
+    "Spin On This"
+   ],
+   "trofeu": "Spin On This",
+   "como": "Destruir os laboratórios de Kitty Litter. Todos estão na lista Laboratórios do Tyrone do mapa."
+  },
+  {
+   "id": "dunk",
+   "quem": "Dunk",
+   "cap": "Capítulo 3",
+   "area": "Kelly County",
+   "missoes": [
+    "Dunk's Robbery Tips"
+   ],
+   "como": "Dicas de roubo em Kelly County."
+  },
+  {
+   "id": "audacity",
+   "quem": "Papa Audacity (dublês)",
+   "cap": "Capítulo 3",
+   "area": "Vice Beach",
+   "missoes": [
+    "The Unknown Stuntman",
+    "Trial by Tire",
+    "Quit Your Job Sell Your House",
+    "AudaCity Stunts",
+    "Catching a Whale",
+    "The Audacity"
+   ],
+   "como": "Um influenciador de acrobacias em Vice Beach. Os saltos estão na categoria Saltos do mapa."
+  },
+  {
+   "id": "eddie",
+   "quem": "Eddie Acosta",
+   "cap": "Capítulo 4",
+   "area": "Vice City (convite por mensagem)",
+   "missoes": [
+    "Attend Eddie Acosta's Party"
+   ],
+   "como": "Convite para a festa do Eddie."
+  },
+  {
+   "id": "pete",
+   "quem": "Pilot Pete",
+   "cap": "Capítulo 4",
+   "area": "Kelly County",
+   "mapa": "o-fence-011",
+   "personagem": "Jason",
+   "missoes": [
+    "The Last Mile: Passing the Torch",
+    "Backseat Pilot",
+    "Pete's Deliveries: Southpoint Airfield",
+    "Avery Allen & Co.",
+    "Deliver Packages"
+   ],
+   "como": "Entregas de avião. O fuzil KZ-59 do Pete fica na mesa perto do cofre do hangar (veja a aba Códigos)."
+  },
+  {
+   "id": "shayna",
+   "quem": "Shayna",
+   "cap": "Capítulo 4",
+   "area": "Mariana",
+   "personagem": "Lucia",
+   "missoes": [
+    "This Is a Free Call From..."
+   ],
+   "prazo": "Ampulheta: atenda e vá buscar logo depois da ligação",
+   "como": "Uma ligação da prisão para a Lucia."
+  }
+ ],
+ "opcionais": {
+  "titulo": "Missões opcionais da história",
+  "resumo": "Tarefas que aparecem no meio da história e não são obrigatórias. Algumas somem quando o capítulo acaba.",
+  "missoes": [
+   "Pick Up / Drop Off Groceries",
+   "Buy Flowers",
+   "Buy Lucia a Necklace",
+   "Get The Chop",
+   "Get Lucia's Clothes",
+   "Find the Lost Drugs",
+   "Clock Out",
+   "Pick Up A Gun",
+   "Hit Avery Pawn",
+   "Hit Kingpin Bowling",
+   "Impounded Vehicle",
+   "Get Your Wheels",
+   "It's A Date!",
+   "Bad Driver! (Find Felipe)",
+   "Dre'Quan's Gift"
+  ],
+  "aviso": "Perdíveis: Buy Lucia a Necklace (antes de Tourist Trap, $475), Find the Lost Drugs (antes de terminar Clear Skies) e Bad Driver! (antes de Power Play)."
+ }
+}
